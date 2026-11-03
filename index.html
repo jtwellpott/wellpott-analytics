@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wellpott Analytics – Power-BI-Dashboards zum Festpreis</title>
+<meta name="description" content="Power-BI-Dashboards für Selbstständige und Mittelstand: aus Excel, DATEV oder Ihrer Warenwirtschaft, automatisch aktualisiert, zum Festpreis. Raum Bremen und remote.">
+<style>
+  :root{
+    --ink:#0e1a2b; --ink-2:#3d4757; --ink-3:#6b7482;
+    --bg:#ffffff; --bg-soft:#f4f6f9; --line:#e3e7ed;
+    --accent:#2a78d6; --accent-dark:#1c5cab; --accent-soft:#e8f1fc;
+    --navy:#0e1a2b;
+    --radius:14px;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent-dark)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  /* Header */
+  header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;color:var(--ink);text-decoration:none;font-size:18px}
+  .logo-mark{width:30px;height:30px;border-radius:8px;background:var(--navy);display:grid;place-items:center}
+  nav.main{display:flex;gap:26px;align-items:center}
+  nav.main a{color:var(--ink-2);text-decoration:none;font-size:15px}
+  nav.main a:hover{color:var(--ink)}
+  nav.main a.btn,nav.main a.btn:hover{color:#fff}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px;font-size:16px;border:0;cursor:pointer}
+  .btn:hover{background:var(--accent-dark)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--ink-3)}
+  .btn.small{padding:9px 15px;font-size:15px}
+  @media (max-width:820px){ nav.main a:not(.btn){display:none} }
+  /* Hero */
+  .hero{padding:84px 0 64px;background:linear-gradient(180deg,#f7f9fc 0%,#fff 100%)}
+  .eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-dark);background:var(--accent-soft);padding:5px 11px;border-radius:999px;margin-bottom:18px}
+  h1{font-size:clamp(34px,5.4vw,56px);line-height:1.08;letter-spacing:-.025em;margin:0 0 20px;max-width:16ch}
+  .lead{font-size:clamp(18px,2.1vw,21px);color:var(--ink-2);max-width:60ch;margin:0 0 30px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
+  .trust{display:flex;flex-wrap:wrap;gap:10px 26px;color:var(--ink-3);font-size:15px;padding:0;margin:0;list-style:none}
+  .trust li{display:flex;align-items:center;gap:8px}
+  .trust li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  /* Sections */
+  section{padding:76px 0}
+  section.soft{background:var(--bg-soft)}
+  h2{font-size:clamp(27px,3.4vw,38px);line-height:1.15;letter-spacing:-.02em;margin:0 0 14px}
+  .sub{color:var(--ink-2);max-width:62ch;margin:0 0 40px;font-size:18px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:860px){.grid3{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .card h3{margin:0 0 8px;font-size:19px;letter-spacing:-.01em}
+  .card p{margin:0;color:var(--ink-2);font-size:16px}
+  .before{font-size:14px;color:var(--ink-3);text-decoration:line-through;text-decoration-color:#c9ced6;margin-bottom:10px;display:block}
+  /* Demo dashboard */
+  .demo{background:#fcfcfb;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 40px -24px rgba(14,26,43,.25)}
+  .demo-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .demo-head strong{font-size:17px}
+  .demo-head span{font-size:13px;color:var(--ink-3)}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+  @media (max-width:700px){.kpis{grid-template-columns:1fr}}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .kpi .lbl{font-size:13px;color:var(--ink-3)}
+  .kpi .val{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums}
+  .kpi .delta{font-size:13px;color:var(--ink-2)}
+  .charts{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}
+  @media (max-width:860px){.charts{grid-template-columns:1fr}}
+  .chart{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;position:relative}
+  .chart h4{margin:0 0 2px;font-size:15px}
+  .chart .note{font-size:12px;color:var(--ink-3);margin:0 0 8px}
+  .chart svg{display:block;width:100%;height:auto;overflow:visible}
+  .chart .axis{fill:#6b7482;font-size:11px}
+  .chart .grid{stroke:#e9ecf0;stroke-width:1}
+  .chart .bar{fill:#2a78d6}
+  .chart .bar:hover,.chart .bar.on{fill:#1c5cab}
+  .chart .hit{fill:transparent;cursor:default}
+  .chart .dlabel{fill:#0e1a2b;font-size:11px;font-weight:600}
+  .tip{position:absolute;pointer-events:none;background:#0e1a2b;color:#fff;font-size:12px;line-height:1.35;padding:7px 9px;border-radius:7px;white-space:nowrap;opacity:0;transform:translate(-50%,-110%);transition:opacity .08s}
+  .tip b{font-weight:600}
+  .demo-foot{font-size:12px;color:var(--ink-3);margin-top:12px}
+  details.table{margin-top:10px;font-size:13px;color:var(--ink-2)}
+  details.table summary{cursor:pointer;color:var(--ink-3)}
+  details.table table{border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+  details.table td,details.table th{padding:3px 12px 3px 0;text-align:left;border-bottom:1px solid var(--line)}
+  /* Pricing */
+  .price-card{display:flex;flex-direction:column}
+  .price-card .tag{font-size:13px;color:var(--ink-3);margin-bottom:6px}
+  .price{font-size:34px;font-weight:700;letter-spacing:-.02em;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+  .price small{font-size:15px;font-weight:500;color:var(--ink-3)}
+  .price-card ul{padding:0;margin:14px 0 0;list-style:none;color:var(--ink-2);font-size:15.5px}
+  .price-card li{padding:6px 0 6px 24px;position:relative;border-top:1px solid var(--line)}
+  .price-card li::before{content:"";position:absolute;left:2px;top:14px;width:10px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+  .price-card.featured{border:2px solid var(--accent);box-shadow:0 18px 40px -26px rgba(42,120,214,.6)}
+  .badge{align-self:flex-start;font-size:12px;font-weight:600;background:var(--accent);color:#fff;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+  .fineprint{font-size:14px;color:var(--ink-3);margin-top:22px}
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s;padding:0;margin:0;list-style:none}
+  @media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.steps{grid-template-columns:1fr}}
+  .steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .steps li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:15px;margin-bottom:12px}
+  .steps h3{margin:0 0 6px;font-size:17px}
+  .steps p{margin:0;color:var(--ink-2);font-size:15.5px}
+  /* About */
+  .about{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:start}
+  @media (max-width:760px){.about{grid-template-columns:1fr;gap:24px}}
+  .monogram{width:180px;height:180px;border-radius:24px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:58px;font-weight:700;letter-spacing:-.03em}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+  @media (max-width:640px){.facts{grid-template-columns:1fr}}
+  .fact{border-left:3px solid var(--accent);padding:2px 0 2px 14px}
+  .fact b{display:block;font-size:24px;letter-spacing:-.02em}
+  .fact span{font-size:14px;color:var(--ink-3)}
+  /* FAQ */
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--accent);font-size:22px;line-height:1}
+  .faq details[open] summary::after{content:"–"}
+  .faq details p{margin:10px 0 0;color:var(--ink-2)}
+  /* Contact */
+  .contact{background:var(--navy);color:#fff;border-radius:22px;padding:48px;display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center}
+  @media (max-width:820px){.contact{grid-template-columns:1fr;padding:32px 24px}}
+  .contact h2{color:#fff}
+  .contact p{color:#c9d2df;margin:0}
+  .contact-list{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+  .contact-list li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 18px}
+  .contact-list small{display:block;color:#9fb0c6;font-size:13px}
+  .contact-list a{color:#fff;font-weight:600;font-size:18px;text-decoration:none;word-break:break-word}
+  .contact-list span{color:#fff;font-weight:600;font-size:18px}
+  /* Footer & legal */
+  footer{padding:34px 0;color:var(--ink-3);font-size:14px;border-top:1px solid var(--line)}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{color:var(--ink-2);margin-left:18px}
+  .legal{padding:60px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink-2)}
+  .legal h2{font-size:26px}
+  .legal h3{font-size:17px;margin:26px 0 6px;color:var(--ink)}
+  .legal p{margin:0 0 10px;max-width:75ch}
+  .ph{background:#fff4cc;padding:0 4px;border-radius:4px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#start" aria-label="Wellpott Analytics – Startseite">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 18 18"><rect x="2" y="9" width="3" height="7" rx="1" fill="#86b6ef"/><rect x="7.5" y="5" width="3" height="11" rx="1" fill="#5598e7"/><rect x="13" y="2" width="3" height="14" rx="1" fill="#fff"/></svg>
+      </span>
+      Wellpott Analytics
+    </a>
+    <nav class="main" aria-label="Hauptnavigation">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#beispiel">Beispiel</a>
+      <a href="#preise">Preise</a>
+      <a href="#ueber-mich">Über mich</a>
+      <a class="btn small" href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main id="start">
+  <div class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Power BI für Selbstständige &amp; Mittelstand</span>
+      <h1>Ihre Zahlen. Auf einen Blick.</h1>
+      <p class="lead">Aus Excel, DATEV oder Ihrer Warenwirtschaft baue ich übersichtliche Power-BI-Dashboards für Umsatz, Kosten und Liquidität – automatisch aktualisiert und zum Festpreis.</p>
+      <div class="cta-row">
+        <a class="btn" href="#kontakt">Kostenloses Erstgespräch (15 Min.)</a>
+        <a class="btn ghost" href="#preise">Festpreise ansehen</a>
+      </div>
+      <ul class="trust">
+        <li>20+ Jahre Konsumgüterindustrie</li>
+        <li>10+ Jahre Reporting &amp; BI im internationalen Konzern</li>
+        <li>Raum Bremen &amp; remote</li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="leistungen">
+    <div class="wrap">
+      <h2>Weniger Excel-Pflege, mehr Überblick</h2>
+      <p class="sub">Viele Unternehmen haben alle Zahlen – aber verteilt auf Dateien, Systeme und Köpfe. Ich führe sie in einem Dashboard zusammen, das sich selbst aktualisiert.</p>
+      <div class="grid3">
+        <div class="card">
+          <span class="before">Zahlen in fünf verschiedenen Excel-Dateien</span>
+          <h3>Ein Dashboard, eine Wahrheit</h3>
+          <p>Umsatz, Kosten, Kunden und Liquidität aus allen Quellen an einem Ort – mit einheitlichen Kennzahlen, auf die sich alle verlassen können.</p>
+        </div>
+        <div class="card">
+          <span class="before">Der Monatsbericht kostet Tage</span>
+          <h3>Aktualisiert sich selbst</h3>
+          <p>Einmal sauber aufgebaut, laufen die Berichte automatisch. Sie sehen den aktuellen Stand – am Schreibtisch oder auf dem Handy.</p>
+        </div>
+        <div class="card">
+          <span class="before">Engpässe fallen erst auf, wenn es knapp wird</span>
+          <h3>Frühwarnung statt Überraschung</h3>
+          <p>Offene Forderungen, Margen und Liquidität im Blick, bevor sie zum Problem werden – damit Entscheidungen auf Fakten beruhen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft" id="beispiel">
+    <div class="wrap">
+      <h2>So kann Ihr Dashboard aussehen</h2>
+      <p class="sub">Ein vereinfachtes Beispiel für einen Handelsbetrieb – mit fiktiven Daten. Ihr Dashboard baue ich auf Ihre Kennzahlen und Abläufe zugeschnitten.</p>
+
+      <div class="demo" role="figure" aria-label="Beispiel-Dashboard mit fiktiven Daten">
+        <div class="demo-head">
+          <strong>Geschäftsübersicht 2026</strong>
+          <span>Beispiel · fiktive Daten · Stand Oktober</span>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="lbl">Umsatz Jan–Okt</div><div class="val">1.067 T€</div><div class="delta">▲ 8,4 % ggü. Vorjahr</div></div>
+          <div class="kpi"><div class="lbl">Rohertragsquote</div><div class="val">38,6 %</div><div class="delta">▲ 1,2 Prozentpunkte ggü. Vorjahr</div></div>
+          <div class="kpi"><div class="lbl">Liquide Mittel</div><div class="val">212 T€</div><div class="delta">davon 23 T€ Forderungen überfällig</div></div>
+        </div>
+        <div class="charts">
+          <div class="chart" id="c-month">
+            <h4>Umsatz je Monat</h4>
+            <p class="note">in T€</p>
+            <svg id="svg-month" viewBox="0 0 520 220" role="img" aria-label="Säulendiagramm: Umsatz je Monat 2026 in Tausend Euro, von 86 im Januar bis 127 im Oktober"></svg>
+            <div class="tip" id="tip-month"></div>
+          </div>
+          <div class="chart" id="c-seg">
+            <h4>Umsatz nach Kundengruppe</h4>
+            <p class="note">Jan–Okt, in T€</p>
+            <svg id="svg-seg" viewBox="0 0 320 220" role="img" aria-label="Balkendiagramm: Umsatz nach Kundengruppe – Handel 412, Gastronomie 298, Industrie 214, Online-Shop 143 Tausend Euro"></svg>
+            <div class="tip" id="tip-seg"></div>
+          </div>
+        </div>
+        <details class="table">
+          <summary>Daten als Tabelle anzeigen</summary>
+          <table>
+            <tr><th>Monat</th><th>Umsatz (T€)</th></tr>
+            <tr><td>Januar</td><td>86</td></tr><tr><td>Februar</td><td>91</td></tr><tr><td>März</td><td>104</td></tr><tr><td>April</td><td>98</td></tr><tr><td>Mai</td><td>112</td></tr>
+            <tr><td>Juni</td><td>118</td></tr><tr><td>Juli</td><td>109</td></tr><tr><td>August</td><td>101</td></tr><tr><td>September</td><td>121</td></tr><tr><td>Oktober</td><td>127</td></tr>
+          </table>
+        </details>
+        <p class="demo-foot">In Power BI ist jedes Element interaktiv: per Klick filtern Sie nach Monat, Kundengruppe oder Filiale.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="preise">
+    <div class="wrap">
+      <h2>Klare Pakete, feste Preise</h2>
+      <p class="sub">Sie wissen vorher, was es kostet. Kein Stundenzähler, keine Überraschungen.</p>
+      <div class="grid3">
+        <div class="card price-card">
+          <div class="tag">Zum Einstieg</div>
+          <h3>Report-Check</h3>
+          <div class="price">490 €</div>
+          <p>Ich schaue mir Ihre bestehenden Auswertungen an und sage Ihnen konkret, was sich verbessern lässt.</p>
+          <ul>
+            <li>Analyse Ihrer Excel- oder Power-BI-Berichte</li>
+            <li>Schriftliche Verbesserungsliste mit Prioritäten</li>
+            <li>Besprechung der Ergebnisse (60 Min.)</li>
+          </ul>
+        </div>
+        <div class="card price-card featured">
+          <span class="badge">Empfohlen</span>
+          <div class="tag">Ihr Dashboard</div>
+          <h3>Dashboard-Paket</h3>
+          <div class="price"><small>ab</small> 1.500 €</div>
+          <p>Ein fertiges Power-BI-Dashboard auf Basis Ihrer Daten – startklar für Sie und Ihr Team.</p>
+          <ul>
+            <li>Anbindung von Excel, DATEV- oder ERP-Exporten</li>
+            <li>Sauberes Datenmodell und klare Kennzahlen</li>
+            <li>Dashboard für Umsatz, Kosten und Liquidität</li>
+            <li>Übergabe mit Einweisung und kurzer Doku</li>
+          </ul>
+        </div>
+        <div class="card price-card">
+          <div class="tag">Laufend</div>
+          <h3>Monatliche Betreuung</h3>
+          <div class="price">640 € <small>/ Monat</small></div>
+          <p>Ihr Dashboard bleibt aktuell und wächst mit Ihren Fragen mit.</p>
+          <ul>
+            <li>Bis zu 8 Stunden Pflege und Anpassungen</li>
+            <li>Neue Auswertungen und Kennzahlen</li>
+            <li>Ansprechpartner bei Fragen</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fineprint">Alle Preise sind Endpreise. Als Kleinunternehmer gemäß § 19 UStG berechne ich keine Umsatzsteuer.</p>
+    </div>
+  </section>
+
+  <section class="soft" id="ablauf">
+    <div class="wrap">
+      <h2>So arbeiten wir zusammen</h2>
+      <p class="sub">Pragmatisch und in überschaubaren Schritten – ohne IT-Großprojekt.</p>
+      <ol class="steps">
+        <li><h3>Erstgespräch</h3><p>15 Minuten, kostenlos: Welche Zahlen haben Sie, welche Fragen wollen Sie beantworten?</p></li>
+        <li><h3>Festpreis-Angebot</h3><p>Sie bekommen ein klares Angebot mit Umfang, Ergebnis und Preis.</p></li>
+        <li><h3>Umsetzung</h3><p>Ich baue Datenmodell und Dashboard – remote, mit kurzen Zwischenständen.</p></li>
+        <li><h3>Übergabe</h3><p>Einweisung, kurze Dokumentation und auf Wunsch laufende Betreuung.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="ueber-mich">
+    <div class="wrap about">
+      <div class="monogram" aria-hidden="true">JW</div>
+      <div>
+        <h2>Über mich</h2>
+        <p>Ich bin John Wellpott. Seit über 20 Jahren arbeite ich in der Konsumgüterindustrie, seit mehr als zehn Jahren verantworte ich dort Reporting und Business Intelligence – zuletzt die Power-BI-Landschaft für Deutschland und Österreich in einem internationalen Konzern: von der Datenanbindung über das Datenmodell bis zum fertigen Dashboard.</p>
+        <p>Unter Wellpott Analytics bringe ich diese Erfahrung zu kleineren Unternehmen. Mein Anspruch: Dashboards, die man versteht, die im Alltag genutzt werden und die sich selbst aktualisieren. Ich sitze in Stuhr bei Bremen und arbeite remote oder bei Ihnen vor Ort.</p>
+        <div class="facts">
+          <div class="fact"><b>20+ Jahre</b><span>Konsumgüter, Vertrieb &amp; Logistik</span></div>
+          <div class="fact"><b>10+ Jahre</b><span>Reporting &amp; Business Intelligence</span></div>
+          <div class="fact"><b>Power BI</b><span>DAX, SQL, Datenmodellierung, ETL</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft faq" id="faq">
+    <div class="wrap">
+      <h2>Häufige Fragen</h2>
+      <p class="sub">Und wenn Ihre Frage nicht dabei ist: einfach anrufen.</p>
+      <details><summary>Brauche ich dafür eine Power-BI-Lizenz?</summary><p>Power BI Desktop ist kostenlos. Wenn Sie Dashboards im Team oder auf dem Handy teilen möchten, benötigen die Nutzer in der Regel eine Power-BI-Lizenz von Microsoft. Welche Variante für Sie passt, klären wir im Erstgespräch.</p></details>
+      <details><summary>Mit welchen Daten arbeiten Sie?</summary><p>Mit allem, was sich exportieren lässt: Excel- und CSV-Dateien, DATEV-Auswertungen, Exporte aus Warenwirtschaft, Kassensystem oder ERP (z. B. Microsoft Dynamics 365 Business Central) sowie Datenbanken.</p></details>
+      <details><summary>Was passiert mit meinen Daten?</summary><p>Ihre Daten bleiben in Ihrer eigenen Umgebung. Ich arbeite nur mit den Daten, die für das Dashboard nötig sind, und unterzeichne auf Wunsch gern eine Vertraulichkeitsvereinbarung.</p></details>
+      <details><summary>Arbeiten Sie auch remote?</summary><p>Ja, die meisten Projekte laufen komplett remote. Im Raum Bremen, Stuhr, Weyhe und Delmenhorst komme ich gern auch vorbei.</p></details>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2>Lassen Sie uns kurz sprechen</h2>
+          <p>Im kostenlosen Erstgespräch (15 Minuten) schauen wir gemeinsam, welche Auswertungen Ihnen am meisten bringen – unverbindlich. Ich melde mich in der Regel innerhalb eines Werktags.</p>
+        </div>
+        <ul class="contact-list">
+          <li><small>Telefon</small><a href="tel:+4915162869583">+49 1516 2869583</a></li>
+          <li><small>E-Mail</small><a href="mailto:jtwellpott@gmail.com">jtwellpott@gmail.com</a></li>
+          <li><small>Standort</small><span>Stuhr bei Bremen · remote deutschlandweit</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Wellpott Analytics</span>
+    <span><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></span>
+  </div>
+</footer>
+
+<div class="legal" id="impressum">
+  <div class="wrap">
+    <h2>Impressum</h2>
+    <h3>Angaben gemäß § 5 DDG</h3>
+    <p>John Wellpott<br>Wellpott Analytics<br><span class="ph">[Straße Hausnummer]</span><br>28816 Stuhr<br>Deutschland</p>
+    <h3>Kontakt</h3>
+    <p>Telefon: +49 1516 2869583<br>E-Mail: jtwellpott@gmail.com</p>
+    <h3>Umsatzsteuer</h3>
+    <p>Kleinunternehmer gemäß § 19 UStG. Es wird keine Umsatzsteuer berechnet.</p>
+    <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
+    <p>John Wellpott, Anschrift wie oben.</p>
+    <h3>Verbraucherstreitbeilegung</h3>
+    <p>Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+  </div>
+</div>
+
+<div class="legal" id="datenschutz">
+  <div class="wrap">
+    <h2>Datenschutzerklärung</h2>
+    <h3>1. Verantwortlicher</h3>
+    <p>John Wellpott, Wellpott Analytics, <span class="ph">[Straße Hausnummer]</span>, 28816 Stuhr, Telefon +49 1516 2869583, E-Mail jtwellpott@gmail.com.</p>
+    <h3>2. Aufruf dieser Website (Server-Logfiles)</h3>
+    <p>Diese Website wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf der Seite verarbeitet GitHub automatisch technisch notwendige Daten, die Ihr Browser übermittelt, insbesondere Ihre IP-Adresse sowie Datum und Uhrzeit des Zugriffs, um die Website auszuliefern und vor Missbrauch zu schützen. Dabei können Daten auch in die USA übermittelt werden. Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse liegt in der sicheren, stabilen und kostengünstigen Bereitstellung der Website. Weitere Informationen finden Sie in der Datenschutzerklärung von GitHub: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement</a>.</p>
+    <h3>3. Keine Cookies, kein Tracking</h3>
+    <p>Diese Website setzt keine Cookies, verwendet keine Analyse- oder Tracking-Werkzeuge und lädt keine Inhalte oder Schriftarten von Drittanbietern nach.</p>
+    <h3>4. Kontaktaufnahme</h3>
+    <p>Wenn Sie mich per E-Mail oder Telefon kontaktieren, verarbeite ich Ihre Angaben (z. B. Name, Kontaktdaten, Inhalt Ihrer Anfrage), um Ihre Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit Ihre Anfrage auf einen Vertrag zielt, ansonsten Art. 6 Abs. 1 lit. f DSGVO. Ich lösche die Daten, sobald sie nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+    <h3>5. Ihre Rechte</h3>
+    <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (Art. 21). Wenden Sie sich dazu einfach an die oben genannten Kontaktdaten.</p>
+    <h3>6. Beschwerderecht</h3>
+    <p>Sie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Landesbeauftragten für den Datenschutz Niedersachsen.</p>
+    <p>Stand: November 2026</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+  function fmt(v){return v.toLocaleString('de-DE');}
+  function roundedTop(x,y,w,h,r){r=Math.min(r,w/2,h);return 'M'+x+','+(y+h)+'V'+(y+r)+'Q'+x+','+y+' '+(x+r)+','+y+'H'+(x+w-r)+'Q'+(x+w)+','+y+' '+(x+w)+','+(y+r)+'V'+(y+h)+'Z';}
+  function roundedRight(x,y,w,h,r){r=Math.min(r,h/2,w);return 'M'+x+','+y+'H'+(x+w-r)+'Q'+(x+w)+','+y+' '+(x+w)+','+(y+r)+'V'+(y+h-r)+'Q'+(x+w)+','+(y+h)+' '+(x+w-r)+','+(y+h)+'H'+x+'Z';}
+  function tipAt(tip,box,svg,cx,cy,html){var sb=svg.getBoundingClientRect(),bb=box.getBoundingClientRect(),vb=svg.viewBox.baseVal,s=sb.width/vb.width;tip.innerHTML=html;tip.style.left=(sb.left-bb.left+cx*s)+'px';tip.style.top=(sb.top-bb.top+cy*s)+'px';tip.style.opacity=1;}
+
+  // Monthly bars
+  var months=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt'];
+  var full=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober'];
+  var vals=[86,91,104,98,112,118,109,101,121,127];
+  var svg=document.getElementById('svg-month'),box=document.getElementById('c-month'),tip=document.getElementById('tip-month');
+  var L=34,R=8,T=18,B=24,W=520,H=220,pw=W-L-R,ph=H-T-B,max=150;
+  [0,50,100,150].forEach(function(t){var y=T+ph-(t/max)*ph;el('line',{x1:L,x2:W-R,y1:y,y2:y,'class':'grid'},svg);var tx=el('text',{x:L-8,y:y+4,'text-anchor':'end','class':'axis'},svg);tx.textContent=t;});
+  var step=pw/vals.length,bw=Math.min(30,step-8);
+  vals.forEach(function(v,i){
+    var x=L+i*step+(step-bw)/2,h=(v/max)*ph,y=T+ph-h;
+    var bar=el('path',{d:roundedTop(x,y,bw,h,4),'class':'bar'},svg);
+    var lb=el('text',{x:x+bw/2,y:H-6,'text-anchor':'middle','class':'axis'},svg);lb.textContent=months[i];
+    if(i===vals.length-1){var dl=el('text',{x:x+bw/2,y:y-6,'text-anchor':'middle','class':'dlabel'},svg);dl.textContent=v;}
+    var hit=el('rect',{x:L+i*step,y:T,width:step,height:ph,'class':'hit'},svg);
+    function on(){bar.classList.add('on');tipAt(tip,box,svg,x+bw/2,y-4,'<b>'+full[i]+'</b><br>'+fmt(v)+' T€');}
+    function off(){bar.classList.remove('on');tip.style.opacity=0;}
+    hit.addEventListener('mouseenter',on);hit.addEventListener('mouseleave',off);hit.addEventListener('touchstart',on,{passive:true});
+  });
+
+  // Segment bars (horizontal)
+  var segs=[['Handel',412],['Gastronomie',298],['Industrie',214],['Online-Shop',143]];
+  var s2=document.getElementById('svg-seg'),box2=document.getElementById('c-seg'),tip2=document.getElementById('tip-seg');
+  var L2=92,R2=40,T2=8,W2=320,rowH=48,bh=22,max2=450,pw2=W2-L2-R2;
+  segs.forEach(function(s,i){
+    var y=T2+i*rowH+(rowH-bh)/2,w=(s[1]/max2)*pw2;
+    var nm=el('text',{x:L2-10,y:y+bh/2+4,'text-anchor':'end','class':'axis'},s2);nm.textContent=s[0];nm.setAttribute('style','font-size:12px;fill:#3d4757');
+    var bar=el('path',{d:roundedRight(L2,y,w,bh,4),'class':'bar'},s2);
+    var vl=el('text',{x:L2+w+6,y:y+bh/2+4,'class':'dlabel'},s2);vl.textContent=s[1];
+    var hit=el('rect',{x:0,y:T2+i*rowH,width:W2,height:rowH,'class':'hit'},s2);
+    var share=Math.round(s[1]/1067*1000)/10;
+    function on(){bar.classList.add('on');tipAt(tip2,box2,s2,L2+w/2,y-2,'<b>'+s[0]+'</b><br>'+fmt(s[1])+' T€ · '+share.toLocaleString('de-DE')+' %');}
+    function off(){bar.classList.remove('on');tip2.style.opacity=0;}
+    hit.addEventListener('mouseenter',on);hit.addEventListener('mouseleave',off);hit.addEventListener('touchstart',on,{passive:true});
+  });
+  el('line',{x1:L2,x2:L2,y1:T2,y2:T2+segs.length*rowH,stroke:'#c9ced6','stroke-width':1},s2);
+})();
+</script>
+</body>
+</html>
