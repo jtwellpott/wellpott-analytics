@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>Wellpott Analytics – Praxiswissen</title>
+  <link>https://wellpott-analytics.de/wissen/</link>
+  <description>Artikel zu Kennzahlen, Excel, DATEV und Power BI.</description>
+  <language>de-de</language>
+  <item>
+    <title>Woran Sie merken, dass Excel als Berichtswerkzeug nicht mehr reicht</title>
+    <link>https://wellpott-analytics.de/wissen/wann-excel-nicht-mehr-reicht/</link>
+    <guid>https://wellpott-analytics.de/wissen/wann-excel-nicht-mehr-reicht/</guid>
+    <pubDate>Mon, 21 Dec 2026 08:00:00 +0100</pubDate>
+    <category>Power BI</category>
+    <description>Sechs Anzeichen, dass Ihr Monatsbericht in Excel mehr Arbeit macht, als er nutzt, und wie ein schrittweiser Umstieg auf Power BI aussieht.</description>
+  </item>
+  <item>
+    <title>Fünf Kennzahlen, die jeder Händler jeden Monat sehen sollte</title>
+    <link>https://wellpott-analytics.de/wissen/fuenf-kennzahlen-fuer-haendler/</link>
+    <guid>https://wellpott-analytics.de/wissen/fuenf-kennzahlen-fuer-haendler/</guid>
+    <pubDate>Mon, 21 Dec 2026 08:00:00 +0100</pubDate>
+    <category>Kennzahlen</category>
+    <description>Rohertragsquote, Lagerumschlag, Reichweite, Forderungslaufzeit und Umsatz je Kunde: was sie aussagen, wie man sie berechnet und worauf man achten muss.</description>
+  </item>
+  <item>
+    <title>Zahlen aus DATEV in Power BI: So fangen Sie an</title>
+    <link>https://wellpott-analytics.de/wissen/datev-zahlen-in-power-bi/</link>
+    <guid>https://wellpott-analytics.de/wissen/datev-zahlen-in-power-bi/</guid>
+    <pubDate>Mon, 21 Dec 2026 08:00:00 +0100</pubDate>
+    <category>Finanzen</category>
+    <description>Viele Unternehmen bekommen ihre Zahlen monatlich als BWA von der Steuerkanzlei. Wie daraus ein Dashboard wird, das sich selbst aktualisiert, und was Sie dafür brauchen.</description>
+  </item>
+</channel>
+</rss>

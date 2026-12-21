@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zahlen aus DATEV in Power BI: So fangen Sie an – Wellpott Analytics</title>
+<meta name="description" content="Viele Unternehmen bekommen ihre Zahlen monatlich als BWA von der Steuerkanzlei. Wie daraus ein Dashboard wird, das sich selbst aktualisiert, und was Sie dafür brauchen.">
+<meta name="theme-color" content="#0f2a3d">
+<link rel="canonical" href="https://wellpott-analytics.de/wissen/datev-zahlen-in-power-bi/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Wellpott Analytics">
+<meta property="og:title" content="Zahlen aus DATEV in Power BI: So fangen Sie an – Wellpott Analytics">
+<meta property="og:description" content="Viele Unternehmen bekommen ihre Zahlen monatlich als BWA von der Steuerkanzlei. Wie daraus ein Dashboard wird, das sich selbst aktualisiert, und was Sie dafür brauchen.">
+<meta property="og:url" content="https://wellpott-analytics.de/wissen/datev-zahlen-in-power-bi/">
+<link rel="alternate" type="application/rss+xml" title="Wellpott Analytics – Praxiswissen" href="/feed.xml">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=20261221">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Zahlen aus DATEV in Power BI: So fangen Sie an",
+  "description": "Viele Unternehmen bekommen ihre Zahlen monatlich als BWA von der Steuerkanzlei. Wie daraus ein Dashboard wird, das sich selbst aktualisiert, und was Sie dafür brauchen.",
+  "datePublished": "2026-12-21",
+  "inLanguage": "de-DE",
+  "mainEntityOfPage": "https://wellpott-analytics.de/wissen/datev-zahlen-in-power-bi/",
+  "author": {
+    "@type": "Person",
+    "name": "John Wellpott",
+    "url": "https://wellpott-analytics.de/#ueber-mich"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Wellpott Analytics",
+    "url": "https://wellpott-analytics.de/"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Wellpott Analytics – Startseite"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f2a3d"/><rect x="7" y="17" width="5" height="9" rx="1" fill="#2e8b7a"/><rect x="13.5" y="12" width="5" height="14" rx="1" fill="#4f9fd1"/><rect x="20" y="6" width="5" height="20" rx="1" fill="#f2b33d"/></svg>Wellpott Analytics</a>
+    <nav class="main" aria-label="Hauptnavigation">
+      <a href="/#leistungen">Leistungen</a><a href="/#preise">Preise</a><a href="/#ueber-mich">Über mich</a><a href="/wissen/" aria-current="page">Praxiswissen</a>
+      <a class="btn small" href="/#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt">
+<div class="seitenkopf">
+  <div class="wrap">
+    <nav class="krumen" aria-label="Brotkrumen"><a href="/">Start</a> / <a href="/wissen/">Praxiswissen</a></nav>
+    <h1>Zahlen aus DATEV in Power BI: So fangen Sie an</h1>
+    <p class="sub"><span class="thema-tag">Finanzen</span> <time datetime="2026-12-21">21. Dezember 2026</time> · 3 Min. Lesezeit · John Wellpott</p>
+  </div>
+</div>
+<section class="eng">
+  <div class="wrap artikel-wrap">
+    <article class="artikel">
+      <p class="einleitung">Viele Unternehmen bekommen ihre Zahlen monatlich als BWA von der Steuerkanzlei. Wie daraus ein Dashboard wird, das sich selbst aktualisiert, und was Sie dafür brauchen.</p>
+      <nav class="toc" aria-label="Inhalt"><strong>Inhalt</strong><ul><li><a href="#was-in-einem-finanz-dashboard-stecken-kann">Was in einem Finanz-Dashboard stecken kann</a></li><li><a href="#welche-daten-sie-brauchen">Welche Daten Sie brauchen</a></li><li><a href="#der-schluessel-eine-saubere-kontenzuordnung">Der Schlüssel: eine saubere Kontenzuordnung</a></li><li><a href="#so-laeuft-es-schritt-fuer-schritt">So läuft es Schritt für Schritt</a></li></ul></nav>
+      <p>In vielen kleinen und mittleren Unternehmen läuft die Buchhaltung über die Steuerkanzlei und damit über DATEV. Einmal im Monat kommt die BWA, vielleicht noch eine Summen- und Saldenliste, und das ist dann der Blick auf die Zahlen. Das funktioniert, hat aber Grenzen: Die BWA ist ein festes Format, sie beantwortet keine Rückfragen, und Vorjahresvergleiche oder Auswertungen nach Kostenstelle muss man sich mühsam zusammensuchen.</p>
+<h2 id="was-in-einem-finanz-dashboard-stecken-kann">Was in einem Finanz-Dashboard stecken kann</h2>
+<ul><li><strong>Umsatz, Rohertrag und Kosten</strong> je Monat, im Vergleich zum Vorjahr und zum Plan</li><li><strong>Kostenarten im Zeitverlauf</strong>, zum Beispiel Personal, Miete, Fahrzeuge, Marketing</li><li><strong>Kostenstellen oder Filialen</strong> im Vergleich, wenn sie in der Buchhaltung gepflegt sind</li><li><strong>Liquidität und offene Posten</strong>, also was auf dem Konto ist und was noch kommt</li></ul>
+<h2 id="welche-daten-sie-brauchen">Welche Daten Sie brauchen</h2>
+<p>Die Grundlage sind Exporte aus der Buchhaltung. In der Regel lassen sich Auswertungen wie Summen- und Saldenliste oder die Buchungen selbst aus DATEV als Excel- oder CSV-Datei exportieren. Welcher Weg für Ihr Unternehmen der einfachste ist, hängt davon ab, ob Sie selbst Zugriff auf DATEV haben oder alles über die Kanzlei läuft. Das klären wir am besten gemeinsam mit Ihrer Steuerberaterin oder Ihrem Steuerberater.</p>
+<p>Wichtig ist vor allem eines: Die Exporte sollten jeden Monat im <strong>gleichen Format</strong> und am <strong>gleichen Ort</strong> abgelegt werden, zum Beispiel in einem festen Ordner auf SharePoint oder OneDrive. Dann kann Power BI sie automatisch einlesen.</p>
+<h2 id="der-schluessel-eine-saubere-kontenzuordnung">Der Schlüssel: eine saubere Kontenzuordnung</h2>
+<p>Ein Kontenrahmen wie SKR 03 oder SKR 04 hat Hunderte Konten. Für ein Dashboard braucht man eine Zuordnung, welche Konten zu welcher Zeile gehören: Umsatz, Wareneinsatz, Personalkosten und so weiter. Diese Zuordnung lege ich einmal als kleine Tabelle an. Sie ist das Herzstück des Finanz-Dashboards, denn sie sorgt dafür, dass die Zahlen mit der BWA übereinstimmen und alle Beteiligten dieselben Begriffe verwenden.</p>
+<h2 id="so-laeuft-es-schritt-fuer-schritt">So läuft es Schritt für Schritt</h2>
+<ol><li><strong>Ein Monat zum Abgleich.</strong> Wir nehmen einen abgeschlossenen Monat und bauen die Zahlen so nach, dass sie mit Ihrer BWA übereinstimmen.</li><li><strong>Historie laden.</strong> Dann kommen die Vorjahre dazu, damit Vergleiche möglich sind.</li><li><strong>Automatisieren.</strong> Neue Exporte landen im festen Ordner, das Dashboard aktualisiert sich.</li><li><strong>Ausbauen.</strong> Plan-Werte, Kostenstellen oder Daten aus der Warenwirtschaft kommen nach und nach dazu.</li></ol>
+<aside class="merksatz"><p>Ein Finanz-Dashboard ersetzt nicht die Steuerkanzlei. Es macht die Zahlen, die dort ohnehin entstehen, für Sie im Alltag nutzbar.</p></aside>
+<p>Sie arbeiten mit DATEV und wollen wissen, ob sich ein Dashboard für Sie lohnt? Im <a href="/#kontakt">kostenlosen Erstgespräch</a> schauen wir in 15 Minuten, welche Daten Sie haben und was daraus werden kann.</p>
+      <aside class="autor">
+        <div class="autor-bild" aria-hidden="true">JW</div>
+        <div><strong>John Wellpott</strong><br>Power BI und Reporting für den Mittelstand, seit über zehn Jahren Business Intelligence in der Konsumgüterindustrie. Sitzt in Stuhr bei Bremen.</div>
+      </aside>
+    </article>
+  </div>
+</section>
+<section class="flaeche"><div class="wrap"><h2>Weiterlesen</h2><div class="artikel-raster"><article class="karte-artikel">
+  <p class="meta"><span class="thema-tag">Power BI</span><time datetime="2026-12-21">21. Dezember 2026</time> · 3 Min. Lesezeit</p>
+  <h3><a href="/wissen/wann-excel-nicht-mehr-reicht/">Woran Sie merken, dass Excel als Berichtswerkzeug nicht mehr reicht</a></h3>
+  <p>Sechs Anzeichen, dass Ihr Monatsbericht in Excel mehr Arbeit macht, als er nutzt, und wie ein schrittweiser Umstieg auf Power BI aussieht.</p>
+  <a class="weiter" href="/wissen/wann-excel-nicht-mehr-reicht/" aria-hidden="true" tabindex="-1">Weiterlesen →</a>
+</article>
+<article class="karte-artikel">
+  <p class="meta"><span class="thema-tag">Kennzahlen</span><time datetime="2026-12-21">21. Dezember 2026</time> · 3 Min. Lesezeit</p>
+  <h3><a href="/wissen/fuenf-kennzahlen-fuer-haendler/">Fünf Kennzahlen, die jeder Händler jeden Monat sehen sollte</a></h3>
+  <p>Rohertragsquote, Lagerumschlag, Reichweite, Forderungslaufzeit und Umsatz je Kunde: was sie aussagen, wie man sie berechnet und worauf man achten muss.</p>
+  <a class="weiter" href="/wissen/fuenf-kennzahlen-fuer-haendler/" aria-hidden="true" tabindex="-1">Weiterlesen →</a>
+</article></div></div></section>
+<section class="eng">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>Ihre Zahlen, auf einen Blick?</h2>
+        <p>Im kostenlosen Erstgespräch (15 Minuten) schauen wir gemeinsam, welche Auswertungen Ihnen am meisten bringen.</p>
+        <a class="btn" href="mailto:kontakt@wellpott-analytics.de?subject=Erstgespr%C3%A4ch%20Dashboard">Erstgespräch per E-Mail anfragen</a>
+      </div>
+      <ul class="contact-list">
+        <li><small>Telefon</small><a href="tel:+4915162869583">+49 1516 2869583</a></li>
+        <li><small>E-Mail</small><a href="mailto:kontakt@wellpott-analytics.de">kontakt@wellpott-analytics.de</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Wellpott Analytics · Stuhr bei Bremen</span>
+    <span><a href="/wissen/">Praxiswissen</a><a href="/feed.xml">RSS</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></span>
+  </div>
+</footer>
+</body>
+</html>

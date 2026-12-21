@@ -1,0 +1,23 @@
+{
+  "name": "Wellpott Analytics",
+  "url": "https://wellpott-analytics.de",
+  "autor": "John Wellpott",
+  "autor_kurz": "Power BI und Reporting für den Mittelstand, seit über zehn Jahren Business Intelligence in der Konsumgüterindustrie. Sitzt in Stuhr bei Bremen.",
+  "ort": "Stuhr bei Bremen",
+  "version": "20261221",
+  "google_verifizierung": "WbBirUqAZRjmDbch4Xqvzz8ZSTmQR5ykayqGRTthKKM",
+  "kontakt": {
+    "email": "kontakt@wellpott-analytics.de",
+    "telefon": "+49 1516 2869583",
+    "telefon_link": "tel:+4915162869583",
+    "strasse": "Johann-Eilers-Weg 29",
+    "plz": "28816",
+    "ort": "Stuhr"
+  },
+  "navigation": [
+    {"text": "Leistungen", "href": "/#leistungen"},
+    {"text": "Preise", "href": "/#preise"},
+    {"text": "Über mich", "href": "/#ueber-mich"},
+    {"text": "Praxiswissen", "href": "/wissen/"}
+  ]
+}
