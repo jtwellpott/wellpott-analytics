@@ -1,0 +1,53 @@
+{
+  "woche": "2027-01-04",
+  "thema": "Warum KI an Excel-Listen scheitert",
+  "saeule": "Daten KI-fit",
+  "freigabe": "John, 21.12.2026 (Entscheidungskarte: Ja, so einplanen)",
+  "beitraege": [
+    {
+      "kanal": "instagram",
+      "zeit": "2027-01-04T18:30:00+01:00",
+      "format": "karussell",
+      "dateien": [
+        "mo-instagram-karussell-01.jpg",
+        "mo-instagram-karussell-02.jpg",
+        "mo-instagram-karussell-03.jpg",
+        "mo-instagram-karussell-04.jpg",
+        "mo-instagram-karussell-05.jpg",
+        "mo-instagram-karussell-06.jpg",
+        "mo-instagram-karussell-07.jpg"
+      ],
+      "text": "KI ist nur so schlau wie die Tabelle, die du ihr gibst. Welcher dieser Fehler ist bei euch Standard?\n\n#excel #künstlicheintelligenz #powerbi #datenqualität #büroalltag"
+    },
+    {
+      "kanal": "linkedin",
+      "zeit": "2027-01-05T07:45:00+01:00",
+      "format": "dokument",
+      "dateien": [
+        "di-linkedin-karussell.pdf"
+      ],
+      "dokumenttitel": "Warum KI an Ihren Excel-Listen scheitert",
+      "text": "Kann KI nicht einfach unsere Excel-Listen auswerten?\n\nDie Frage höre ich gerade ständig. Die ehrliche Antwort: Ja, wenn die Listen es zulassen. Meistens tun sie es nicht.\n\nWoran es in der Praxis scheitert:\n1. Verbundene Zellen und Zwischensummen mitten in der Tabelle\n2. Ein Kunde, drei Schreibweisen: „Müller GmbH“, „Mueller“, „Müller G.m.b.H.“\n3. Monate als Spalten statt als Zeilen\n4. Farben als Information: „rot heißt offen“\n5. Fünf Versionen derselben Datei, und keine ist sicher die aktuelle\n\nFür Menschen ist das lesbar. Für eine KI ist es Rätselraten.\n\nDie gute Nachricht: Das meiste lässt sich in ein, zwei Tagen beheben. Davon profitiert nicht nur die KI, sondern jeder Monatsbericht.\n\nWas ist der häufigste Datenfehler in Ihrem Unternehmen?\n\n#KI #Excel #PowerBI #Mittelstand #Datenqualität"
+    },
+    {
+      "kanal": "instagram",
+      "zeit": "2027-01-06T18:30:00+01:00",
+      "format": "bild",
+      "dateien": [
+        "mi-instagram-einzelgrafik-01.jpg"
+      ],
+      "text": "Der Shortcut, der mehr für deine KI tut als jeder Prompt. Probier ihn heute an einer deiner Listen aus.\n\n#excel #exceltipps #künstlicheintelligenz #powerbi #büroalltag"
+    },
+    {
+      "kanal": "instagram",
+      "zeit": "2027-01-08T18:30:00+01:00",
+      "format": "karussell",
+      "dateien": [
+        "fr-instagram-checkliste-01.jpg",
+        "fr-instagram-checkliste-02.jpg",
+        "fr-instagram-checkliste-03.jpg"
+      ],
+      "text": "Schick das an die Person, die bei euch die Liste pflegt. Sie wird es dir danken.\n\n#excel #künstlicheintelligenz #powerbi #datenqualität #büroalltag"
+    }
+  ]
+}
