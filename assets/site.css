@@ -261,3 +261,17 @@
   @media (max-width:420px){.logo{font-size:16px;gap:8px}.logo svg{width:28px;height:28px}nav.main{gap:12px}nav.main a{font-size:14px}.btn.small{padding:8px 12px}}
   header.top .wrap{gap:12px}
   @media (max-width:420px){nav.main a[href="/wissen/"]{font-size:0}nav.main a[href="/wissen/"]::after{content:"Wissen";font-size:14px}}
+
+  /* ---------- Fotos ---------- */
+  .trust{margin-bottom:24px}
+  .ansprechpartner{display:inline-flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--linie);border-radius:999px;padding:6px 20px 6px 6px;text-decoration:none;color:var(--ink-2);font-size:14.5px;line-height:1.35;margin-bottom:48px;box-shadow:0 12px 30px -24px rgba(15,42,61,.6)}
+  .ansprechpartner img{display:block;width:56px;height:56px;border-radius:50%;object-fit:cover}
+  .ansprechpartner b{display:block;color:var(--tiefsee);font-size:15.5px}
+  .ansprechpartner:hover{border-color:var(--weser-hell)}
+  .portrait{margin:0;position:relative;max-width:320px}
+  .portrait img{display:block;width:100%;height:auto;border-radius:24px;box-shadow:0 30px 60px -36px rgba(15,42,61,.8)}
+  .portrait::before{content:"";position:absolute;inset:18px -18px -18px 18px;border-radius:24px;background:var(--kran);z-index:-1}
+  .portrait figcaption{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:6px;background:rgba(15,42,61,.88);color:#fff;font-size:13.5px;font-weight:600;border-radius:999px;padding:6px 12px}
+  #ueber-mich .about{isolation:isolate}
+  .autor-bild{background:none;overflow:hidden;width:72px;height:72px}
+  .autor-bild img{display:block;width:72px;height:72px;border-radius:50%;object-fit:cover}

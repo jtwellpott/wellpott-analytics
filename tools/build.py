@@ -384,7 +384,7 @@ def artikelseite(a, alle):
       {toc}
       {a['html']}
       <aside class="autor">
-        <div class="autor-bild" aria-hidden="true">JW</div>
+        <picture class="autor-bild"><source srcset="/assets/img/john-wellpott-160.webp" type="image/webp"><img src="/assets/img/john-wellpott-160.jpg" width="72" height="72" alt="John Wellpott"></picture>
         <div><strong>{e(SITE['autor'])}</strong><br>{e(SITE['autor_kurz'])}</div>
       </aside>
     </article>
