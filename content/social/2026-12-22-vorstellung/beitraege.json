@@ -1,0 +1,30 @@
+{
+  "woche": "2026-12-22",
+  "thema": "Vorstellung vor der Pause bis 4. Januar",
+  "freigabe": "",
+  "beitraege": [
+    {
+      "kanal": "linkedin",
+      "zeit": "2026-12-22T07:45:00+01:00",
+      "format": "text",
+      "dateien": [],
+      "text": "Ein Vorsatz für 2027, der mehr bringt als jedes neue KI-Werkzeug: die eigenen Daten aufräumen.\n\nWenn es um KI im Büro geht, landen Gespräche schnell an derselben Stelle. Die Technik wäre da, aber die Excel-Listen geben es nicht her: verbundene Zellen, drei Schreibweisen für denselben Kunden, die fünfte Version derselben Datei.\n\nAb Januar schreibe ich hier einmal pro Woche über genau das: wie Daten aufgebaut sein müssen, damit Excel, Power BI und KI wirklich damit arbeiten können. Praktisch und ohne Fachchinesisch.\n\nWelches Datenthema sollte ich mir als Erstes vornehmen?\n\nIch wünsche Ihnen schöne Feiertage.\n\n#KI #Excel #PowerBI #Datenqualität"
+    },
+    {
+      "kanal": "instagram",
+      "zeit": "2026-12-22T18:30:00+01:00",
+      "format": "karussell",
+      "dateien": [
+        "di-instagram-vorstellung-01.jpg",
+        "di-instagram-vorstellung-02.jpg",
+        "di-instagram-vorstellung-03.jpg"
+      ],
+      "alttexte": [
+        "Foto von John Wellpott. Hallo, ich bin John. Ich mache Daten fit für KI: Excel, Power BI und KI im Büroalltag, praktisch erklärt.",
+        "Was dich hier erwartet, ab 4. Januar: Montag ein Datenproblem und wie du es löst, Mittwoch ein Handgriff für Excel oder KI, Freitag eine Checkliste zum Weiterschicken.",
+        "Schlussfolie mit Foto von John Wellpott: Was nervt dich an deinen Excel-Listen am meisten? Schreib es in die Kommentare."
+      ],
+      "text": "Hallo, ich bin John aus Stuhr bei Bremen. Ich arbeite seit Jahren mit Excel, Power BI und Berichten und zeige dir hier, wie du deine Daten so aufbaust, dass KI wirklich etwas damit anfangen kann.\n\nAb 4. Januar gibt es jeden Montag, Mittwoch und Freitag einen Handgriff für deinen Büroalltag. Bis dahin schöne Feiertage.\n\nWas nervt dich an deinen Excel-Listen am meisten? Schreib es in die Kommentare.\n\n#excel #powerbi #künstlicheintelligenz #datenqualität #büroalltag"
+    }
+  ]
+}
