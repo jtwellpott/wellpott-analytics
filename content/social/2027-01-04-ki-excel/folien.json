@@ -1,0 +1,769 @@
+{
+ "decks": [
+  {
+   "datei": "mo-instagram-karussell",
+   "format": "jpg",
+   "marke": "wellpott",
+   "folien": [
+    {
+     "typ": "titel",
+     "kicker": "Daten KI-fit machen",
+     "h1": "Warum KI an deiner Excel-Liste scheitert",
+     "unter": "5 Gründe und wie du sie behebst"
+    },
+    {
+     "typ": "vergleich",
+     "nr": 1,
+     "h2": "Verbundene Zellen",
+     "vorher": {
+      "spalten": [
+       "Region",
+       "Kunde",
+       {
+        "t": "Umsatz",
+        "r": true
+       }
+      ],
+      "zeilen": [
+       [
+        {
+         "t": "Nord",
+         "rowspan": 3,
+         "cls": "merge"
+        },
+        "Bäcker Kock",
+        "1.200"
+       ],
+       [
+        "Hof Meyer",
+        "800"
+       ],
+       [
+        "Café Weser",
+        "950"
+       ]
+      ]
+     },
+     "besser": {
+      "spalten": [
+       "Region",
+       "Kunde",
+       {
+        "t": "Umsatz",
+        "r": true
+       }
+      ],
+      "zeilen": [
+       [
+        "Nord",
+        "Bäcker Kock",
+        "1.200"
+       ],
+       [
+        "Nord",
+        "Hof Meyer",
+        "800"
+       ],
+       [
+        "Nord",
+        "Café Weser",
+        "950"
+       ]
+      ]
+     },
+     "tipp": "<b>Jede Zeile ein Datensatz,</b> jede Spalte ein Merkmal. Dann weiß auch die KI, wozu „Hof Meyer“ gehört."
+    },
+    {
+     "typ": "vergleich",
+     "nr": 2,
+     "h2": "Ein Kunde, drei Schreibweisen",
+     "vorher": {
+      "spalten": [
+       "Kunde",
+       {
+        "t": "Umsatz",
+        "r": true
+       }
+      ],
+      "zeilen": [
+       [
+        {
+         "t": "Müller GmbH",
+         "cls": "falsch"
+        },
+        "1.200"
+       ],
+       [
+        {
+         "t": "Mueller",
+         "cls": "falsch"
+        },
+        "800"
+       ],
+       [
+        {
+         "t": "Müller G.m.b.H.",
+         "cls": "falsch"
+        },
+        "950"
+       ]
+      ],
+      "notiz": "Für die KI sind das drei Kunden."
+     },
+     "besser": {
+      "spalten": [
+       "Kd.-Nr.",
+       "Kunde"
+      ],
+      "zeilen": [
+       [
+        "K-1042",
+        "Müller GmbH"
+       ],
+       [
+        "K-1042",
+        "Müller GmbH"
+       ],
+       [
+        "K-1042",
+        "Müller GmbH"
+       ]
+      ]
+     },
+     "tipp": "<b>Kundennummer statt Name</b> als Schlüssel. Namen dürfen sich ändern, die Nummer bleibt."
+    },
+    {
+     "typ": "vergleich",
+     "nr": 3,
+     "h2": "Monate nebeneinander",
+     "vorher": {
+      "spalten": [
+       "Artikel",
+       {
+        "t": "Jan",
+        "r": true
+       },
+       {
+        "t": "Feb",
+        "r": true
+       },
+       {
+        "t": "Mär",
+        "r": true
+       }
+      ],
+      "zeilen": [
+       [
+        "Brot",
+        "120",
+        "135",
+        "128"
+       ],
+       [
+        "Kuchen",
+        "40",
+        "38",
+        "52"
+       ]
+      ],
+      "notiz": "Jeder neue Monat ist eine neue Spalte."
+     },
+     "besser": {
+      "spalten": [
+       "Artikel",
+       "Monat",
+       {
+        "t": "Menge",
+        "r": true
+       }
+      ],
+      "zeilen": [
+       [
+        "Brot",
+        "Jan",
+        "120"
+       ],
+       [
+        "Brot",
+        "Feb",
+        "135"
+       ],
+       [
+        "Brot",
+        "Mär",
+        "128"
+       ],
+       [
+        "Kuchen",
+        "Jan",
+        "40"
+       ]
+      ]
+     },
+     "tipp": "<b>Eine Spalte Monat, eine Spalte Wert.</b> Power Query „entpivotiert“ das in zwei Klicks."
+    },
+    {
+     "typ": "vergleich",
+     "nr": 4,
+     "h2": "Farbe als Information",
+     "vorher": {
+      "spalten": [
+       "Rechnung",
+       {
+        "t": "Betrag",
+        "r": true
+       }
+      ],
+      "zeilen": [
+       {
+        "cls": "gelbz",
+        "zellen": [
+         "R-2031",
+         "480"
+        ]
+       },
+       {
+        "cls": "gruenz",
+        "zellen": [
+         "R-2032",
+         "1.150"
+        ]
+       },
+       {
+        "cls": "gelbz",
+        "zellen": [
+         "R-2033",
+         "320"
+        ]
+       }
+      ],
+      "notiz": "Was heißt Gelb? Weiß nur, wer es markiert hat."
+     },
+     "besser": {
+      "spalten": [
+       "Rechnung",
+       {
+        "t": "Betrag",
+        "r": true
+       },
+       "Status"
+      ],
+      "zeilen": [
+       [
+        "R-2031",
+        "480",
+        "offen"
+       ],
+       [
+        "R-2032",
+        "1.150",
+        "bezahlt"
+       ],
+       [
+        "R-2033",
+        "320",
+        "offen"
+       ]
+      ]
+     },
+     "tipp": "<b>Eine Spalte „Status“.</b> Die Farbe darf zusätzlich bleiben, aber nie die einzige Information sein."
+    },
+    {
+     "typ": "vergleich",
+     "nr": 5,
+     "h2": "Zwischensummen in der Liste",
+     "vorher": {
+      "spalten": [
+       "Region",
+       "Kunde",
+       {
+        "t": "Umsatz",
+        "r": true
+       }
+      ],
+      "zeilen": [
+       [
+        "Nord",
+        "Bäcker Kock",
+        "1.200"
+       ],
+       [
+        "Nord",
+        "Hof Meyer",
+        "800"
+       ],
+       {
+        "cls": "summe",
+        "zellen": [
+         {
+          "t": "Summe Nord",
+          "colspan": 2
+         },
+         "2.000"
+        ]
+       },
+       [
+        "Süd",
+        "Café Weser",
+        "950"
+       ]
+      ],
+      "notiz": "Die KI zählt die Summe als Kunden mit."
+     },
+     "besser": {
+      "spalten": [
+       "Region",
+       "Kunde",
+       {
+        "t": "Umsatz",
+        "r": true
+       }
+      ],
+      "zeilen": [
+       [
+        "Nord",
+        "Bäcker Kock",
+        "1.200"
+       ],
+       [
+        "Nord",
+        "Hof Meyer",
+        "800"
+       ],
+       [
+        "Süd",
+        "Café Weser",
+        "950"
+       ]
+      ]
+     },
+     "tipp": "<b>Summen gehören in die Auswertung,</b> nicht in die Daten. Pivot oder Power BI rechnen sie aus."
+    },
+    {
+     "typ": "schluss",
+     "h2": "KI ist nur so schlau wie die Tabelle, die du ihr gibst.",
+     "ruf": "Schick das dem Kollegen, der gerade Copilot ausprobiert."
+    }
+   ]
+  },
+  {
+   "datei": "di-linkedin-karussell",
+   "format": "pdf",
+   "marke": "person",
+   "folien": [
+    {
+     "typ": "titel",
+     "kicker": "Daten KI-fit machen",
+     "h1": "Warum KI an <span style=\"white-space:nowrap\">Excel-Listen</span> scheitert",
+     "unter": "Fünf typische Ursachen und wie sie sich beheben lassen"
+    },
+    {
+     "typ": "vergleich",
+     "nr": 1,
+     "h2": "Verbundene Zellen",
+     "vorher": {
+      "spalten": [
+       "Region",
+       "Kunde",
+       {
+        "t": "Umsatz",
+        "r": true
+       }
+      ],
+      "zeilen": [
+       [
+        {
+         "t": "Nord",
+         "rowspan": 3,
+         "cls": "merge"
+        },
+        "Bäcker Kock",
+        "1.200"
+       ],
+       [
+        "Hof Meyer",
+        "800"
+       ],
+       [
+        "Café Weser",
+        "950"
+       ]
+      ]
+     },
+     "besser": {
+      "spalten": [
+       "Region",
+       "Kunde",
+       {
+        "t": "Umsatz",
+        "r": true
+       }
+      ],
+      "zeilen": [
+       [
+        "Nord",
+        "Bäcker Kock",
+        "1.200"
+       ],
+       [
+        "Nord",
+        "Hof Meyer",
+        "800"
+       ],
+       [
+        "Nord",
+        "Café Weser",
+        "950"
+       ]
+      ]
+     },
+     "tipp": "<b>Jede Zeile ein Datensatz,</b> jede Spalte ein Merkmal. Dann weiß auch die KI, wozu „Hof Meyer“ gehört."
+    },
+    {
+     "typ": "vergleich",
+     "nr": 2,
+     "h2": "Ein Kunde, drei Schreibweisen",
+     "vorher": {
+      "spalten": [
+       "Kunde",
+       {
+        "t": "Umsatz",
+        "r": true
+       }
+      ],
+      "zeilen": [
+       [
+        {
+         "t": "Müller GmbH",
+         "cls": "falsch"
+        },
+        "1.200"
+       ],
+       [
+        {
+         "t": "Mueller",
+         "cls": "falsch"
+        },
+        "800"
+       ],
+       [
+        {
+         "t": "Müller G.m.b.H.",
+         "cls": "falsch"
+        },
+        "950"
+       ]
+      ],
+      "notiz": "Für die KI sind das drei Kunden."
+     },
+     "besser": {
+      "spalten": [
+       "Kd.-Nr.",
+       "Kunde"
+      ],
+      "zeilen": [
+       [
+        "K-1042",
+        "Müller GmbH"
+       ],
+       [
+        "K-1042",
+        "Müller GmbH"
+       ],
+       [
+        "K-1042",
+        "Müller GmbH"
+       ]
+      ]
+     },
+     "tipp": "<b>Kundennummer statt Name</b> als Schlüssel. Namen dürfen sich ändern, die Nummer bleibt."
+    },
+    {
+     "typ": "vergleich",
+     "nr": 3,
+     "h2": "Monate nebeneinander",
+     "vorher": {
+      "spalten": [
+       "Artikel",
+       {
+        "t": "Jan",
+        "r": true
+       },
+       {
+        "t": "Feb",
+        "r": true
+       },
+       {
+        "t": "Mär",
+        "r": true
+       }
+      ],
+      "zeilen": [
+       [
+        "Brot",
+        "120",
+        "135",
+        "128"
+       ],
+       [
+        "Kuchen",
+        "40",
+        "38",
+        "52"
+       ]
+      ],
+      "notiz": "Jeder neue Monat ist eine neue Spalte."
+     },
+     "besser": {
+      "spalten": [
+       "Artikel",
+       "Monat",
+       {
+        "t": "Menge",
+        "r": true
+       }
+      ],
+      "zeilen": [
+       [
+        "Brot",
+        "Jan",
+        "120"
+       ],
+       [
+        "Brot",
+        "Feb",
+        "135"
+       ],
+       [
+        "Brot",
+        "Mär",
+        "128"
+       ],
+       [
+        "Kuchen",
+        "Jan",
+        "40"
+       ]
+      ]
+     },
+     "tipp": "<b>Eine Spalte Monat, eine Spalte Wert.</b> Power Query „entpivotiert“ das in zwei Klicks."
+    },
+    {
+     "typ": "vergleich",
+     "nr": 4,
+     "h2": "Farbe als Information",
+     "vorher": {
+      "spalten": [
+       "Rechnung",
+       {
+        "t": "Betrag",
+        "r": true
+       }
+      ],
+      "zeilen": [
+       {
+        "cls": "gelbz",
+        "zellen": [
+         "R-2031",
+         "480"
+        ]
+       },
+       {
+        "cls": "gruenz",
+        "zellen": [
+         "R-2032",
+         "1.150"
+        ]
+       },
+       {
+        "cls": "gelbz",
+        "zellen": [
+         "R-2033",
+         "320"
+        ]
+       }
+      ],
+      "notiz": "Was heißt Gelb? Weiß nur, wer es markiert hat."
+     },
+     "besser": {
+      "spalten": [
+       "Rechnung",
+       {
+        "t": "Betrag",
+        "r": true
+       },
+       "Status"
+      ],
+      "zeilen": [
+       [
+        "R-2031",
+        "480",
+        "offen"
+       ],
+       [
+        "R-2032",
+        "1.150",
+        "bezahlt"
+       ],
+       [
+        "R-2033",
+        "320",
+        "offen"
+       ]
+      ]
+     },
+     "tipp": "<b>Eine Spalte „Status“.</b> Die Farbe darf zusätzlich bleiben, aber nie die einzige Information sein."
+    },
+    {
+     "typ": "vergleich",
+     "nr": 5,
+     "h2": "Zwischensummen in der Liste",
+     "vorher": {
+      "spalten": [
+       "Region",
+       "Kunde",
+       {
+        "t": "Umsatz",
+        "r": true
+       }
+      ],
+      "zeilen": [
+       [
+        "Nord",
+        "Bäcker Kock",
+        "1.200"
+       ],
+       [
+        "Nord",
+        "Hof Meyer",
+        "800"
+       ],
+       {
+        "cls": "summe",
+        "zellen": [
+         {
+          "t": "Summe Nord",
+          "colspan": 2
+         },
+         "2.000"
+        ]
+       },
+       [
+        "Süd",
+        "Café Weser",
+        "950"
+       ]
+      ],
+      "notiz": "Die KI zählt die Summe als Kunden mit."
+     },
+     "besser": {
+      "spalten": [
+       "Region",
+       "Kunde",
+       {
+        "t": "Umsatz",
+        "r": true
+       }
+      ],
+      "zeilen": [
+       [
+        "Nord",
+        "Bäcker Kock",
+        "1.200"
+       ],
+       [
+        "Nord",
+        "Hof Meyer",
+        "800"
+       ],
+       [
+        "Süd",
+        "Café Weser",
+        "950"
+       ]
+      ]
+     },
+     "tipp": "<b>Summen gehören in die Auswertung,</b> nicht in die Daten. Pivot oder Power BI rechnen sie aus."
+    },
+    {
+     "typ": "schluss",
+     "h2": "KI ist nur so gut wie die Datenstruktur dahinter.",
+     "ruf": "Saubere Tabellen sind die Voraussetzung für jede belastbare Auswertung, mit oder ohne KI."
+    }
+   ]
+  },
+  {
+   "datei": "mi-instagram-einzelgrafik",
+   "format": "jpg",
+   "marke": "wellpott",
+   "folien": [
+    {
+     "typ": "handgriff",
+     "tasten": [
+      "Strg",
+      "T"
+     ],
+     "h2": "Macht aus deiner Liste eine intelligente Tabelle.",
+     "punkte": [
+      "bekommt einen Namen, den du ändern kannst, z.&nbsp;B. <code>tbl_Umsatz</code>",
+      "feste Spaltenüberschriften, Filter inklusive",
+      "wächst automatisch mit, wenn du Zeilen ergänzt"
+     ],
+     "tipp": "Copilot, Power Query und Power BI kommen damit <b>deutlich besser</b> zurecht."
+    }
+   ]
+  },
+  {
+   "datei": "fr-instagram-checkliste",
+   "format": "jpg",
+   "marke": "wellpott",
+   "folien": [
+    {
+     "typ": "titel",
+     "kicker": "Checkliste",
+     "h1": "Ist deine Liste <span style=\"white-space:nowrap\">KI-fit?</span>",
+     "unter": "Der 7-Punkte-Check in zwei Minuten. Nimm dir eine echte Liste vor und hak ab."
+    },
+    {
+     "typ": "checkliste",
+     "h2": "Der 7-Punkte-Check",
+     "punkte": [
+      [
+       "Eine Zeile ist ein Datensatz",
+       "keine verbundenen Zellen"
+      ],
+      [
+       "Genau eine Überschriftenzeile",
+       "keine leeren Spalten dazwischen"
+      ],
+      [
+       "Eindeutige Schlüssel",
+       "Kunden- oder Artikelnummer"
+      ],
+      [
+       "Datum als echtes Datum",
+       "nicht als Text wie „März 25“"
+      ],
+      [
+       "Keine Summen, keine Farben als Info",
+       "das erledigt die Auswertung"
+      ],
+      [
+       "Einheitliche Schreibweisen",
+       "Müller GmbH heißt immer Müller GmbH"
+      ],
+      [
+       "Eine aktuelle Version an einem festen Ort",
+       "kein „final_v3_neu.xlsx“"
+      ]
+     ]
+    },
+    {
+     "typ": "schluss",
+     "h2": "Weniger als 5 Haken? Erst aufräumen, dann KI.",
+     "ruf": "Schick das an die Person, die bei euch die Liste pflegt. Sie wird es dir danken."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "decks": [
+  {"datei": "di-instagram-vorstellung", "format": "jpg", "marke": "wellpott", "folien": [
+   {"typ": "vorstellung", "kicker": "Hallo, ich bin John", "h1": "Ich mache Daten fit für KI.", "unter": "Excel, Power BI und KI im Büroalltag, praktisch erklärt."},
+   {"typ": "liste", "kicker": "Ab 4. Januar", "h2": "Was dich hier erwartet", "punkte": [
+     {"etikett": "Mo", "t": "Ein Datenproblem und wie du es löst", "u": "Vorher und nachher, an einer echten Liste erklärt"},
+     {"etikett": "Mi", "t": "Ein Handgriff für Excel oder KI", "u": "Shortcut, Formel oder Prompt, in einer Minute erledigt"},
+     {"etikett": "Fr", "t": "Eine Checkliste zum Weiterschicken", "u": "für die Person, die bei euch die Liste pflegt"}],
+    "tipp": "Jede Woche ein Thema, <b>praktisch und ohne Fachchinesisch.</b>"},
+   {"typ": "schluss", "h2": "Was nervt dich an deinen Excel-Listen am meisten?", "ruf": "Schreib es in die Kommentare. Daraus mache ich die ersten Posts."}
+  ]}
+ ]
+}
