@@ -2,6 +2,28 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://wellpott-analytics.de/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://wellpott-analytics.de/wissen/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://wellpott-analytics.de/impressum/</loc>
+  </url>
+  <url>
+    <loc>https://wellpott-analytics.de/datenschutz/</loc>
+  </url>
+  <url>
+    <loc>https://wellpott-analytics.de/wissen/wann-excel-nicht-mehr-reicht/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://wellpott-analytics.de/wissen/fuenf-kennzahlen-fuer-haendler/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://wellpott-analytics.de/wissen/datev-zahlen-in-power-bi/</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
 </urlset>

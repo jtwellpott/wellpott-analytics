@@ -1,0 +1,492 @@
+"""Erzeugt alle HTML-Seiten von wellpott-analytics.de.
+
+Aufruf:  python3 tools/build.py
+Braucht nur Python 3 (keine Zusatzpakete).
+
+Quellen:
+  content/site.json        Name, Kontakt, Navigation
+  content/artikel/*.md     Praxiswissen-Artikel (Kopfteil + Markdown, siehe README)
+  src/start.html           Inhalt der Startseite ({{WISSEN}} = neueste Artikel)
+  src/impressum.html       Impressum
+  src/datenschutz.html     Datenschutzerklärung
+  assets/                  site.css, demo.js, favicon.svg
+
+Ergebnis (im Hauptordner, weil GitHub Pages direkt aus main ausliefert):
+  index.html, wissen/, wissen/<slug>/, impressum/, datenschutz/, 404.html,
+  feed.xml, sitemap.xml, robots.txt
+"""
+import json
+import re
+import shutil
+from datetime import date
+from html import escape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = json.loads((ROOT / "content" / "site.json").read_text(encoding="utf-8"))
+URL = SITE["url"].rstrip("/")
+MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli",
+          "August", "September", "Oktober", "November", "Dezember"]
+
+
+def e(s):
+    return escape(str(s), quote=True)
+
+
+def datum_lang(d):
+    return f"{d.day}. {MONATE[d.month - 1]} {d.year}"
+
+
+# ---------------------------------------------------------------- Markdown (kleiner Umfang)
+
+def inline(t):
+    t = e(t)
+    t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", t)
+
+    def link(m):
+        text, href = m.group(1), m.group(2)
+        extern = href.startswith("http")
+        attr = ' rel="noopener"' if extern else ""
+        return f'<a href="{href}"{attr}>{text}</a>'
+
+    return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, t)
+
+
+def markdown(text):
+    """Absätze, ##/### Überschriften, Listen (- und 1.), > Merksatz, Tabellen mit |."""
+    zeilen = text.strip("\n").split("\n")
+    out, i, inhalt = [], 0, []
+    while i < len(zeilen):
+        z = zeilen[i]
+        s = z.strip()
+        if not s:
+            i += 1
+            continue
+        m = re.match(r"(#{2,3})\s+(.*)", s)
+        if m:
+            ebene = len(m.group(1))
+            titel = m.group(2).strip()
+            anker = slugify(titel)
+            if ebene == 2:
+                inhalt.append((anker, titel))
+            out.append(f'<h{ebene} id="{anker}">{inline(titel)}</h{ebene}>')
+            i += 1
+            continue
+        if s.startswith("|"):
+            block = []
+            while i < len(zeilen) and zeilen[i].strip().startswith("|"):
+                block.append([c.strip() for c in zeilen[i].strip().strip("|").split("|")])
+                i += 1
+            kopf, rest = block[0], [r for r in block[1:] if not all(re.fullmatch(r":?-+:?", c) for c in r)]
+            h = "".join(f"<th>{inline(c)}</th>" for c in kopf)
+            b = "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in rest)
+            out.append(f'<div class="tabelle"><table><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>')
+            continue
+        if s.startswith(">"):
+            block = []
+            while i < len(zeilen) and zeilen[i].strip().startswith(">"):
+                block.append(zeilen[i].strip()[1:].strip())
+                i += 1
+            out.append(f'<aside class="merksatz"><p>{inline(" ".join(block))}</p></aside>')
+            continue
+        if re.match(r"[-*]\s+", s) or re.match(r"\d+\.\s+", s):
+            nummeriert = bool(re.match(r"\d+\.\s+", s))
+            muster = r"\d+\.\s+" if nummeriert else r"[-*]\s+"
+            punkte = []
+            while i < len(zeilen) and re.match(muster, zeilen[i].strip()):
+                punkte.append(re.sub(muster, "", zeilen[i].strip(), count=1))
+                i += 1
+                while i < len(zeilen) and zeilen[i].startswith("   ") and zeilen[i].strip():
+                    punkte[-1] += " " + zeilen[i].strip()
+                    i += 1
+            tag = "ol" if nummeriert else "ul"
+            out.append(f"<{tag}>" + "".join(f"<li>{inline(p)}</li>" for p in punkte) + f"</{tag}>")
+            continue
+        absatz = []
+        while i < len(zeilen) and zeilen[i].strip() and not re.match(r"(#{2,3}\s|\||>|[-*]\s|\d+\.\s)", zeilen[i].strip()):
+            absatz.append(zeilen[i].strip())
+            i += 1
+        out.append(f"<p>{inline(' '.join(absatz))}</p>")
+    return "\n".join(out), inhalt
+
+
+def slugify(t):
+    t = t.lower()
+    for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
+        t = t.replace(a, b)
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
+# ---------------------------------------------------------------- Artikel
+
+def lade_artikel():
+    liste = []
+    for pfad in sorted((ROOT / "content" / "artikel").glob("*.md")):
+        roh = pfad.read_text(encoding="utf-8")
+        m = re.match(r"---\n(.*?)\n---\n(.*)", roh, re.S)
+        if not m:
+            raise SystemExit(f"{pfad.name}: Kopfteil zwischen --- fehlt")
+        kopf = {}
+        for z in m.group(1).splitlines():
+            if z.strip():
+                k, v = z.split(":", 1)
+                kopf[k.strip()] = v.strip()
+        for pflicht in ("titel", "datum", "beschreibung", "thema"):
+            if pflicht not in kopf:
+                raise SystemExit(f"{pfad.name}: '{pflicht}' fehlt im Kopfteil")
+        if kopf.get("entwurf", "").lower() in ("ja", "true"):
+            continue
+        d = date.fromisoformat(kopf["datum"])
+        if d > date.today():
+            continue  # geplante Artikel erscheinen erst ab ihrem Datum
+        slug = kopf.get("slug") or re.sub(r"^\d{4}-\d{2}-\d{2}-", "", pfad.stem)
+        html, inhalt = markdown(m.group(2))
+        woerter = len(re.findall(r"\w+", m.group(2)))
+        liste.append({
+            "slug": slug, "titel": kopf["titel"], "datum": d, "thema": kopf["thema"],
+            "beschreibung": kopf["beschreibung"], "html": html, "inhalt": inhalt,
+            "minuten": max(1, -(-woerter // 180)), "datei": pfad.name,
+        })
+    slugs = [a["slug"] for a in liste]
+    doppelt = {s for s in slugs if slugs.count(s) > 1}
+    if doppelt:
+        raise SystemExit(f"Doppelte Adressen: {', '.join(sorted(doppelt))}")
+    liste.sort(key=lambda a: (a["datum"], a["datei"]), reverse=True)
+    return liste
+
+
+# ---------------------------------------------------------------- Seitenrahmen
+
+LOGO = ('<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f2a3d"/>'
+        '<rect x="7" y="17" width="5" height="9" rx="1" fill="#2e8b7a"/><rect x="13.5" y="12" width="5" height="14" rx="1" fill="#4f9fd1"/>'
+        '<rect x="20" y="6" width="5" height="20" rx="1" fill="#f2b33d"/></svg>')
+
+
+def seite(*, pfad, titel, beschreibung, inhalt, typ="website", jsonld=None, aktiv="", skripte=""):
+    kanon = URL + pfad
+    aktuell = ' aria-current="page"'
+    nav = "".join(
+        f'<a href="{e(n["href"])}"{aktuell if n["href"] == aktiv else ""}>{e(n["text"])}</a>'
+        for n in SITE["navigation"])
+    ld = ""
+    for block in (jsonld or []):
+        ld += '<script type="application/ld+json">\n' + json.dumps(block, ensure_ascii=False, indent=2) + "\n</script>\n"
+    verifizierung = (f'<meta name="google-site-verification" content="{e(SITE["google_verifizierung"])}">\n'
+                     if pfad == "/" else "")
+    return f"""<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(titel)}</title>
+<meta name="description" content="{e(beschreibung)}">
+<meta name="theme-color" content="#0f2a3d">
+{verifizierung}<link rel="canonical" href="{e(kanon)}">
+<meta property="og:type" content="{typ}">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="{e(SITE['name'])}">
+<meta property="og:title" content="{e(titel)}">
+<meta property="og:description" content="{e(beschreibung)}">
+<meta property="og:url" content="{e(kanon)}">
+<link rel="alternate" type="application/rss+xml" title="{e(SITE['name'])} – Praxiswissen" href="/feed.xml">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v={SITE['version']}">
+{ld}</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="{e(SITE['name'])} – Startseite">{LOGO}{e(SITE['name'])}</a>
+    <nav class="main" aria-label="Hauptnavigation">
+      {nav}
+      <a class="btn small" href="/#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt">
+{inhalt}
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© {date.today().year} {e(SITE['name'])} · {e(SITE['ort'])}</span>
+    <span><a href="/wissen/">Praxiswissen</a><a href="/feed.xml">RSS</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></span>
+  </div>
+</footer>
+{skripte}</body>
+</html>
+"""
+
+
+def unternehmen_ld():
+    k = SITE["kontakt"]
+    return {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "@id": URL + "/#unternehmen",
+        "name": SITE["name"],
+        "url": URL + "/",
+        "description": "Power-BI-Dashboards und Datenanalyse für Selbstständige und Mittelstand, zum Festpreis.",
+        "founder": {"@type": "Person", "name": SITE["autor"]},
+        "email": k["email"],
+        "telephone": k["telefon_link"].replace("tel:", ""),
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": k["strasse"],
+            "postalCode": k["plz"],
+            "addressLocality": k["ort"],
+            "addressRegion": "Niedersachsen",
+            "addressCountry": "DE",
+        },
+        "areaServed": ["Bremen", "Stuhr", "Weyhe", "Delmenhorst", "Deutschland"],
+        "knowsAbout": ["Power BI", "Business Intelligence", "Dashboards", "DAX", "Datenanalyse", "Reporting"],
+    }
+
+
+def karte(a, ebene="h3"):
+    return f"""<article class="karte-artikel">
+  <p class="meta"><span class="thema-tag">{e(a['thema'])}</span><time datetime="{a['datum'].isoformat()}">{datum_lang(a['datum'])}</time> · {a['minuten']} Min. Lesezeit</p>
+  <{ebene}><a href="/wissen/{e(a['slug'])}/">{e(a['titel'])}</a></{ebene}>
+  <p>{e(a['beschreibung'])}</p>
+  <a class="weiter" href="/wissen/{e(a['slug'])}/" aria-hidden="true" tabindex="-1">Weiterlesen →</a>
+</article>"""
+
+
+def kopf(titel, unter="", krumen=None):
+    k = ""
+    if krumen:
+        teile = [f'<a href="{e(h)}">{e(t)}</a>' for t, h in krumen]
+        k = f'<nav class="krumen" aria-label="Brotkrumen">{" / ".join(teile)}</nav>'
+    u = f'<p class="sub">{unter}</p>' if unter else ""
+    return f"""<div class="seitenkopf">
+  <div class="wrap">
+    {k}
+    <h1>{titel}</h1>
+    {u}
+  </div>
+</div>"""
+
+
+# ---------------------------------------------------------------- Seiten
+
+def startseite(artikel):
+    if artikel:
+        karten = "\n".join(karte(a) for a in artikel[:3])
+        wissen = f"""  <section id="wissen">
+    <div class="wrap">
+      <div class="kopfzeile">
+        <div>
+          <h2>Praxiswissen</h2>
+          <p class="sub">Kurze Artikel zu Kennzahlen, Excel und Power BI, aus der Praxis für die Praxis.</p>
+        </div>
+        <a class="btn line" href="/wissen/">Alle Artikel</a>
+      </div>
+      <div class="artikel-raster">
+{karten}
+      </div>
+    </div>
+  </section>"""
+    else:
+        wissen = ""
+    inhalt = (ROOT / "src" / "start.html").read_text(encoding="utf-8").replace("{{WISSEN}}", wissen)
+    # Alte Sprungmarken (#impressum, #datenschutz) zeigen jetzt auf eigene Seiten.
+    umleitung = ('<script>(function(){var h=location.hash;if(h==="#impressum"||h==="#datenschutz")'
+                 'location.replace("/"+h.slice(1)+"/");})();</script>\n')
+    return seite(
+        pfad="/",
+        titel=f"{SITE['name']} – Power-BI-Dashboards zum Festpreis",
+        beschreibung="Power-BI-Dashboards für Selbstständige und Mittelstand: Vertrieb, Lager und Liquidität aus Excel, DATEV oder Warenwirtschaft, automatisch aktualisiert, zum Festpreis. Raum Bremen und remote.",
+        inhalt=inhalt,
+        jsonld=[unternehmen_ld()],
+        skripte=umleitung + f'<script src="/assets/demo.js?v={SITE["version"]}" defer></script>\n',
+    )
+
+
+def wissen_index(artikel):
+    themen = sorted({a["thema"] for a in artikel})
+    filter_html = ""
+    if len(themen) > 1:
+        knoepfe = '<button type="button" aria-pressed="true" data-thema="">Alle</button>' + "".join(
+            f'<button type="button" aria-pressed="false" data-thema="{e(t)}">{e(t)}</button>' for t in themen)
+        filter_html = f'<div class="filter" role="group" aria-label="Nach Thema filtern">{knoepfe}</div>'
+    karten = "\n".join(
+        f'<div data-thema="{e(a["thema"])}">{karte(a, "h2")}</div>' for a in artikel
+    ) or "<p>Die ersten Artikel erscheinen in Kürze.</p>"
+    inhalt = kopf("Praxiswissen",
+                  "Kennzahlen, Excel, DATEV und Power BI: kurze Artikel für Unternehmerinnen und Unternehmer, die ihre Zahlen besser nutzen wollen. "
+                  'Neue Artikel auch per <a href="/feed.xml">RSS-Feed</a>.',
+                  [("Start", "/"), ("Praxiswissen", "/wissen/")]) + f"""
+<section class="eng">
+  <div class="wrap">
+    {filter_html}
+    <div class="artikel-liste">
+{karten}
+    </div>
+  </div>
+</section>
+{cta()}"""
+    skript = """<script>
+(function(){var b=document.querySelectorAll('.filter button'),k=document.querySelectorAll('.artikel-liste > [data-thema]');
+b.forEach(function(x){x.addEventListener('click',function(){var t=x.getAttribute('data-thema');
+b.forEach(function(y){y.setAttribute('aria-pressed',y===x?'true':'false');});
+k.forEach(function(c){c.hidden=!!t&&c.getAttribute('data-thema')!==t;});});});})();
+</script>
+"""
+    return seite(pfad="/wissen/", titel=f"Praxiswissen zu Kennzahlen und Power BI – {SITE['name']}",
+                 beschreibung="Praxisnahe Artikel zu Kennzahlen, Excel, DATEV und Power BI für Selbstständige und Mittelstand.",
+                 inhalt=inhalt, aktiv="/wissen/", skripte=skript,
+                 jsonld=[{"@context": "https://schema.org", "@type": "Blog", "name": f"{SITE['name']} – Praxiswissen",
+                          "url": URL + "/wissen/", "inLanguage": "de-DE",
+                          "publisher": {"@id": URL + "/#unternehmen"}}])
+
+
+def cta():
+    k = SITE["kontakt"]
+    return f"""<section class="eng">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>Ihre Zahlen, auf einen Blick?</h2>
+        <p>Im kostenlosen Erstgespräch (15 Minuten) schauen wir gemeinsam, welche Auswertungen Ihnen am meisten bringen.</p>
+        <a class="btn" href="mailto:{e(k['email'])}?subject=Erstgespr%C3%A4ch%20Dashboard">Erstgespräch per E-Mail anfragen</a>
+      </div>
+      <ul class="contact-list">
+        <li><small>Telefon</small><a href="{e(k['telefon_link'])}">{e(k['telefon'])}</a></li>
+        <li><small>E-Mail</small><a href="mailto:{e(k['email'])}">{e(k['email'])}</a></li>
+      </ul>
+    </div>
+  </div>
+</section>"""
+
+
+def artikelseite(a, alle):
+    andere = [x for x in alle if x["slug"] != a["slug"]]
+    andere.sort(key=lambda x: (x["thema"] != a["thema"], -x["datum"].toordinal()))
+    weitere = ""
+    if andere:
+        weitere = ('<section class="flaeche"><div class="wrap"><h2>Weiterlesen</h2><div class="artikel-raster">'
+                   + "\n".join(karte(x) for x in andere[:3]) + "</div></div></section>")
+    toc = ""
+    if len(a["inhalt"]) >= 3:
+        toc = ('<nav class="toc" aria-label="Inhalt"><strong>Inhalt</strong><ul>'
+               + "".join(f'<li><a href="#{e(an)}">{inline(t)}</a></li>' for an, t in a["inhalt"])
+               + "</ul></nav>")
+    unter = (f'<span class="thema-tag">{e(a["thema"])}</span> <time datetime="{a["datum"].isoformat()}">{datum_lang(a["datum"])}</time>'
+             f' · {a["minuten"]} Min. Lesezeit · {e(SITE["autor"])}')
+    inhalt = kopf(e(a["titel"]), unter, [("Start", "/"), ("Praxiswissen", "/wissen/")]) + f"""
+<section class="eng">
+  <div class="wrap artikel-wrap">
+    <article class="artikel">
+      <p class="einleitung">{e(a['beschreibung'])}</p>
+      {toc}
+      {a['html']}
+      <aside class="autor">
+        <div class="autor-bild" aria-hidden="true">JW</div>
+        <div><strong>{e(SITE['autor'])}</strong><br>{e(SITE['autor_kurz'])}</div>
+      </aside>
+    </article>
+  </div>
+</section>
+{weitere}
+{cta()}"""
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": a["titel"],
+        "description": a["beschreibung"],
+        "datePublished": a["datum"].isoformat(),
+        "inLanguage": "de-DE",
+        "mainEntityOfPage": f"{URL}/wissen/{a['slug']}/",
+        "author": {"@type": "Person", "name": SITE["autor"], "url": URL + "/#ueber-mich"},
+        "publisher": {"@type": "Organization", "name": SITE["name"], "url": URL + "/"},
+    }
+    return seite(pfad=f"/wissen/{a['slug']}/", titel=f"{a['titel']} – {SITE['name']}",
+                 beschreibung=a["beschreibung"], inhalt=inhalt, typ="article", aktiv="/wissen/", jsonld=[ld])
+
+
+def rechtsseite(slug, titel):
+    text = (ROOT / "src" / f"{slug}.html").read_text(encoding="utf-8")
+    inhalt = kopf(titel, krumen=[("Start", "/")]) + f"""
+<section class="eng">
+  <div class="wrap rechtliches">
+{text}
+  </div>
+</section>"""
+    return seite(pfad=f"/{slug}/", titel=f"{titel} – {SITE['name']}",
+                 beschreibung=f"{titel} von {SITE['name']}, {SITE['autor']}, Stuhr.", inhalt=inhalt)
+
+
+def fehlerseite():
+    inhalt = kopf("Seite nicht gefunden",
+                  'Diese Adresse gibt es (nicht mehr). Zur <a href="/">Startseite</a> oder zum <a href="/wissen/">Praxiswissen</a>.')
+    return seite(pfad="/404.html", titel=f"Seite nicht gefunden – {SITE['name']}",
+                 beschreibung="Diese Seite gibt es nicht.", inhalt=inhalt)
+
+
+def feed(artikel):
+    def rfc822(d):
+        tage = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+        mon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+        return f"{tage[d.weekday()]}, {d.day:02d} {mon[d.month - 1]} {d.year} 08:00:00 +0100"
+
+    items = "".join(f"""
+  <item>
+    <title>{e(a['titel'])}</title>
+    <link>{URL}/wissen/{a['slug']}/</link>
+    <guid>{URL}/wissen/{a['slug']}/</guid>
+    <pubDate>{rfc822(a['datum'])}</pubDate>
+    <category>{e(a['thema'])}</category>
+    <description>{e(a['beschreibung'])}</description>
+  </item>""" for a in artikel[:20])
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>{e(SITE['name'])} – Praxiswissen</title>
+  <link>{URL}/wissen/</link>
+  <description>Artikel zu Kennzahlen, Excel, DATEV und Power BI.</description>
+  <language>de-de</language>{items}
+</channel>
+</rss>
+"""
+
+
+def sitemap(artikel):
+    heute = date.today().isoformat()
+    neuester = artikel[0]["datum"].isoformat() if artikel else heute
+    eintraege = [("/", heute), ("/wissen/", neuester), ("/impressum/", None), ("/datenschutz/", None)]
+    eintraege += [(f"/wissen/{a['slug']}/", a["datum"].isoformat()) for a in artikel]
+    zeilen = "".join(
+        f"\n  <url>\n    <loc>{URL}{p}</loc>" + (f"\n    <lastmod>{d}</lastmod>" if d else "") + "\n  </url>"
+        for p, d in eintraege)
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{zeilen}\n</urlset>\n'
+
+
+def schreibe(rel, text):
+    ziel = ROOT / rel
+    ziel.parent.mkdir(parents=True, exist_ok=True)
+    ziel.write_text(text, encoding="utf-8")
+
+
+def main():
+    artikel = lade_artikel()
+    # Alte Artikelseiten entfernen, damit gelöschte Artikel nicht online bleiben.
+    if (ROOT / "wissen").exists():
+        shutil.rmtree(ROOT / "wissen")
+    schreibe("index.html", startseite(artikel))
+    schreibe("wissen/index.html", wissen_index(artikel))
+    for a in artikel:
+        schreibe(f"wissen/{a['slug']}/index.html", artikelseite(a, artikel))
+    schreibe("impressum/index.html", rechtsseite("impressum", "Impressum"))
+    schreibe("datenschutz/index.html", rechtsseite("datenschutz", "Datenschutzerklärung"))
+    schreibe("404.html", fehlerseite())
+    schreibe("feed.xml", feed(artikel))
+    schreibe("sitemap.xml", sitemap(artikel))
+    schreibe("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n")
+    print(f"Fertig: Startseite, {len(artikel)} Artikel, Rechtstexte, Feed, Sitemap.")
+
+
+if __name__ == "__main__":
+    main()
