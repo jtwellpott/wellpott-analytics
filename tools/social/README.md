@@ -51,7 +51,7 @@ Spalten mit `"r": true` werden rechtsbündig. Zellklassen: `merge` (verbundene Z
 
 Sonntags nach dem Artikel-Lauf der Website entstehen die Posts für Montag bis Freitag:
 
-1. **Woche und Thema:** Thema laut Themenplan (Projektnotiz `wellpott-content-strategie.md`, Strategie-Doc). Gibt es schon einen Artikel-PR für diesen Sonntag, dessen Beispiele übernehmen, damit alles zusammenpasst. Stehen in Buffer schon Posts für die Woche, nichts doppelt anlegen.
+1. **Woche und Thema:** Thema laut Themenplan (Projektnotiz `wellpott-content-strategie.md`, Strategie-Doc). Gibt es schon einen Artikel-PR für diesen Sonntag, dessen Beispiele übernehmen, damit alles zusammenpasst. Stehen in Buffer schon Posts für die Woche, nichts doppelt anlegen. Steht beim Thema ein Praxisfall (P4, D1 …), ihn aus der Praxisfall-Sammlung nehmen, die außerhalb dieses Repos in den Projektdateien liegt (`wellpott-analytics/use-case-historie.md`), und die Regeln unten einhalten.
 2. **Ordner** `content/social/<JJJJ-MM-TT des Montags>-<kurzes-thema>/` mit `folien.json` und `beitraege.json` (gleicher Aufbau wie in `2027-01-04-ki-excel/`, mit `alttexte` je Bild):
    - Mo 18:30 Instagram-Karussell, 6 bis 8 Folien, Du-Form
    - Di 7:45 LinkedIn: sachlicher Text plus PDF-Karussell (`marke: person`, förmlich, ohne Ansprache) oder nur Text
@@ -59,13 +59,21 @@ Sonntags nach dem Artikel-Lauf der Website entstehen die Posts für Montag bis F
    - Fr 18:30 Instagram-Checkliste oder Mythos/Fakt, 3 Folien, zum Weiterschicken
 3. **Rendern**, alle Bilder ansehen, Befunde beheben.
 4. **Commit und Push**, Pull Request als Entwurf. Die Dateien müssen online sein, bevor Buffer sie holen kann.
-5. **Freigabe:** John eine Übersicht aller Folien und alle Texte zeigen und auf sein OK warten. Ohne OK wird nichts eingeplant.
+5. **Freigabe:** John eine Übersicht aller Folien und alle Texte zeigen und auf sein OK warten. Ohne OK wird nichts eingeplant. Steckt ein Praxisfall aus seinem Beruf drin, den Fall nennen, damit John prüfen kann, ob er zu den Social-Media-Regeln seines Arbeitgebers passt.
 6. **Einplanen** über den Buffer-Connector: jede Datei mit `upload_asset` über die Raw-Adresse mit Commit-SHA hochladen (`https://raw.githubusercontent.com/jtwellpott/wellpott-analytics/<sha>/content/social/…`), dann `create_post` mit `mode: customScheduled`. Instagram: `metadata.instagram = {type: "post", shouldShareToFeed: true}` und Alternativtexte. LinkedIn-PDF: `assets: [{document: {id, title}}]`. Danach mit `list_posts` prüfen, ob alles „scheduled“ und ohne Fehler ist. Liegt ein Termin bei der Freigabe schon in der Vergangenheit, rückt der Post auf den nächsten freien Tag zur gleichen Uhrzeit.
 
 ## Regeln für Inhalte
 
 - **LinkedIn:** John schreibt dort als Fachmann auf seinem persönlichen Profil. Kein „Wellpott Analytics“, kein Logo, keine Website, kein Hinweis auf Angebote, Preise oder das Nebengewerbe. Fachartikel, keine Werbung.
 - **LinkedIn sehr förmlich:** sachlicher Ton, Leser nicht direkt ansprechen (kein „Sie“, kein „Ihr Unternehmen“), keine Fragen an die Leser, keine Bitte um Kommentare. John hat dort keine Community, die er anspricht.
-- Nichts aus Johns Hauptjob, keine Arbeitgeber- oder Kundenzahlen. Beispiele immer mit ausgedachten Firmen (Bäckerei, Handwerksbetrieb, Großhändler).
+- **Praxisfälle aus Johns Beruf** nur anonymisiert und als übertragbares Muster:
+  - Arbeitgeber nie nennen, höchstens „in einem internationalen Konsumgüterkonzern“.
+  - Keine Namen von Kolleginnen, Kollegen, Dienstleistern, Kunden oder Handelspartnern, auch keine Händlernamen als Beispiel.
+  - Keine echten Zahlen (Mengen, Umsätze, Zeilenzahlen, Kosten). Größenordnungen nur vage („mehrere Tausend Zeilen“) oder mit erfundenen Beispieldaten.
+  - Keine System-, Report- oder Ticketnummern, keine internen Tool- und Projektnamen, keine Screenshots echter Reports. Visuals immer mit Beispieldaten nachbauen (ausgedachte Firmen wie Bäckerei, Handwerksbetrieb, Großhändler).
+  - Keine Personalthemen, nichts zu Gremien oder internen Vorhaben, Terminen und Budgets. Datenschutz nur als allgemeines Prinzip.
+  - Was das Team umgesetzt hat, als „wir“ erzählen. Wo John nur das Konzept hatte, das so sagen.
+  - Nur behaupten, was der Stand hergibt: Was noch im Test ist, heißt „gerade im Aufbau“.
+  - Fachliche Aussagen (Funktionen, Grenzen) vor dem Veröffentlichen in der Dokumentation nachprüfen.
 - Instagram in Du-Form und gern mit Frage an die Leser. Konkret, ohne Werbesprech.
 - Keine KI-Bilder von Menschen. Fotos nur von John (`john-wellpott-800.jpg`).
