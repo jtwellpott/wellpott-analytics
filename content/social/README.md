@@ -10,4 +10,4 @@ Die Folien erzeugt `node tools/social/render.mjs <ordner>` aus festen Vorlagen i
 Eingeplant werden die Posts über Buffer (Instagram @wellpott.analytics, LinkedIn John Wellpott), erst nach Johns Freigabe.
 Die Website-Seiten verlinken diese Dateien nicht; `tools/build.py` liest den Ordner nicht.
 
-Wichtig für LinkedIn: Dort schreibt John als Fachmann auf seinem persönlichen Profil. Kein Firmenname, kein Logo, keine Website, kein Hinweis auf Angebote oder das Nebengewerbe. Deshalb nutzen LinkedIn-Karussells `"marke": "person"`.
+Wichtig für LinkedIn: Dort schreibt John als Fachmann auf seinem persönlichen Profil, sehr förmlich und ohne die Leser direkt anzusprechen. Kein Firmenname, kein Logo, keine Website, kein Hinweis auf Angebote oder das Nebengewerbe. Deshalb nutzen LinkedIn-Karussells `"marke": "person"`. Regeln im Detail: `tools/social/README.md`.

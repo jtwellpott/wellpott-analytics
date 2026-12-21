@@ -354,8 +354,8 @@
     {
      "typ": "titel",
      "kicker": "Daten KI-fit machen",
-     "h1": "Warum KI an Ihren Excel-Listen scheitert",
-     "unter": "5 Gründe und wie Sie sie beheben"
+     "h1": "Warum KI an <span style=\"white-space:nowrap\">Excel-Listen</span> scheitert",
+     "unter": "Fünf typische Ursachen und wie sie sich beheben lassen"
     },
     {
      "typ": "vergleich",
@@ -687,8 +687,8 @@
     },
     {
      "typ": "schluss",
-     "h2": "KI ist nur so schlau wie die Tabelle, die Sie ihr geben.",
-     "ruf": "Welcher dieser Fehler ist bei Ihnen Standard? Schreiben Sie es gern in die Kommentare."
+     "h2": "KI ist nur so gut wie die Datenstruktur dahinter.",
+     "ruf": "Saubere Tabellen sind die Voraussetzung für jede belastbare Auswertung, mit oder ohne KI."
     }
    ]
   },

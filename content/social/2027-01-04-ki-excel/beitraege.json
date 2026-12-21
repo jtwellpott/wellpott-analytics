@@ -26,8 +26,8 @@
       "dateien": [
         "di-linkedin-karussell.pdf"
       ],
-      "dokumenttitel": "Warum KI an Ihren Excel-Listen scheitert",
-      "text": "Kann KI nicht einfach unsere Excel-Listen auswerten?\n\nDie Frage höre ich gerade ständig. Die ehrliche Antwort: Ja, wenn die Listen es zulassen. Meistens tun sie es nicht.\n\nWoran es in der Praxis scheitert:\n1. Verbundene Zellen und Zwischensummen mitten in der Tabelle\n2. Ein Kunde, drei Schreibweisen: „Müller GmbH“, „Mueller“, „Müller G.m.b.H.“\n3. Monate als Spalten statt als Zeilen\n4. Farben als Information: „rot heißt offen“\n5. Fünf Versionen derselben Datei, und keine ist sicher die aktuelle\n\nFür Menschen ist das lesbar. Für eine KI ist es Rätselraten.\n\nDie gute Nachricht: Das meiste lässt sich in ein, zwei Tagen beheben. Davon profitiert nicht nur die KI, sondern jeder Monatsbericht.\n\nWas ist der häufigste Datenfehler in Ihrem Unternehmen?\n\n#KI #Excel #PowerBI #Mittelstand #Datenqualität"
+      "dokumenttitel": "Warum KI an Excel-Listen scheitert",
+      "text": "Warum KI an vielen Excel-Listen scheitert\n\nOb KI vorhandene Excel-Listen einfach auswerten kann, ist derzeit eine häufige Frage. Die Antwort hängt weniger von der KI ab als von der Struktur der Daten.\n\nTypische Ursachen in der Praxis:\n1. Verbundene Zellen und Zwischensummen mitten in der Tabelle\n2. Ein Kunde, drei Schreibweisen: „Müller GmbH“, „Mueller“, „Müller G.m.b.H.“\n3. Monate als Spalten statt als Zeilen\n4. Farben als Information, etwa „rot bedeutet offen“\n5. Mehrere Versionen derselben Datei ohne eindeutig aktuelle Fassung\n\nFür Menschen sind solche Listen lesbar. Für eine KI sind sie mehrdeutig.\n\nDie meisten dieser Punkte lassen sich mit überschaubarem Aufwand beheben. Davon profitieren nicht nur KI-Anwendungen, sondern jede Auswertung und jeder Monatsbericht.\n\nIm angehängten Dokument sind die fünf Punkte jeweils mit einem Vorher-Nachher-Beispiel dargestellt.\n\n#KI #Excel #PowerBI #Datenqualität"
     },
     {
       "kanal": "instagram",
