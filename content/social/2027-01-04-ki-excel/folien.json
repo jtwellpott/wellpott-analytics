@@ -347,6 +347,54 @@
    ]
   },
   {
+   "datei": "mo-instagram-reel",
+   "format": "reel",
+   "marke": "wellpott",
+   "wie": "mo-instagram-karussell",
+   "ton": "mo-instagram-reel-sprecher.mp3",
+   "tempo": 1.06,
+   "sprechtext": [
+    [
+     "Warum scheitert KI an deiner Excel-Liste? Meist an einem dieser fünf Fehler."
+    ],
+    [
+     "Erstens: verbundene Zellen.",
+     "Für dich gehören alle drei Kunden zu Nord. Die KI sieht dort nur einmal Nord und dann leere Zellen.",
+     "Besser: Jede Zeile ist ein vollständiger Datensatz.",
+     ""
+    ],
+    [
+     "Zweitens: ein Kunde, drei Schreibweisen.",
+     "Für die KI sind das drei verschiedene Kunden.",
+     "Besser: eine Kundennummer als Schlüssel. Die bleibt, auch wenn sich der Name ändert.",
+     ""
+    ],
+    [
+     "Drittens: Monate nebeneinander.",
+     "Jeder neue Monat ist eine neue Spalte.",
+     "Besser: eine Spalte Monat, eine Spalte Wert. Power Query macht das in zwei Klicks.",
+     ""
+    ],
+    [
+     "Viertens: Farbe als Information.",
+     "Was heißt Gelb? Das weiß nur, wer es markiert hat.",
+     "Besser: eine Spalte Status.",
+     ""
+    ],
+    [
+     "Fünftens: Zwischensummen in der Liste.",
+     "Die KI zählt die Summe als Kunden mit.",
+     "Besser: Summen gehören in die Auswertung, nicht in die Daten.",
+     ""
+    ],
+    [
+     "KI ist nur so schlau wie die Tabelle, die du ihr gibst.",
+     "Schick das dem Kollegen, der gerade Copilot ausprobiert.",
+     ""
+    ]
+   ]
+  },
+  {
    "datei": "di-linkedin-karussell",
    "format": "pdf",
    "marke": "person",
