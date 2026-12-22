@@ -358,7 +358,9 @@ const reelBauen = async (deck, folien, marke, html) => {
     if (x.t !== undefined) continue;
     const vor = einheiten[k - 1].t;
     const nach = einheiten.slice(k + 1).find(e => e.t !== undefined)?.t ?? ende;
-    x.t = vor + Math.min(1.1, (nach - vor) / 2);
+    // Erster Teil einer Folie ohne eigenen Satz (z. B. Überschrift): kurz vor dem nächsten Satz,
+    // damit die neue Folie nicht mitten im vorigen Satz erscheint.
+    x.t = x.j === 0 ? Math.max(vor + (nach - vor) / 2, nach - 0.25) : vor + Math.min(1.1, (nach - vor) / 2);
   }
   // Zeitplan ausgeben, damit man ihn gegen die Aufnahme prüfen kann
   console.error(`${deck.datei} Zeitplan: ` + einheiten.filter(x => x.folie > 0).map(x => `${x.folie + 1}.${x.j + 1}@${x.t.toFixed(2)}`).join(' '));
