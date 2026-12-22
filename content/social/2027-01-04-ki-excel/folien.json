@@ -347,6 +347,54 @@
    ]
   },
   {
+   "datei": "mo-instagram-reel",
+   "format": "reel",
+   "marke": "wellpott",
+   "wie": "mo-instagram-karussell",
+   "ton": "mo-instagram-reel-sprecher.mp3",
+   "tempo": 1.06,
+   "sprechtext": [
+    [
+     "Warum scheitert KI an deiner Excel-Liste? Meist an einem dieser fünf Fehler."
+    ],
+    [
+     "Erstens: verbundene Zellen.",
+     "Für dich gehören alle drei Kunden zu Nord. Die KI sieht dort nur einmal Nord und dann leere Zellen.",
+     "Besser: Jede Zeile ist ein vollständiger Datensatz.",
+     ""
+    ],
+    [
+     "Zweitens: ein Kunde, drei Schreibweisen.",
+     "Für die KI sind das drei verschiedene Kunden.",
+     "Besser: eine Kundennummer als Schlüssel. Die bleibt, auch wenn sich der Name ändert.",
+     ""
+    ],
+    [
+     "Drittens: Monate nebeneinander.",
+     "Jeder neue Monat ist eine neue Spalte.",
+     "Besser: eine Spalte Monat, eine Spalte Wert. Power Query macht das in zwei Klicks.",
+     ""
+    ],
+    [
+     "Viertens: Farbe als Information.",
+     "Was heißt Gelb? Das weiß nur, wer es markiert hat.",
+     "Besser: eine Spalte Status.",
+     ""
+    ],
+    [
+     "Fünftens: Zwischensummen in der Liste.",
+     "Die KI zählt die Summe als Kunden mit.",
+     "Besser: Summen gehören in die Auswertung, nicht in die Daten.",
+     ""
+    ],
+    [
+     "KI ist nur so schlau wie die Tabelle, die du ihr gibst.",
+     "Schick das dem Kollegen, der gerade Copilot ausprobiert.",
+     ""
+    ]
+   ]
+  },
+  {
    "datei": "di-linkedin-karussell",
    "format": "pdf",
    "marke": "person",
@@ -714,6 +762,49 @@
    ]
   },
   {
+   "datei": "mi-instagram-reel",
+   "format": "reel",
+   "marke": "wellpott",
+   "ton": "mi-instagram-reel-sprecher.mp3",
+   "tempo": 1.04,
+   "folien": [
+    {
+     "typ": "titel",
+     "kicker": "Excel-Handgriff",
+     "h1": "Dieser Shortcut tut mehr für deine KI als jeder Prompt",
+     "unter": "In zwei Sekunden erledigt"
+    },
+    {
+     "typ": "handgriff",
+     "tasten": [
+      "Strg",
+      "T"
+     ],
+     "h2": "Macht aus deiner Liste eine intelligente Tabelle.",
+     "punkte": [
+      "bekommt einen Namen, den du ändern kannst, z.&nbsp;B. <code>tbl_Umsatz</code>",
+      "feste Spaltenüberschriften, Filter inklusive",
+      "wächst automatisch mit, wenn du Zeilen ergänzt"
+     ],
+     "tipp": "Copilot, Power Query und Power BI kommen damit <b>deutlich besser</b> zurecht."
+    }
+   ],
+   "sprechtext": [
+    [
+     "Dieser Shortcut tut mehr für deine KI als jeder Prompt."
+    ],
+    [
+     "",
+     "Markier deine Liste und drück Steuerung plus T.",
+     "Aus deiner Liste wird eine intelligente Tabelle.",
+     "Sie bekommt einen eigenen Namen.",
+     "Die Überschriften stehen fest, Filter inklusive.",
+     "Und sie wächst automatisch mit, wenn du Zeilen ergänzt.",
+     "Copilot, Power Query und Power BI kommen damit deutlich besser zurecht."
+    ]
+   ]
+  },
+  {
    "datei": "fr-instagram-checkliste",
    "format": "jpg",
    "marke": "wellpott",
@@ -760,9 +851,37 @@
     },
     {
      "typ": "schluss",
-     "h2": "Weniger als 5 Haken? Erst aufräumen, dann KI.",
+     "h2": "Weniger als 5 Haken? Erst aufräumen, dann&nbsp;KI.",
      "ruf": "Schick das an die Person, die bei euch die Liste pflegt. Sie wird es dir danken."
     }
+   ]
+  },
+  {
+   "datei": "fr-instagram-reel",
+   "format": "reel",
+   "marke": "wellpott",
+   "wie": "fr-instagram-checkliste",
+   "ton": "fr-instagram-reel-sprecher.mp3",
+   "tempo": 1.06,
+   "sprechtext": [
+    [
+     "Ist deine Liste KI-fit? Hier ist der Sieben-Punkte-Check. Nimm dir eine echte Liste vor und hak ab."
+    ],
+    [
+     "",
+     "Erstens: Eine Zeile ist ein Datensatz, ohne verbundene Zellen.",
+     "Zweitens: genau eine Überschriftenzeile.",
+     "Drittens: eindeutige Schlüssel, etwa eine Kundennummer.",
+     "Viertens: Datum als echtes Datum, nicht als Text.",
+     "Fünftens: keine Summen und keine Farben als Information.",
+     "Sechstens: einheitliche Schreibweisen.",
+     "Siebtens: eine aktuelle Version an einem festen Ort."
+    ],
+    [
+     "Weniger als fünf Haken? Erst aufräumen, dann KI.",
+     "Schick das an die Person, die bei euch die Liste pflegt.",
+     ""
+    ]
    ]
   }
  ]

@@ -1,11 +1,13 @@
 # Social-Posts erzeugen
 
 `node tools/social/render.mjs content/social/<woche>` liest `<woche>/folien.json` und schreibt die Folien in denselben Ordner:
-Instagram als JPEG (1080 × 1350, `<datei>-01.jpg` …), LinkedIn als PDF (`<datei>.pdf`, eine Folie pro Seite).
+Instagram als JPEG (1080 × 1350, `<datei>-01.jpg` …), LinkedIn als PDF (`<datei>.pdf`, eine Folie pro Seite),
+Reels als MP4 (1080 × 1920, 30 Bilder/s, `<datei>.mp4` plus Titelbild `<datei>-titelbild.jpg`).
+Mit Decknamen als weiteren Argumenten entstehen nur diese Decks: `node tools/social/render.mjs content/social/<woche> mo-instagram-reel`.
 Läuft Text über den Rand oder in die Fußzeile, bricht das Skript mit einer Meldung ab: Text kürzen oder auf zwei Folien aufteilen.
 Die Bilder danach trotzdem ansehen, die Prüfung findet nicht alles (zum Beispiel Text über einem Gesicht).
 
-Braucht Node, Playwright (Chromium) und die Schriften Inter, Inter Display und JetBrains Mono.
+Braucht Node, Playwright (Chromium), die Schriften Inter, Inter Display und JetBrains Mono und für Reels `ffmpeg`/`ffprobe`.
 
 ## Aufbau von folien.json
 
@@ -16,9 +18,36 @@ Braucht Node, Playwright (Chromium) und die Schriften Inter, Inter Display und J
 ] }
 ```
 
+- `format`: `jpg` (Karussell, Einzelbild), `pdf` (LinkedIn-Dokument) oder `reel` (Video, siehe unten).
 - `marke`: `wellpott` für Instagram @wellpott.analytics (Logo, Website in der Fußzeile). `person` für Johns LinkedIn-Profil: Foto und Name, keine Firma, keine Website.
 - Seitenzahl und „Wischen“ (JPEG) bzw. „Weiter“ (PDF) setzt das Skript selbst.
 - In Texten ist einfaches HTML erlaubt: `<b>` (in Tipps grün), `<code>`, `<span style="white-space:nowrap">…</span>` gegen unschöne Umbrüche.
+
+## Reels
+
+Instagram zeigt Karussells kaum Leuten, die dem Konto noch nicht folgen; Reels erreichen nach eigener Erfahrung deutlich mehr. Deshalb sind die Instagram-Posts Reels.
+
+Ein Reel zeigt die Folien eines Decks nacheinander im Hochformat und baut jede Folie Stück für Stück auf: Überschrift, dann Vorher, dann Besser, dann Tipp (bei Listen und Checklisten Punkt für Punkt). Die erste Folie steht von Anfang an komplett da, sie ist der Aufhänger und das Titelbild. Am Ende läuft der Jingle `tools/social/jingle.mp3` (3 Sekunden, mit ElevenLabs erzeugt), leise auch zu Beginn.
+
+```json
+{ "datei": "mo-instagram-reel", "format": "reel", "marke": "wellpott",
+  "wie": "mo-instagram-karussell",
+  "ton": "mo-instagram-reel-sprecher.mp3", "tempo": 1.06,
+  "sprechtext": [
+    ["Warum scheitert KI an deiner Excel-Liste? Meist an einem dieser fünf Fehler."],
+    ["Erstens: verbundene Zellen.", "Für dich gehören … leere Zellen.", "Besser: Jede Zeile ist ein vollständiger Datensatz.", ""],
+    …
+  ] }
+```
+
+- `wie`: Folien eines anderen Decks derselben Woche übernehmen (sonst eigene `folien`).
+- `sprechtext`: eine Liste pro Folie, darin ein Text pro Aufbauschritt in der Reihenfolge, in der die Teile erscheinen (`titel`: alles in einem Text; `vergleich`: Kopf, Vorher, Besser, Tipp; `schritt`: Kopf, Text, jeder Punkt, Tipp; `liste`: Kicker, Überschrift, jeder Punkt, Tipp; `handgriff`: Kicker, Tasten/Zitat, Überschrift, jeder Punkt, Tipp; `checkliste`: Überschrift, jeder Punkt; `schluss`: Satz, Aufruf, Foto). `""` heißt: erscheint ohne eigenen Satz kurz nach dem vorigen Teil. Jeder Text endet mit einem Satzende.
+- `ton`: Sprachaufnahme im Wochenordner. Das Skript sucht die Pausen in der Aufnahme und lässt jeden Teil erscheinen, wenn sein Satz beginnt. Der Zeitplan steht in der Ausgabe (`2.3@14.19` = Folie 2, Teil 3 ab 14,19 s); mit der Aufnahme vergleichen. Ohne `ton` richtet sich das Tempo nach der Textlänge.
+- `tempo`: spielt die Stimme schneller ab (1.06 = 6 %, kaum hörbar). Reels möglichst unter 60 Sekunden halten, höchstens 90.
+- `jingle`: anderer Dateiname in `tools/social/` oder `false` für ohne.
+- Rechts bleibt Platz für die Knöpfe von Instagram, unten für die Beschriftung. Die Layoutprüfung achtet darauf; danach trotzdem einige Bilder aus dem Video ansehen (`ffmpeg -ss 20 -i … -frames:v 1 bild.jpg`).
+
+**Stimme:** ElevenLabs, Stimme „Carla Blum – Confident and Informative“ (`rKiu7lQ4c5P3az3745s3`), Modell `eleven_v4`, eine Fassung. Den ganzen Sprechtext eines Reels als einen Text erzeugen (Absätze zwischen den Folien), dann die Datei über den `fallback_download_url` (storage.googleapis.com) laden und als `<datei>-sprecher.mp3` in den Wochenordner legen. Eine Generierung nie zum Wiederholen erneut aufrufen, das kostet doppelt. Sprechtext in der Du-Form, kurze Sätze, Zahlen als Wörter, keine Abkürzungen, die man anders spricht als schreibt.
 
 ## Folientypen
 
@@ -53,14 +82,15 @@ Sonntags nach dem Artikel-Lauf der Website entstehen die Posts für Montag bis F
 
 1. **Woche und Thema:** Thema laut Themenplan (Projektnotiz `wellpott-content-strategie.md`, Strategie-Doc). Gibt es schon einen Artikel-PR für diesen Sonntag, dessen Beispiele übernehmen, damit alles zusammenpasst. Stehen in Buffer schon Posts für die Woche, nichts doppelt anlegen. Steht beim Thema ein Praxisfall (P4, D1 …), ihn aus der Praxisfall-Sammlung nehmen, die außerhalb dieses Repos in den Projektdateien liegt (`wellpott-analytics/use-case-historie.md`), und die Regeln unten einhalten.
 2. **Ordner** `content/social/<JJJJ-MM-TT des Montags>-<kurzes-thema>/` mit `folien.json` und `beitraege.json` (gleicher Aufbau wie in `2027-01-04-ki-excel/`, mit `alttexte` je Bild):
-   - Mo 18:30 Instagram-Karussell, 6 bis 8 Folien, Du-Form
+   - Mo 18:30 Instagram-Reel zum Wochenthema, 6 bis 8 Folien, 45 bis 60 Sekunden, Du-Form, mit Stimme
    - Di 7:45 LinkedIn: sachlicher Text plus PDF-Karussell (`marke: person`, förmlich, ohne Ansprache) oder nur Text
-   - Mi 18:30 Instagram-Handgriff, 1 Folie
-   - Fr 18:30 Instagram-Checkliste oder Mythos/Fakt, 3 Folien, zum Weiterschicken
-3. **Rendern**, alle Bilder ansehen, Befunde beheben.
+   - Mi 18:30 Instagram-Reel zum Handgriff, 1 bis 2 Folien, 15 bis 25 Sekunden, mit Stimme
+   - Fr 18:30 Instagram-Reel mit Checkliste oder Mythos/Fakt, 2 bis 3 Folien, 20 bis 35 Sekunden, mit Stimme
+   - Die Folien eines Reels stehen in einem eigenen Deck (`format: jpg`, wird mitgerendert und dient als Vorlage); das Reel-Deck verweist mit `wie` darauf.
+3. **Sprechtexte vertonen** (siehe „Reels“), dann **rendern**, alle Bilder und einige Standbilder aus den Reels ansehen, Befunde beheben.
 4. **Commit und Push**, Pull Request als Entwurf. Die Dateien müssen online sein, bevor Buffer sie holen kann.
 5. **Freigabe:** John eine Übersicht aller Folien und alle Texte zeigen und auf sein OK warten. Ohne OK wird nichts eingeplant. Steckt ein Praxisfall aus seinem Beruf drin, den Fall nennen, damit John prüfen kann, ob er zu den Social-Media-Regeln seines Arbeitgebers passt.
-6. **Einplanen** über den Buffer-Connector: jede Datei mit `upload_asset` über die Raw-Adresse mit Commit-SHA hochladen (`https://raw.githubusercontent.com/jtwellpott/wellpott-analytics/<sha>/content/social/…`), dann `create_post` mit `mode: customScheduled`. Instagram: `metadata.instagram = {type: "post", shouldShareToFeed: true}` und Alternativtexte. LinkedIn-PDF: `assets: [{document: {id, title}}]`. Danach mit `list_posts` prüfen, ob alles „scheduled“ und ohne Fehler ist. Liegt ein Termin bei der Freigabe schon in der Vergangenheit, rückt der Post auf den nächsten freien Tag zur gleichen Uhrzeit.
+6. **Einplanen** über den Buffer-Connector: jede Datei mit `upload_asset` über die Raw-Adresse mit Commit-SHA hochladen (`https://raw.githubusercontent.com/jtwellpott/wellpott-analytics/<sha>/content/social/…`), dann `create_post` mit `mode: customScheduled`. Instagram-Reel: Video als Asset (`video: {id, metadata: {thumbnailOffset: 0}}`, das erste Bild ist das Titelbild), `metadata.instagram = {type: "reel", shouldShareToFeed: true}` und die Kennzeichnung als KI-erzeugt setzen (die Stimme ist synthetisch; Meta verlangt das für realistisch wirkende KI-Stimmen). Kein zusätzlicher Instagram-Sound, die Stimme ist der Ton. Bilder-Posts: `metadata.instagram = {type: "post", shouldShareToFeed: true}` und Alternativtexte. LinkedIn-PDF: `assets: [{document: {id, title}}]`. Danach mit `list_posts` prüfen, ob alles „scheduled“ und ohne Fehler ist. Liegt ein Termin bei der Freigabe schon in der Vergangenheit, rückt der Post auf den nächsten freien Tag zur gleichen Uhrzeit.
 
 ## Regeln für Inhalte
 
