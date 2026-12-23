@@ -352,7 +352,7 @@
    "marke": "wellpott",
    "wie": "mo-instagram-karussell",
    "ton": "mo-instagram-reel-sprecher.mp3",
-   "tempo": 1.06,
+   "tempo": 1.03,
    "sprechtext": [
     [
      "Warum scheitert KI an deiner Excel-Liste? Meist an einem dieser fünf Fehler."
@@ -766,7 +766,7 @@
    "format": "reel",
    "marke": "wellpott",
    "ton": "mi-instagram-reel-sprecher.mp3",
-   "tempo": 1.04,
+   "tempo": 1.0,
    "folien": [
     {
      "typ": "titel",
@@ -862,7 +862,7 @@
    "marke": "wellpott",
    "wie": "fr-instagram-checkliste",
    "ton": "fr-instagram-reel-sprecher.mp3",
-   "tempo": 1.06,
+   "tempo": 1.0,
    "sprechtext": [
     [
      "Ist deine Liste KI-fit? Hier ist der Sieben-Punkte-Check. Nimm dir eine echte Liste vor und hak ab."

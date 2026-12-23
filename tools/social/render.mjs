@@ -128,6 +128,10 @@ code{font-family:'JetBrains Mono';font-size:.9em;background:var(--watt);padding:
 .reel td{padding:12px 10px}
 .reel .tipp{margin-top:28px;font-size:38px;padding:28px 32px}
 .reel.schluss h2{margin-top:110px}
+.s.foto.reel{padding:0}
+.s.foto.reel .bild{height:1340px}
+.s.foto.reel .verlauf{top:760px;height:1160px;background:linear-gradient(to bottom,rgba(15,42,61,0) 0%,rgba(15,42,61,.92) 40%,#0f2a3d 55%)}
+.s.foto.reel .innen{padding:220px 130px 400px 84px}
 `;
 
 const hakenSvg = `<svg width="28" height="28" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -217,7 +221,7 @@ ${fuss()}</div>`;
 ${fuss('')}</div>`;
     case 'vorstellung':
       return `<div class="s foto${R}"><img class="bild" src="${foto}" alt=""><div class="verlauf"></div><div class="innen">${kopf}
-<div class="unten"><div class="kicker" style="color:var(--kran)">${f.kicker}</div><h1 style="margin-top:22px">${f.h1}</h1>${f.unter ? `<div class="unter">${f.unter}</div>` : ''}</div>
+<div class="unten"><div class="kicker" style="color:var(--kran)" data-auf>${f.kicker}</div><h1 style="margin-top:22px" data-auf>${f.h1}</h1>${f.unter ? `<div class="unter" data-auf>${f.unter}</div>` : ''}</div>
 ${fuss()}</div></div>`;
     default:
       throw new Error(`Unbekannter Folientyp: ${f.typ}`);
@@ -326,6 +330,34 @@ const zeitenAusStimme = (texte, datei, tempo) => {
   return { zeiten: [s0, ...grenzen].map(z => z / tempo), ende: s1 / tempo };
 };
 
+// Mit Wort-Zeitstempeln (ElevenLabs liefert sie bei creative_get_flow_run_status unter "words"):
+// Die Einheiten beginnen beim ersten Wort ihres Textes. Das ist genauer als die Pausensuche,
+// vor allem bei schnellen Sprechern ohne deutliche Pausen zwischen den Sätzen.
+// Datei: <ton ohne .mp3>.woerter.json, Liste aus [Wort, Start, Ende] oder {text, start, end}.
+const zeitenAusWoertern = (texte, woerterDatei, datei, tempo) => {
+  const woerter = JSON.parse(fs.readFileSync(woerterDatei, 'utf8'))
+    .map(w => (Array.isArray(w) ? { text: w[0], start: w[1], end: w[2] } : w))
+    .filter(w => !w.type || w.type === 'word');
+  const anzahl = texte.map(t => t.split(/\s+/).filter(Boolean).length);
+  const summe = anzahl.reduce((a, n) => a + n, 0);
+  if (summe !== woerter.length) {
+    console.error(`${path.basename(woerterDatei)}: ${woerter.length} Wörter, Sprechtext hat ${summe}. Nehme die Pausensuche.`);
+    return null;
+  }
+  const ps = pausen(datei);
+  let k = 0;
+  const zeiten = anzahl.map(n => {
+    let t = woerter[k].start;
+    k += n;
+    // auf ein nahes Pausenende legen, die Wortzeiten sind nur ungefähr
+    const p = ps.find(q => q.ende !== Infinity && q.ende > t - 0.3 && q.ende < t + 0.15);
+    if (p) t = p.ende;
+    return Math.max(0, t - 0.08);
+  });
+  zeiten[0] = woerter[0].start;
+  return { zeiten: zeiten.map(z => z / tempo), ende: woerter.at(-1).end / tempo };
+};
+
 const reelBauen = async (deck, folien, marke, html) => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'reel-'));
   // Einheiten je Folie zählen und deren Text holen
@@ -333,6 +365,7 @@ const reelBauen = async (deck, folien, marke, html) => {
   for (const [k, h] of html.entries()) {
     await laden(h, `${deck.datei} Folie ${k + 1}`, 1920);
     const texte = await p.evaluate(() => [...document.querySelectorAll('[data-auf]')].map(e => e.textContent.replace(/\s+/g, ' ').trim()));
+    if (!texte.length) texte.push('');
     texte.forEach((t, j) => einheiten.push({ folie: k, j, anzeige: t, sprechen: (deck.sprechtext?.[k]?.[j]) || '' }));
   }
   const tempo = deck.tempo || 1;
@@ -342,7 +375,9 @@ const reelBauen = async (deck, folien, marke, html) => {
   const gesprochen = einheiten.filter(e => e.folie > 0 && e.sprechen);
   if (stimme) {
     const ersteSprechen = (deck.sprechtext?.[0] || []).join(' ');
-    const { zeiten, ende: e } = zeitenAusStimme([ersteSprechen, ...gesprochen.map(x => x.sprechen)].filter(Boolean), stimme, tempo);
+    const texte = [ersteSprechen, ...gesprochen.map(x => x.sprechen)].filter(Boolean);
+    const woerterDatei = stimme.replace(/\.mp3$/, '.woerter.json');
+    const { zeiten, ende: e } = (fs.existsSync(woerterDatei) && zeitenAusWoertern(texte, woerterDatei, stimme, tempo)) || zeitenAusStimme(texte, stimme, tempo);
     const versatz = ersteSprechen ? 1 : 0;
     gesprochen.forEach((x, k) => { x.t = STIMME_START + zeiten[k + versatz]; });
     ende = STIMME_START + e;
