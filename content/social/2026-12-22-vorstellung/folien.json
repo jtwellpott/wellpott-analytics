@@ -8,6 +8,10 @@
      {"etikett": "Fr", "t": "Eine Checkliste zum Weiterschicken", "u": "für die Person, die bei euch die Liste pflegt"}],
     "tipp": "Jede Woche ein Thema, <b>praktisch und ohne Fachchinesisch.</b>"},
    {"typ": "schluss", "h2": "Was nervt dich an deinen Excel-Listen am meisten?", "ruf": "Schreib es in die Kommentare. Daraus mache ich die ersten Posts."}
-  ]}
+  ]},
+  {"datei": "instagram-vorstellung-reel", "format": "reel", "marke": "wellpott", "wie": "di-instagram-vorstellung", "ton": "instagram-vorstellung-reel-sprecher.mp3", "sprechtext": [
+   ["Hallo, ich bin John aus Stuhr bei Bremen. Ich mache Daten fit für KI: Excel, Power BI und KI im Büroalltag, praktisch erklärt."],
+   ["Ab dem vierten Januar gibt es hier dreimal pro Woche etwas Neues.", "", "Montags ein Datenproblem und wie du es löst.", "Mittwochs ein Handgriff für Excel oder KI.", "Und freitags eine Checkliste zum Weiterschicken.", "Jede Woche ein Thema, praktisch und ohne Fachchinesisch."],
+   ["Was nervt dich an deinen Excel-Listen am meisten?", "Schreib es in die Kommentare. Daraus mache ich die ersten Posts.", ""]]}
  ]
 }
