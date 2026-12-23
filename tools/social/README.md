@@ -32,7 +32,7 @@ Ein Reel zeigt die Folien eines Decks nacheinander im Hochformat und baut jede F
 ```json
 { "datei": "mo-instagram-reel", "format": "reel", "marke": "wellpott",
   "wie": "mo-instagram-karussell",
-  "ton": "mo-instagram-reel-sprecher.mp3", "tempo": 1.06,
+  "ton": "mo-instagram-reel-sprecher.mp3", "tempo": 1.03,
   "sprechtext": [
     ["Warum scheitert KI an deiner Excel-Liste? Meist an einem dieser fünf Fehler."],
     ["Erstens: verbundene Zellen.", "Für dich gehören … leere Zellen.", "Besser: Jede Zeile ist ein vollständiger Datensatz.", ""],
@@ -43,11 +43,12 @@ Ein Reel zeigt die Folien eines Decks nacheinander im Hochformat und baut jede F
 - `wie`: Folien eines anderen Decks derselben Woche übernehmen (sonst eigene `folien`).
 - `sprechtext`: eine Liste pro Folie, darin ein Text pro Aufbauschritt in der Reihenfolge, in der die Teile erscheinen (`titel`: alles in einem Text; `vergleich`: Kopf, Vorher, Besser, Tipp; `schritt`: Kopf, Text, jeder Punkt, Tipp; `liste`: Kicker, Überschrift, jeder Punkt, Tipp; `handgriff`: Kicker, Tasten/Zitat, Überschrift, jeder Punkt, Tipp; `checkliste`: Überschrift, jeder Punkt; `schluss`: Satz, Aufruf, Foto). `""` heißt: erscheint ohne eigenen Satz kurz nach dem vorigen Teil. Jeder Text endet mit einem Satzende.
 - `ton`: Sprachaufnahme im Wochenordner. Das Skript sucht die Pausen in der Aufnahme und lässt jeden Teil erscheinen, wenn sein Satz beginnt. Der Zeitplan steht in der Ausgabe (`2.3@14.19` = Folie 2, Teil 3 ab 14,19 s); mit der Aufnahme vergleichen. Ohne `ton` richtet sich das Tempo nach der Textlänge.
-- `tempo`: spielt die Stimme schneller ab (1.06 = 6 %, kaum hörbar). Reels möglichst unter 60 Sekunden halten, höchstens 90.
+- Wortzeiten: ElevenLabs liefert bei `creative_get_flow_run_status` unter `words` die Zeit jedes Worts. Als `<datei>-sprecher.woerter.json` neben die Aufnahme legen (Liste aus `[Wort, Start, Ende]`), dann setzt das Skript die Satzanfänge danach statt nach der Pausensuche. Das ist bei schnellen Sprechern ohne deutliche Pausen nötig. Passt die Wortzahl nicht zum Sprechtext, nimmt es wieder die Pausensuche.
+- `tempo`: spielt die Stimme schneller ab (1.03 = 3 %, kaum hörbar). Christian spricht schon zügig, meist reicht 1.0. Reels möglichst unter 60 Sekunden halten, höchstens 90.
 - `jingle`: anderer Dateiname in `tools/social/` oder `false` für ohne.
 - Rechts bleibt Platz für die Knöpfe von Instagram, unten für die Beschriftung. Die Layoutprüfung achtet darauf; danach trotzdem einige Bilder aus dem Video ansehen (`ffmpeg -ss 20 -i … -frames:v 1 bild.jpg`).
 
-**Stimme:** ElevenLabs, Stimme „Carla Blum – Confident and Informative“ (`rKiu7lQ4c5P3az3745s3`), Modell `eleven_v4`, eine Fassung. Den ganzen Sprechtext eines Reels als einen Text erzeugen (Absätze zwischen den Folien), dann die Datei über den `fallback_download_url` (storage.googleapis.com) laden und als `<datei>-sprecher.mp3` in den Wochenordner legen. Eine Generierung nie zum Wiederholen erneut aufrufen, das kostet doppelt. Sprechtext in der Du-Form, kurze Sätze, Zahlen als Wörter, keine Abkürzungen, die man anders spricht als schreibt.
+**Stimme:** ElevenLabs, Stimme „Christian – Clear, Calm & Approachable“ (`sfvr7YvLiUzfCQofFm6n`), Modell `eleven_v4`, eine Fassung. John hat sie am 23.12.2026 für alle Reels gewählt (Männerstimme, weil die Inhalte von ihm kommen); nicht seine geklonte Stimme. Den ganzen Sprechtext eines Reels als einen Text erzeugen (Absätze zwischen den Folien), dann die Datei über den `fallback_download_url` (storage.googleapis.com) laden und als `<datei>-sprecher.mp3` in den Wochenordner legen. Eine Generierung nie zum Wiederholen erneut aufrufen, das kostet doppelt. Sprechtext in der Du-Form, kurze Sätze, Zahlen als Wörter, keine Abkürzungen, die man anders spricht als schreibt.
 
 ## Folientypen
 
