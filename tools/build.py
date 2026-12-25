@@ -9,11 +9,12 @@ Quellen:
   src/start.html           Inhalt der Startseite ({{WISSEN}} = neueste Artikel)
   src/impressum.html       Impressum
   src/bestell-agent.html   Bestell-Agent (Demo und Rechner)
+  src/rueckruf-agent.html  Rückruf-Agent (Hörproben und Rechner)
   src/datenschutz.html     Datenschutzerklärung
-  assets/                  site.css, demo.js, favicon.svg, bestell-agent/
+  assets/                  site.css, demo.js, favicon.svg, bestell-agent/, rueckruf-agent/
 
 Ergebnis (im Hauptordner, weil GitHub Pages direkt aus main ausliefert):
-  index.html, bestell-agent/, wissen/, wissen/<slug>/, impressum/, datenschutz/, 404.html,
+  index.html, bestell-agent/, rueckruf-agent/, wissen/, wissen/<slug>/, impressum/, datenschutz/, 404.html,
   feed.xml, sitemap.xml, robots.txt
 """
 import json
@@ -220,7 +221,7 @@ def seite(*, pfad, titel, beschreibung, inhalt, typ="website", jsonld=None, akti
 <footer>
   <div class="wrap">
     <span>© {date.today().year} {e(SITE['name'])} · {e(SITE['ort'])}</span>
-    <span><a href="/bestell-agent/">Bestell-Agent</a><a href="/wissen/">Praxiswissen</a><a href="/feed.xml">RSS</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></span>
+    <span><a href="/bestell-agent/">Bestell-Agent</a><a href="/rueckruf-agent/">Rückruf-Agent</a><a href="/wissen/">Praxiswissen</a><a href="/feed.xml">RSS</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></span>
   </div>
 </footer>
 {skripte}</body>
@@ -435,6 +436,26 @@ def agentseite():
         skripte="".join(f'<script src="{ordner}/{n}.js?v={v}" defer></script>\n' for n in ("daten", "regeln", "app")))
 
 
+def rueckrufseite():
+    ordner, v = "/assets/rueckruf-agent", SITE["version"]
+    inhalt = kopf("Anruf verpasst, Auftrag behalten",
+                  "Der Rückruf-Agent geht ans Telefon, wenn Sie gerade nicht können. Er fragt nach, worum es geht, und schickt Ihnen eine Nachricht "
+                  "mit allem, was Sie für den Rückruf brauchen. Hören Sie sich drei Anrufe an. Betrieb, Personen und Nummern sind erfunden, "
+                  "alle Stimmen sind computererzeugt.",
+                  [("Start", "/"), ("Rückruf-Agent", "/rueckruf-agent/")])
+    inhalt += "\n" + (ROOT / "src" / "rueckruf-agent.html").read_text(encoding="utf-8")
+    inhalt += cta("Wer geht bei Ihnen ran, wenn Sie arbeiten?",
+                  "Im kostenlosen Erstgespräch (15 Minuten) schauen wir, welche Anrufe bei Ihnen liegen bleiben "
+                  "und ob sich ein Agent dafür lohnt.",
+                  "Erstgespräch Rückruf-Agent")
+    return seite(
+        pfad="/rueckruf-agent/", titel=f"Rückruf-Agent: KI nimmt verpasste Anrufe an – {SITE['name']}",
+        beschreibung="Drei Hörproben: Eine KI nimmt Anrufe für einen Handwerksbetrieb an, fragt nach und schickt dem Chef eine kurze Nachricht. Mit Kosten-Nutzen-Rechner für Ihre eigenen Werte.",
+        inhalt=inhalt, aktiv="/rueckruf-agent/",
+        stile=f'<link rel="stylesheet" href="/assets/bestell-agent/stil.css?v={v}">\n<link rel="stylesheet" href="{ordner}/stil.css?v={v}">\n',
+        skripte="".join(f'<script src="{ordner}/{n}.js?v={v}" defer></script>\n' for n in ("daten", "rechnung", "app")))
+
+
 def rechtsseite(slug, titel):
     text = (ROOT / "src" / f"{slug}.html").read_text(encoding="utf-8")
     inhalt = kopf(titel, krumen=[("Start", "/")]) + f"""
@@ -484,7 +505,7 @@ def feed(artikel):
 def sitemap(artikel):
     heute = date.today().isoformat()
     neuester = artikel[0]["datum"].isoformat() if artikel else heute
-    eintraege = [("/", heute), ("/bestell-agent/", None), ("/wissen/", neuester), ("/impressum/", None), ("/datenschutz/", None)]
+    eintraege = [("/", heute), ("/bestell-agent/", None), ("/rueckruf-agent/", None), ("/wissen/", neuester), ("/impressum/", None), ("/datenschutz/", None)]
     eintraege += [(f"/wissen/{a['slug']}/", a["datum"].isoformat()) for a in artikel]
     zeilen = "".join(
         f"\n  <url>\n    <loc>{URL}{p}</loc>" + (f"\n    <lastmod>{d}</lastmod>" if d else "") + "\n  </url>"
@@ -505,6 +526,7 @@ def main():
         shutil.rmtree(ROOT / "wissen")
     schreibe("index.html", startseite(artikel))
     schreibe("bestell-agent/index.html", agentseite())
+    schreibe("rueckruf-agent/index.html", rueckrufseite())
     schreibe("wissen/index.html", wissen_index(artikel))
     for a in artikel:
         schreibe(f"wissen/{a['slug']}/index.html", artikelseite(a, artikel))
@@ -514,7 +536,7 @@ def main():
     schreibe("feed.xml", feed(artikel))
     schreibe("sitemap.xml", sitemap(artikel))
     schreibe("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n")
-    print(f"Fertig: Startseite, Bestell-Agent, {len(artikel)} Artikel, Rechtstexte, Feed, Sitemap.")
+    print(f"Fertig: Startseite, Bestell-Agent, Rückruf-Agent, {len(artikel)} Artikel, Rechtstexte, Feed, Sitemap.")
 
 
 if __name__ == "__main__":

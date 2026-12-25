@@ -1,0 +1,80 @@
+<section class="ba flaeche demo-teil" id="demo" aria-label="Hörproben">
+  <div class="wrap">
+    <noscript><p class="meldung">Für die Hörproben und den Rechner muss JavaScript eingeschaltet sein.</p></noscript>
+    <div class="anrufe" id="anrufe" role="group" aria-label="Anruf auswählen"></div>
+    <div class="buehne">
+      <div class="gespraech">
+        <div class="abspielen">
+          <button id="play" class="haupt" type="button"></button>
+          <input type="range" id="stelle" min="0" value="0" step="0.1" aria-label="Stelle im Gespräch">
+          <span id="uhr"></span>
+        </div>
+        <ol id="zeilen" class="zeilen" tabindex="0" aria-label="Gespräch zum Mitlesen"></ol>
+        <audio id="ton" preload="none"></audio>
+      </div>
+      <div class="handy" id="handy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="ba">
+  <div class="wrap">
+    <h2>Woran sich der Agent hält</h2>
+    <dl class="regeln">
+      <div><dt>Er sagt, dass er eine KI ist</dt><dd>Gleich am Anfang, bevor jemand sein Anliegen erzählt. Das ist seit dem 2. August 2026 <a href="https://digital-strategy.ec.europa.eu/de/faqs/transparency-obligations-under-article-50-ai-act" rel="noopener">EU-weit Pflicht</a>.</dd></div>
+      <div><dt>Er fragt, ob er mitschreiben darf</dt><dd>Wer Nein sagt, bekommt eine Mailadresse oder die Zeiten, zu denen Sie selbst rangehen. Gespräche heimlich aufzunehmen ist strafbar (<a href="https://www.gesetze-im-internet.de/stgb/__201.html" rel="noopener">§ 201 StGB</a>).</dd></div>
+      <div><dt>Er verspricht nichts</dt><dd>Keine Preise, keine Termine, keine Ferndiagnose. Darüber entscheiden Sie beim Rückruf.</dd></div>
+      <div><dt>Er kennt Ihre Notfälle</dt><dd>Was sofort aufs Handy muss und was bis abends warten kann, legen Sie fest. Bei Gasgeruch nennt er den Notruf und fragt nicht weiter.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="ba flaeche" id="rechner">
+  <div class="wrap">
+    <h2>Rechnet sich das bei Ihnen?</h2>
+    <p class="sub">Entscheidend ist eine Frage: Wie viele Aufträge müssen im Jahr dazukommen, damit der Agent sich trägt? Wer ohnehin ausgebucht ist, braucht ihn dafür nicht.</p>
+    <div class="rechner">
+      <div>
+        <div class="vor" id="vor" role="group" aria-label="Beispiele"></div>
+        <div id="felder"></div>
+      </div>
+      <div>
+        <div class="gross" id="gross" aria-live="polite"></div>
+        <p class="urteil" id="urteil"></p>
+        <div class="balken" id="balken"></div>
+        <p class="rechenweg" id="rechenweg"></p>
+        <p class="fein">Gerechnet mit 48 Arbeitswochen im ersten Jahr, einschließlich Einrichtung. Weniger Unterbrechungen auf der Baustelle sind nicht eingerechnet. Alle Startwerte sind Annahmen, die Preise sind Beispiele und kein Angebot. Zur Einordnung: Fertige Telefondienste mit KI kosten in den kleinen Tarifen rund 40 bis 140 € im Monat inklusive Mehrwertsteuer (Stand Dezember 2026), Einrichtung und Betreuung kommen dazu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ba">
+  <div class="wrap">
+    <h2>Was hier echt ist und was nicht</h2>
+    <div class="echt">
+      <div><h3>Echt</h3><ul>
+        <li>Alle Stimmen sind computererzeugt, auch die der Anrufer. So ähnlich klingt ein Agent im Einsatz.</li>
+        <li>Der Rechner rechnet mit Ihren Werten, nur in Ihrem Browser. Es wird nichts übertragen.</li>
+      </ul></div>
+      <div><h3>Nur gezeigt</h3><ul>
+        <li>Die Gespräche. Sie sind geschrieben und vorab vertont, hinter dieser Seite hängt kein Telefon und keine KI.</li>
+        <li>Die Nachricht. Im Einsatz fasst die KI das Gespräch selbst zusammen und kann sich dabei verhören. Deshalb wiederholt sie Rufnummern, und deshalb gibt es vorher Testanrufe.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="ba flaeche" id="test">
+  <div class="wrap test">
+    <div>
+      <h2>Erst selbst anrufen, dann umleiten</h2>
+      <p>Der Rückruf-Agent ist neu und noch bei keinem Betrieb im Einsatz. Die Telefontechnik dahinter baue ich nicht selbst, dafür gibt es fertige Dienste. Meine Arbeit sind die richtigen Fragen, die Regeln für Notfälle und die Testanrufe.</p>
+    </div>
+    <ol>
+      <li><b>Sie nennen mir Ihre häufigsten Anrufe</b><span>Was fragen die Leute, was müssen Sie für den Rückruf wissen, und was ist ein Notfall? Den Umgang mit den Daten regeln wir vorher schriftlich.</span></li>
+      <li><b>Wir rufen den Agenten zehnmal an</b><span>Mit Dialekt, Baulärm und schwierigen Namen. Sie sehen jede Nachricht und jeden Fehler darin.</span></li>
+      <li><b>Sie leiten nur um, was Sie nicht annehmen</b><span>Ihre Nummer bleibt. Gehen Sie nach ein paar Sekunden nicht ran, übernimmt der Agent. Die Umleitung schalten Sie am Telefon selbst wieder aus.</span></li>
+    </ol>
+  </div>
+</section>

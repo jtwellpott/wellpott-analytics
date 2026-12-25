@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rückruf-Agent: KI nimmt verpasste Anrufe an – Wellpott Analytics</title>
+<meta name="description" content="Drei Hörproben: Eine KI nimmt Anrufe für einen Handwerksbetrieb an, fragt nach und schickt dem Chef eine kurze Nachricht. Mit Kosten-Nutzen-Rechner für Ihre eigenen Werte.">
+<meta name="theme-color" content="#0f2a3d">
+<link rel="canonical" href="https://wellpott-analytics.de/rueckruf-agent/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Wellpott Analytics">
+<meta property="og:title" content="Rückruf-Agent: KI nimmt verpasste Anrufe an – Wellpott Analytics">
+<meta property="og:description" content="Drei Hörproben: Eine KI nimmt Anrufe für einen Handwerksbetrieb an, fragt nach und schickt dem Chef eine kurze Nachricht. Mit Kosten-Nutzen-Rechner für Ihre eigenen Werte.">
+<meta property="og:url" content="https://wellpott-analytics.de/rueckruf-agent/">
+<meta property="og:image" content="https://wellpott-analytics.de/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wellpott Analytics: Ihre Zahlen. Auf einen Blick. Porträt von John Wellpott.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Wellpott Analytics – Praxiswissen" href="/feed.xml">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=20261225-1">
+<link rel="stylesheet" href="/assets/bestell-agent/stil.css?v=20261225-1">
+<link rel="stylesheet" href="/assets/rueckruf-agent/stil.css?v=20261225-1">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Wellpott Analytics – Startseite"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f2a3d"/><rect x="7" y="17" width="5" height="9" rx="1" fill="#2e8b7a"/><rect x="13.5" y="12" width="5" height="14" rx="1" fill="#4f9fd1"/><rect x="20" y="6" width="5" height="20" rx="1" fill="#f2b33d"/></svg>Wellpott Analytics</a>
+    <nav class="main" aria-label="Hauptnavigation">
+      <a href="/#leistungen">Leistungen</a><a href="/#preise">Preise</a><a href="/bestell-agent/">Bestell-Agent</a><a href="/#ueber-mich">Über mich</a><a href="/wissen/">Praxiswissen</a>
+      <a class="btn small" href="/#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt">
+<div class="seitenkopf">
+  <div class="wrap">
+    <nav class="krumen" aria-label="Brotkrumen"><a href="/">Start</a> / <a href="/rueckruf-agent/">Rückruf-Agent</a></nav>
+    <h1>Anruf verpasst, Auftrag behalten</h1>
+    <p class="sub">Der Rückruf-Agent geht ans Telefon, wenn Sie gerade nicht können. Er fragt nach, worum es geht, und schickt Ihnen eine Nachricht mit allem, was Sie für den Rückruf brauchen. Hören Sie sich drei Anrufe an. Betrieb, Personen und Nummern sind erfunden, alle Stimmen sind computererzeugt.</p>
+  </div>
+</div>
+<section class="ba flaeche demo-teil" id="demo" aria-label="Hörproben">
+  <div class="wrap">
+    <noscript><p class="meldung">Für die Hörproben und den Rechner muss JavaScript eingeschaltet sein.</p></noscript>
+    <div class="anrufe" id="anrufe" role="group" aria-label="Anruf auswählen"></div>
+    <div class="buehne">
+      <div class="gespraech">
+        <div class="abspielen">
+          <button id="play" class="haupt" type="button"></button>
+          <input type="range" id="stelle" min="0" value="0" step="0.1" aria-label="Stelle im Gespräch">
+          <span id="uhr"></span>
+        </div>
+        <ol id="zeilen" class="zeilen" tabindex="0" aria-label="Gespräch zum Mitlesen"></ol>
+        <audio id="ton" preload="none"></audio>
+      </div>
+      <div class="handy" id="handy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="ba">
+  <div class="wrap">
+    <h2>Woran sich der Agent hält</h2>
+    <dl class="regeln">
+      <div><dt>Er sagt, dass er eine KI ist</dt><dd>Gleich am Anfang, bevor jemand sein Anliegen erzählt. Das ist seit dem 2. August 2026 <a href="https://digital-strategy.ec.europa.eu/de/faqs/transparency-obligations-under-article-50-ai-act" rel="noopener">EU-weit Pflicht</a>.</dd></div>
+      <div><dt>Er fragt, ob er mitschreiben darf</dt><dd>Wer Nein sagt, bekommt eine Mailadresse oder die Zeiten, zu denen Sie selbst rangehen. Gespräche heimlich aufzunehmen ist strafbar (<a href="https://www.gesetze-im-internet.de/stgb/__201.html" rel="noopener">§ 201 StGB</a>).</dd></div>
+      <div><dt>Er verspricht nichts</dt><dd>Keine Preise, keine Termine, keine Ferndiagnose. Darüber entscheiden Sie beim Rückruf.</dd></div>
+      <div><dt>Er kennt Ihre Notfälle</dt><dd>Was sofort aufs Handy muss und was bis abends warten kann, legen Sie fest. Bei Gasgeruch nennt er den Notruf und fragt nicht weiter.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="ba flaeche" id="rechner">
+  <div class="wrap">
+    <h2>Rechnet sich das bei Ihnen?</h2>
+    <p class="sub">Entscheidend ist eine Frage: Wie viele Aufträge müssen im Jahr dazukommen, damit der Agent sich trägt? Wer ohnehin ausgebucht ist, braucht ihn dafür nicht.</p>
+    <div class="rechner">
+      <div>
+        <div class="vor" id="vor" role="group" aria-label="Beispiele"></div>
+        <div id="felder"></div>
+      </div>
+      <div>
+        <div class="gross" id="gross" aria-live="polite"></div>
+        <p class="urteil" id="urteil"></p>
+        <div class="balken" id="balken"></div>
+        <p class="rechenweg" id="rechenweg"></p>
+        <p class="fein">Gerechnet mit 48 Arbeitswochen im ersten Jahr, einschließlich Einrichtung. Weniger Unterbrechungen auf der Baustelle sind nicht eingerechnet. Alle Startwerte sind Annahmen, die Preise sind Beispiele und kein Angebot. Zur Einordnung: Fertige Telefondienste mit KI kosten in den kleinen Tarifen rund 40 bis 140 € im Monat inklusive Mehrwertsteuer (Stand Dezember 2026), Einrichtung und Betreuung kommen dazu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ba">
+  <div class="wrap">
+    <h2>Was hier echt ist und was nicht</h2>
+    <div class="echt">
+      <div><h3>Echt</h3><ul>
+        <li>Alle Stimmen sind computererzeugt, auch die der Anrufer. So ähnlich klingt ein Agent im Einsatz.</li>
+        <li>Der Rechner rechnet mit Ihren Werten, nur in Ihrem Browser. Es wird nichts übertragen.</li>
+      </ul></div>
+      <div><h3>Nur gezeigt</h3><ul>
+        <li>Die Gespräche. Sie sind geschrieben und vorab vertont, hinter dieser Seite hängt kein Telefon und keine KI.</li>
+        <li>Die Nachricht. Im Einsatz fasst die KI das Gespräch selbst zusammen und kann sich dabei verhören. Deshalb wiederholt sie Rufnummern, und deshalb gibt es vorher Testanrufe.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="ba flaeche" id="test">
+  <div class="wrap test">
+    <div>
+      <h2>Erst selbst anrufen, dann umleiten</h2>
+      <p>Der Rückruf-Agent ist neu und noch bei keinem Betrieb im Einsatz. Die Telefontechnik dahinter baue ich nicht selbst, dafür gibt es fertige Dienste. Meine Arbeit sind die richtigen Fragen, die Regeln für Notfälle und die Testanrufe.</p>
+    </div>
+    <ol>
+      <li><b>Sie nennen mir Ihre häufigsten Anrufe</b><span>Was fragen die Leute, was müssen Sie für den Rückruf wissen, und was ist ein Notfall? Den Umgang mit den Daten regeln wir vorher schriftlich.</span></li>
+      <li><b>Wir rufen den Agenten zehnmal an</b><span>Mit Dialekt, Baulärm und schwierigen Namen. Sie sehen jede Nachricht und jeden Fehler darin.</span></li>
+      <li><b>Sie leiten nur um, was Sie nicht annehmen</b><span>Ihre Nummer bleibt. Gehen Sie nach ein paar Sekunden nicht ran, übernimmt der Agent. Die Umleitung schalten Sie am Telefon selbst wieder aus.</span></li>
+    </ol>
+  </div>
+</section>
+<section class="eng">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>Wer geht bei Ihnen ran, wenn Sie arbeiten?</h2>
+        <p>Im kostenlosen Erstgespräch (15 Minuten) schauen wir, welche Anrufe bei Ihnen liegen bleiben und ob sich ein Agent dafür lohnt.</p>
+        <a class="btn" href="mailto:kontakt@wellpott-analytics.de?subject=Erstgespr%C3%A4ch%20R%C3%BCckruf-Agent">Erstgespräch per E-Mail anfragen</a>
+      </div>
+      <ul class="contact-list">
+        <li><small>Telefon</small><a href="tel:+4915162869583">+49 1516 2869583</a></li>
+        <li><small>E-Mail</small><a href="mailto:kontakt@wellpott-analytics.de">kontakt@wellpott-analytics.de</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Wellpott Analytics · Stuhr bei Bremen</span>
+    <span><a href="/bestell-agent/">Bestell-Agent</a><a href="/rueckruf-agent/">Rückruf-Agent</a><a href="/wissen/">Praxiswissen</a><a href="/feed.xml">RSS</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></span>
+  </div>
+</footer>
+<script src="/assets/rueckruf-agent/daten.js?v=20261225-1" defer></script>
+<script src="/assets/rueckruf-agent/rechnung.js?v=20261225-1" defer></script>
+<script src="/assets/rueckruf-agent/app.js?v=20261225-1" defer></script>
+</body>
+</html>

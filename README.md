@@ -12,11 +12,12 @@ Statische Seite ohne Datenbank, ohne Cookies, ohne Tracking und ohne Drittanbiet
 | `content/artikel/*.md` | Praxiswissen-Artikel, ein Artikel pro Datei |
 | `src/start.html` | Inhalt der Startseite; `{{WISSEN}}` wird durch die drei neuesten Artikel ersetzt |
 | `src/bestell-agent.html`, `assets/bestell-agent/` | Seite `/bestell-agent/`: Demo und Kosten-Nutzen-Rechner |
+| `src/rueckruf-agent.html`, `assets/rueckruf-agent/` | Seite `/rueckruf-agent/`: drei Hörproben mit Nachricht an den Chef und Rechner |
 | `src/impressum.html`, `src/datenschutz.html` | Rechtstexte |
 | `assets/` | `site.css`, `demo.js` (Beispiel-Dashboard), `favicon.svg` |
 | `tools/build.py` | erzeugt alle Seiten |
 
-Erzeugt werden: `index.html`, `bestell-agent/`, `wissen/` (Übersicht und je Artikel `wissen/<slug>/`), `impressum/`, `datenschutz/`, `404.html`, `feed.xml` (RSS), `sitemap.xml`, `robots.txt`. Diese Dateien nicht von Hand ändern, sondern die Quellen.
+Erzeugt werden: `index.html`, `bestell-agent/`, `rueckruf-agent/`, `wissen/` (Übersicht und je Artikel `wissen/<slug>/`), `impressum/`, `datenschutz/`, `404.html`, `feed.xml` (RSS), `sitemap.xml`, `robots.txt`. Diese Dateien nicht von Hand ändern, sondern die Quellen.
 
 ## Neuen Artikel veröffentlichen
 
@@ -43,6 +44,10 @@ Regeln für Inhalte: Sie-Form, Ich-Perspektive von John, konkret und ohne Werbes
 ## Bestell-Agent
 
 Die Demo läuft vollständig im Browser und ruft keine KI auf. `daten.js` enthält die erfundenen Bestellungen samt vorbereiteten Lese-Ergebnissen, `regeln.js` die Prüfregeln, den CSV-Export und die Formeln des Rechners, `app.js` die Oberfläche (dort stehen auch die Startwerte des Rechners unter `BASIS`). Neue Firmennamen vorher im Netz suchen, damit keine echte Firma getroffen wird. Nach Änderungen an CSS oder JS die `version` in `content/site.json` hochzählen, sonst sehen wiederkehrende Besucher die alte Fassung.
+
+## Rückruf-Agent
+
+Drei vorab vertonte Gespräche (ElevenLabs, alle Stimmen computererzeugt), kein Telefonanschluss und keine KI auf der Seite. `daten.js` enthält Texte, Zeilenzeiten in Sekunden der MP3-Dateien und die Angaben der Nachricht; `ab` ist die Zeile, nach der eine Angabe erscheint. `rechnung.js` ist die Formel des Rechners, die Startwerte stehen in `app.js` unter `BASIS`. Wer einen Text ändert, muss neu vertonen und die Zeiten anpassen. Rufnummern nur aus dem Bereich für Film und Fernsehen (0171 39200 00 bis 99). Die Seite nutzt `bestell-agent/stil.css` mit, Änderungen dort auf beiden Seiten ansehen.
 
 ## Datenschutz
 
