@@ -1,0 +1,97 @@
+/* Nur für /angebots-agent/. Baut auf site.css, bestell-agent/stil.css (.papier, .frage, Rechner, Echt/Nur gezeigt, Test)
+   und rueckruf-agent/stil.css (.anrufe, .abspielen, .regeln, .balken) auf. */
+.werk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);background:#fff;border:1px solid var(--linie);border-radius:18px;box-shadow:0 30px 60px -40px rgba(15,42,61,.55)}
+.gesagt{padding:18px 18px 20px 20px}
+@media(min-width:901px){.gesagt{position:sticky;top:66px;align-self:start}}
+
+.welle{position:relative;flex:1;height:44px;border-radius:8px}
+.welle div{position:absolute;inset:0;display:flex;align-items:center;gap:2px;color:#b4c6d2;pointer-events:none}
+.welle #welle-gespielt{color:var(--weser);clip-path:inset(0 100% 0 0)}
+.welle i{flex:1;min-height:3px;border-radius:2px;background:currentColor}
+.abspielen .welle input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.welle:has(:focus-visible){outline:3px solid var(--kran);outline-offset:3px}
+
+/* Mitschrift: links der Satz, rechts am Rand, was daraus geworden ist */
+.mitschrift{list-style:none;margin:10px 0 0;padding:0}
+.ba .mitschrift button{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:2px 12px;align-items:baseline;width:100%;min-height:42px;padding:8px 12px;border-color:transparent;border-radius:8px;background:none;font-weight:400;font-size:16.5px;line-height:1.45}
+.ba .mitschrift button:hover{border-color:transparent;background:var(--nebel)}
+.mitschrift small{font-size:14px;font-weight:600;color:var(--weser);text-align:right}
+.mitschrift .weg span{text-decoration:line-through;color:var(--ink-2)}
+.mitschrift .weg small,.mitschrift .intern small{color:var(--ink-2)}
+.mitschrift .intern span{color:var(--ink-2);font-style:italic}
+.ba .mitschrift .an button{background:var(--watt)}
+.ba .mitschrift .jetzt button{background:var(--frage)}
+
+.fragen{display:grid;gap:10px;margin-top:14px}
+.fragen .frage>div{gap:10px}
+.fragen .frage p{max-width:52ch}
+.fragen form{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fragen form input{font:inherit;font-weight:600;color:inherit;width:92px;min-height:44px;border:1.5px solid #b4c6d2;border-radius:9px;background:#fff;padding:6px 10px;text-align:right}
+.fragen form span{font-size:15px;margin-right:4px}
+
+.ergebnis{background:#d3e0e8;border-radius:0 17px 17px 0;padding:20px 20px 22px;display:flex;flex-direction:column;gap:14px}
+.ergebnis .status{margin:0;font-weight:600;font-size:16px}
+.ergebnis .papier{flex:1;min-height:520px;padding:26px 26px 28px;font-size:15.5px;line-height:1.5}
+.ergebnis .papier p{margin:0 0 6px}
+.papier .an-wen{display:flex;justify-content:space-between;gap:16px}
+.papier.frei .bk::after{content:"Freigegeben";float:right;font:700 14px/1 var(--text);color:var(--gut);border:2px solid currentColor;border-radius:5px;padding:5px 9px}
+.ergebnis .papier table{margin:14px 0 0;font-size:15.5px}
+.ergebnis .papier td{padding:8px 0;transition:background .15s}
+.ergebnis .papier td:first-child{padding-right:10px}
+.ergebnis .papier td:nth-child(2){width:100%;white-space:normal}
+.ergebnis .papier td:last-child{white-space:nowrap;padding-left:12px;font-variant-numeric:tabular-nums}
+.papier td:first-child span{display:inline-block;width:28px;text-align:center;color:#4b5f6c}
+.ba .papier td button{width:28px;min-height:28px;padding:0;text-align:center;font-size:14.5px;border-radius:7px;border-color:#b4c6d2;color:var(--weser)}
+.papier td i{font-style:normal;background:var(--frage);border-radius:5px;padding:2px 7px;font-weight:600}
+.papier .menge,.papier .regel{color:#4b5f6c;font-size:14.5px;font-variant-numeric:tabular-nums}
+.papier .menge input{font:inherit;font-weight:600;color:#1a2730;width:52px;height:30px;padding:0 6px;text-align:right;border:1px solid #b4c6d2;border-radius:6px;background:#fff}
+.papier tr.an td{background:var(--watt)}
+.papier tr.neu td{animation:neu 1.8s ease-out}
+@keyframes neu{0%,35%{background:var(--frage)}100%{background:transparent}}
+.summe{display:grid;grid-template-columns:1fr auto;gap:3px 16px;margin:14px 0 16px;font-variant-numeric:tabular-nums}
+.summe dd{margin:0;text-align:right}
+.summe .ganz{font:700 20px/1.3 var(--display);padding-top:5px}
+.freigabe{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;min-height:86px;align-content:flex-start}
+.freigabe p{flex-basis:100%;margin:0;font-size:15px;color:var(--ink-2)}
+.ba .freigabe button.haupt:disabled{border-color:#a9bfcc}
+
+.liste{margin-top:48px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 56px;align-items:start}
+.liste h2{font-size:clamp(24px,2.8vw,30px)}
+.liste p{color:var(--ink-2);margin:0 0 14px}
+.liste .gesamt{color:var(--tiefsee);margin-bottom:4px;font-variant-numeric:tabular-nums}
+.gesamt b{font:700 22px var(--display);white-space:nowrap}
+.preis-zeile{display:grid;grid-template-columns:minmax(0,1fr) 96px 86px;gap:12px;align-items:center;border-top:1px solid #c5d5df;padding:5px 0;font-size:16.5px;line-height:1.35}
+.preis-zeile span{font-size:14.5px;color:var(--ink-2);grid-column:3;grid-row:1}
+.preis-zeile input{grid-column:2;grid-row:1;font:inherit;font-weight:600;color:inherit;width:100%;min-height:44px;padding:6px 10px;text-align:right;border:1.5px solid #b4c6d2;border-radius:9px;background:#fff;font-variant-numeric:tabular-nums}
+
+@media(max-width:900px){
+  .werk{grid-template-columns:minmax(0,1fr)}
+  .gesagt{padding:0 12px 18px 14px}
+  .gesagt .abspielen{position:sticky;top:66px;z-index:5;background:#fff;padding-top:12px;margin:0 -12px 0 -14px;padding-inline:14px;border-radius:18px 18px 0 0}
+  .ba .mitschrift button{padding-inline:8px;margin-inline:-4px}
+  .ergebnis{border-radius:0 0 17px 17px;padding:16px 12px 20px}
+  .ergebnis .papier{min-height:0;padding:22px 16px 24px}
+  .liste{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+  .welle i:nth-child(even){display:none}
+  .ba .mitschrift button{grid-template-columns:minmax(0,1fr) 88px}
+  .preis-zeile{grid-template-columns:minmax(0,1fr) 88px 78px;gap:10px;font-size:16px}
+  .ergebnis .papier td:nth-child(2){hyphens:auto;-webkit-hyphens:auto}
+  .ergebnis .papier td:last-child:has(i){white-space:normal}
+  .papier td i{display:inline-block}
+}
+@media(max-width:360px){.ergebnis .papier{padding-inline:12px}.ergebnis .papier td:first-child{padding-right:6px}}
+
+/* Gedruckt wird nur das Angebot, und nur über den Knopf in der Demo. */
+@media print{
+  .nur-angebot :is(.top,.seitenkopf,footer,.skip,main>section:not(#demo),.anrufe,.gesagt,.status,.freigabe,.liste){display:none!important}
+  .nur-angebot :is(section,.wrap,.werk,.ergebnis,.papier){display:block!important;padding:0!important;margin:0!important;background:#fff!important;border:0!important;box-shadow:none!important;max-width:none}
+  .nur-angebot .papier{font-size:11.5pt!important}
+  .nur-angebot .papier table{font-size:inherit}
+  .nur-angebot .papier :is(.menge,td i){font-size:10.5pt}
+  .nur-angebot .papier .an-wen{margin:14mm 0 12mm}
+  .nur-angebot .papier.frei .bk::after{display:none}
+  .nur-angebot .papier td button{border:0!important;color:inherit!important;min-height:0!important}
+  .nur-angebot tr{break-inside:avoid}
+}

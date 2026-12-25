@@ -11,12 +11,14 @@ Quellen:
   src/bestell-agent.html   Bestell-Agent (Demo und Rechner)
   src/e-rechnung.html      E-Rechnung (Demo, Formate, Fristen)
   src/rueckruf-agent.html  Rückruf-Agent (Hörproben und Rechner)
+  src/angebots-agent.html  Angebots-Agent (Sprachnachricht, Angebot und Rechner)
   src/chef-report.html     Chef-Report (Demo und Rechner)
   src/datenschutz.html     Datenschutzerklärung
-  assets/                  site.css, demo.js, favicon.svg, bestell-agent/, e-rechnung/, rueckruf-agent/, chef-report/
+  assets/                  site.css, demo.js, favicon.svg, bestell-agent/, e-rechnung/, rueckruf-agent/,
+                           angebots-agent/, chef-report/
 
 Ergebnis (im Hauptordner, weil GitHub Pages direkt aus main ausliefert):
-  index.html, bestell-agent/, e-rechnung/, rueckruf-agent/, chef-report/, wissen/, wissen/<slug>/, impressum/, datenschutz/, 404.html,
+  index.html, bestell-agent/, e-rechnung/, rueckruf-agent/, angebots-agent/, chef-report/, wissen/, wissen/<slug>/, impressum/, datenschutz/, 404.html,
   feed.xml, sitemap.xml, robots.txt
 """
 import json
@@ -223,7 +225,7 @@ def seite(*, pfad, titel, beschreibung, inhalt, typ="website", jsonld=None, akti
 <footer>
   <div class="wrap">
     <span>© {date.today().year} {e(SITE['name'])} · {e(SITE['ort'])}</span>
-    <span><a href="/bestell-agent/">Bestell-Agent</a><a href="/e-rechnung/">E-Rechnung</a><a href="/rueckruf-agent/">Rückruf-Agent</a><a href="/chef-report/">Chef-Report</a><a href="/wissen/">Praxiswissen</a><a href="/feed.xml">RSS</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></span>
+    <span><a href="/bestell-agent/">Bestell-Agent</a><a href="/e-rechnung/">E-Rechnung</a><a href="/rueckruf-agent/">Rückruf-Agent</a><a href="/angebots-agent/">Angebots-Agent</a><a href="/chef-report/">Chef-Report</a><a href="/wissen/">Praxiswissen</a><a href="/feed.xml">RSS</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></span>
   </div>
 </footer>
 {skripte}</body>
@@ -476,6 +478,26 @@ def rueckrufseite():
         skripte="".join(f'<script src="{ordner}/{n}.js?v={v}" defer></script>\n' for n in ("daten", "rechnung", "app")))
 
 
+def angebotsseite():
+    ordner, v = "/assets/angebots-agent", SITE["version"]
+    inhalt = kopf("Kurz eingesprochen, Angebot geschrieben",
+                  "Nach dem Termin sprechen Sie ins Handy, was Sie gesehen haben. Der Angebots-Agent macht daraus einen Entwurf mit Ihren Preisen "
+                  "und fragt nach, wenn etwas fehlt. Probieren Sie es an drei Nachrichten aus. Betrieb, Kunden und Preise sind erfunden, "
+                  "die Stimme ist computererzeugt.",
+                  [("Start", "/"), ("Angebots-Agent", "/angebots-agent/")])
+    inhalt += "\n" + (ROOT / "src" / "angebots-agent.html").read_text(encoding="utf-8")
+    inhalt += cta("Wann schreiben Sie Ihre Angebote?",
+                  "Im kostenlosen Erstgespräch (15 Minuten) schauen wir, wie Sie heute kalkulieren, "
+                  "was Ihr Programm schon kann und ob sich ein Test lohnt.",
+                  "Erstgespräch Angebots-Agent")
+    return seite(
+        pfad="/angebots-agent/", titel=f"Angebots-Agent: Angebote per Sprachnachricht schreiben – {SITE['name']}",
+        beschreibung="Demo zum Ausprobieren: Ein Malerbetrieb spricht nach dem Termin eine Nachricht ein, daraus wird ein Angebot mit eigenen Preisen. Mit Kosten-Nutzen-Rechner für Ihre Werte.",
+        inhalt=inhalt, aktiv="/#demos",
+        stile="".join(f'<link rel="stylesheet" href="{o}/stil.css?v={v}">\n' for o in ("/assets/bestell-agent", "/assets/rueckruf-agent", ordner)),
+        skripte="".join(f'<script src="{ordner}/{n}.js?v={v}" defer></script>\n' for n in ("daten", "regeln", "app")))
+
+
 def chefreportseite():
     ordner, v = "/assets/chef-report", SITE["version"]
     inhalt = kopf("Montags wissen, wo Sie stehen",
@@ -544,7 +566,7 @@ def feed(artikel):
 def sitemap(artikel):
     heute = date.today().isoformat()
     neuester = artikel[0]["datum"].isoformat() if artikel else heute
-    eintraege = [("/", heute), ("/bestell-agent/", None), ("/e-rechnung/", None), ("/rueckruf-agent/", None), ("/chef-report/", None), ("/wissen/", neuester), ("/impressum/", None), ("/datenschutz/", None)]
+    eintraege = [("/", heute), ("/bestell-agent/", None), ("/e-rechnung/", None), ("/rueckruf-agent/", None), ("/angebots-agent/", None), ("/chef-report/", None), ("/wissen/", neuester), ("/impressum/", None), ("/datenschutz/", None)]
     eintraege += [(f"/wissen/{a['slug']}/", a["datum"].isoformat()) for a in artikel]
     zeilen = "".join(
         f"\n  <url>\n    <loc>{URL}{p}</loc>" + (f"\n    <lastmod>{d}</lastmod>" if d else "") + "\n  </url>"
@@ -567,6 +589,7 @@ def main():
     schreibe("bestell-agent/index.html", agentseite())
     schreibe("e-rechnung/index.html", erechnungseite())
     schreibe("rueckruf-agent/index.html", rueckrufseite())
+    schreibe("angebots-agent/index.html", angebotsseite())
     schreibe("chef-report/index.html", chefreportseite())
     schreibe("wissen/index.html", wissen_index(artikel))
     for a in artikel:
@@ -577,7 +600,7 @@ def main():
     schreibe("feed.xml", feed(artikel))
     schreibe("sitemap.xml", sitemap(artikel))
     schreibe("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n")
-    print(f"Fertig: Startseite, Bestell-Agent, E-Rechnung, Rückruf-Agent, Chef-Report, {len(artikel)} Artikel, Rechtstexte, Feed, Sitemap.")
+    print(f"Fertig: Startseite, Bestell-Agent, E-Rechnung, Rückruf-Agent, Angebots-Agent, Chef-Report, {len(artikel)} Artikel, Rechtstexte, Feed, Sitemap.")
 
 
 if __name__ == "__main__":
