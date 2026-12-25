@@ -9,12 +9,13 @@ Quellen:
   src/start.html           Inhalt der Startseite ({{WISSEN}} = neueste Artikel)
   src/impressum.html       Impressum
   src/bestell-agent.html   Bestell-Agent (Demo und Rechner)
+  src/e-rechnung.html      E-Rechnung (Demo, Formate, Fristen)
   src/rueckruf-agent.html  Rückruf-Agent (Hörproben und Rechner)
   src/datenschutz.html     Datenschutzerklärung
-  assets/                  site.css, demo.js, favicon.svg, bestell-agent/, rueckruf-agent/
+  assets/                  site.css, demo.js, favicon.svg, bestell-agent/, e-rechnung/, rueckruf-agent/
 
 Ergebnis (im Hauptordner, weil GitHub Pages direkt aus main ausliefert):
-  index.html, bestell-agent/, rueckruf-agent/, wissen/, wissen/<slug>/, impressum/, datenschutz/, 404.html,
+  index.html, bestell-agent/, e-rechnung/, rueckruf-agent/, wissen/, wissen/<slug>/, impressum/, datenschutz/, 404.html,
   feed.xml, sitemap.xml, robots.txt
 """
 import json
@@ -221,7 +222,7 @@ def seite(*, pfad, titel, beschreibung, inhalt, typ="website", jsonld=None, akti
 <footer>
   <div class="wrap">
     <span>© {date.today().year} {e(SITE['name'])} · {e(SITE['ort'])}</span>
-    <span><a href="/bestell-agent/">Bestell-Agent</a><a href="/rueckruf-agent/">Rückruf-Agent</a><a href="/wissen/">Praxiswissen</a><a href="/feed.xml">RSS</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></span>
+    <span><a href="/bestell-agent/">Bestell-Agent</a><a href="/e-rechnung/">E-Rechnung</a><a href="/rueckruf-agent/">Rückruf-Agent</a><a href="/wissen/">Praxiswissen</a><a href="/feed.xml">RSS</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></span>
   </div>
 </footer>
 {skripte}</body>
@@ -431,9 +432,27 @@ def agentseite():
     return seite(
         pfad="/bestell-agent/", titel=f"Bestell-Agent: Bestellungen aus PDF, Mail und Fax erfassen – {SITE['name']}",
         beschreibung="Demo zum Ausprobieren: Bestellungen aus PDF, Mail und Fax gegen Stammdaten prüfen und als Importdatei ausgeben. Mit Kosten-Nutzen-Rechner für Ihre eigenen Werte.",
-        inhalt=inhalt, aktiv="/bestell-agent/",
+        inhalt=inhalt, aktiv="/#demos",
         stile=f'<link rel="stylesheet" href="{ordner}/stil.css?v={v}">\n',
         skripte="".join(f'<script src="{ordner}/{n}.js?v={v}" defer></script>\n' for n in ("daten", "regeln", "app")))
+
+
+def erechnungseite():
+    ordner, v = "/assets/e-rechnung", SITE["version"]
+    inhalt = kopf("Die Rechnung, die sich selbst einträgt",
+                  "Eine E-Rechnung ist eine Datei, aus der Ihre Buchhaltungssoftware Rechnungsnummer, Betrag und IBAN selbst ablesen kann. "
+                  "Aus einem normalen PDF muss sie jemand abtippen. Probieren Sie beides aus.",
+                  [("Start", "/"), ("E-Rechnung", "/e-rechnung/")])
+    inhalt += "\n" + (ROOT / "src" / "e-rechnung.html").read_text(encoding="utf-8")
+    inhalt += cta("Womit schreiben Sie heute Ihre Rechnungen?",
+                  "Im kostenlosen Erstgespräch (15 Minuten) schauen wir, was Ihr Programm schon kann und was noch fehlt.",
+                  "Erstgespräch E-Rechnung")
+    return seite(
+        pfad="/e-rechnung/", titel=f"E-Rechnung einfach erklärt, mit Demo zum Ausprobieren – {SITE['name']}",
+        beschreibung="Was ist eine E-Rechnung und wofür ist sie gut? Eine Rechnung selbst abtippen, dann einlesen lassen und in die Datei schauen. Mit Beispieldateien und Fristen für 2027 und 2028.",
+        inhalt=inhalt, aktiv="/#demos",
+        stile=f'<link rel="stylesheet" href="/assets/bestell-agent/stil.css?v={v}">\n<link rel="stylesheet" href="{ordner}/stil.css?v={v}">\n',
+        skripte="".join(f'<script src="{ordner}/{n}.js?v={v}" defer></script>\n' for n in ("regeln", "app")))
 
 
 def rueckrufseite():
@@ -451,7 +470,7 @@ def rueckrufseite():
     return seite(
         pfad="/rueckruf-agent/", titel=f"Rückruf-Agent: KI nimmt verpasste Anrufe an – {SITE['name']}",
         beschreibung="Drei Hörproben: Eine KI nimmt Anrufe für einen Handwerksbetrieb an, fragt nach und schickt dem Chef eine kurze Nachricht. Mit Kosten-Nutzen-Rechner für Ihre eigenen Werte.",
-        inhalt=inhalt, aktiv="/rueckruf-agent/",
+        inhalt=inhalt, aktiv="/#demos",
         stile=f'<link rel="stylesheet" href="/assets/bestell-agent/stil.css?v={v}">\n<link rel="stylesheet" href="{ordner}/stil.css?v={v}">\n',
         skripte="".join(f'<script src="{ordner}/{n}.js?v={v}" defer></script>\n' for n in ("daten", "rechnung", "app")))
 
@@ -505,7 +524,7 @@ def feed(artikel):
 def sitemap(artikel):
     heute = date.today().isoformat()
     neuester = artikel[0]["datum"].isoformat() if artikel else heute
-    eintraege = [("/", heute), ("/bestell-agent/", None), ("/rueckruf-agent/", None), ("/wissen/", neuester), ("/impressum/", None), ("/datenschutz/", None)]
+    eintraege = [("/", heute), ("/bestell-agent/", None), ("/e-rechnung/", None), ("/rueckruf-agent/", None), ("/wissen/", neuester), ("/impressum/", None), ("/datenschutz/", None)]
     eintraege += [(f"/wissen/{a['slug']}/", a["datum"].isoformat()) for a in artikel]
     zeilen = "".join(
         f"\n  <url>\n    <loc>{URL}{p}</loc>" + (f"\n    <lastmod>{d}</lastmod>" if d else "") + "\n  </url>"
@@ -526,6 +545,7 @@ def main():
         shutil.rmtree(ROOT / "wissen")
     schreibe("index.html", startseite(artikel))
     schreibe("bestell-agent/index.html", agentseite())
+    schreibe("e-rechnung/index.html", erechnungseite())
     schreibe("rueckruf-agent/index.html", rueckrufseite())
     schreibe("wissen/index.html", wissen_index(artikel))
     for a in artikel:
@@ -536,7 +556,7 @@ def main():
     schreibe("feed.xml", feed(artikel))
     schreibe("sitemap.xml", sitemap(artikel))
     schreibe("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n")
-    print(f"Fertig: Startseite, Bestell-Agent, Rückruf-Agent, {len(artikel)} Artikel, Rechtstexte, Feed, Sitemap.")
+    print(f"Fertig: Startseite, Bestell-Agent, E-Rechnung, Rückruf-Agent, {len(artikel)} Artikel, Rechtstexte, Feed, Sitemap.")
 
 
 if __name__ == "__main__":
