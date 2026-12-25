@@ -302,7 +302,7 @@
 
   /* Weitere Demos unter dem Bestell-Agenten: eine Kachel füllt die Breite, ab zwei stehen sie nebeneinander */
   .agent .kacheln{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:18px;align-items:stretch;margin-top:64px}
-  .kachel{background:#17374f;border-radius:18px;padding:32px;display:flex;flex-wrap:wrap;gap:28px 48px;align-items:center}
+  .kachel{background:#17374f;border-radius:18px;padding:32px;display:flex;flex-wrap:wrap;gap:28px 48px;align-items:center;align-content:flex-start}
   .kachel>*{flex:1 1 300px;min-width:0}
   .kachel h3{font-size:27px;line-height:1.15;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
   .agent .kachel p{font-size:17px;margin-bottom:22px}
