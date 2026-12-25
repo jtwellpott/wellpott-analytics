@@ -200,7 +200,7 @@ def seite(*, pfad, titel, beschreibung, inhalt, typ="website", jsonld=None, akti
 <meta property="og:image" content="{URL}/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Wellpott Analytics: Ihre Zahlen. Auf einen Blick. Porträt von John Wellpott.">
+<meta property="og:image:alt" content="Wellpott Analytics: KI, die Ihrem Büro Arbeit abnimmt. Porträt von John Wellpott.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="{e(SITE['name'])} – Praxiswissen" href="/feed.xml">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -268,12 +268,57 @@ def karte(a, ebene="h3"):
 </article>"""
 
 
-def kopf(titel, unter="", krumen=None):
+# Die fünf Themen: Kennung (zugleich Sprungmarke und CSS-Klasse t-…), Wort, Seite, Bild auf der Unterseite, Zeichen
+THEMEN = [
+    ("anrufe", "Anrufe", "/rueckruf-agent/", ("/assets/helfer/telefon.svg", 300, 600),
+     '<path d="M6.5 3.5h3l1.6 4.4-2.1 1.7a13 13 0 0 0 5.4 5.4l1.7-2.1 4.4 1.6v3a2.5 2.5 0 0 1-2.7 2.5A16.4 16.4 0 0 1 4 6.2 2.5 2.5 0 0 1 6.5 3.5z"/>'),
+    ("angebote", "Angebote", "/angebots-agent/", ("/assets/helfer/klemmbrett.svg", 404, 540),
+     '<path d="M4 20l1.2-4.6L16.4 4.2a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/><path d="M14.4 6.2l3.4 3.4M13 20.5h7.5"/>'),
+    ("bestellungen", "Bestellungen", "/bestell-agent/", ("/assets/bestell-agent/fax.jpg", 760, 900),
+     '<path d="M12 2.8l8.5 4.6v9.2L12 21.2l-8.5-4.6V7.4z"/><path d="M3.5 7.4L12 12l8.5-4.6M12 12v9.2M7.8 5.1l8.4 4.6"/>'),
+    ("rechnungen", "Rechnungen", "/e-rechnung/", ("/assets/helfer/rechnung.svg", 420, 540),
+     '<path d="M5 2.8h14v18.4l-2.8-1.8-2.1 1.8-2.1-1.8-2.1 1.8-2.1-1.8L5 21.2z"/><path d="M14.8 8.2a3.4 3.4 0 1 0 0 5.4M8 10h4.6M8 12h4.6"/>'),
+    ("zahlen", "Zahlen", "/chef-report/", ("/assets/helfer/ordner.svg", 452, 560),
+     '<path d="M3.5 20.5h17M6 17v-5M11 17V8M16 17V4"/>'),
+]
+
+
+def zeichen(kennung):
+    pfade = next(t[4] for t in THEMEN if t[0] == kennung)
+    return (f'<svg class="zeichen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{pfade}</svg>')
+
+
+def themenleiste(aktiv=""):
+    """Leiste mit den fünf Themen. Auf der Startseite springt sie zum Abschnitt, auf den Unterseiten zur Demo."""
+    teile = []
+    for kennung, wort, pfad, _, _ in THEMEN:
+        ziel = pfad if aktiv else f"#{kennung}"
+        hier = ' aria-current="true"' if kennung == aktiv else ""
+        teile.append(f'<a class="t-{kennung}" href="{ziel}"{hier}>{zeichen(kennung)}<span>{wort}</span></a>')
+    return f'<nav class="themen-leiste" aria-label="Themen"><div class="wrap">{"".join(teile)}</div></nav>'
+
+
+def kopf(titel, unter="", krumen=None, thema=""):
     k = ""
     if krumen:
         teile = [f'<a href="{e(h)}">{e(t)}</a>' for t, h in krumen]
         k = f'<nav class="krumen" aria-label="Brotkrumen">{" / ".join(teile)}</nav>'
     u = f'<p class="sub">{unter}</p>' if unter else ""
+    if thema:
+        _, wort, _, (bild, breite, hoehe), _ = next(t for t in THEMEN if t[0] == thema)
+        return f"""<div class="seitenkopf farbig t-{thema}">
+  <div class="wrap">
+    <div>
+      {k}
+      <p class="thema-wort">{zeichen(thema)}{wort}</p>
+      <h1>{titel}</h1>
+      {u}
+    </div>
+    <img src="{bild}" width="{breite}" height="{hoehe}" alt="">
+  </div>
+</div>
+{themenleiste(thema)}"""
     return f"""<div class="seitenkopf">
   <div class="wrap">
     {k}
@@ -305,16 +350,19 @@ def startseite(artikel):
     else:
         wissen = ""
     inhalt = (ROOT / "src" / "start.html").read_text(encoding="utf-8").replace("{{WISSEN}}", wissen)
+    inhalt = inhalt.replace("{{THEMENLEISTE}}", themenleiste())
+    for t in THEMEN:
+        inhalt = inhalt.replace("{{ICON:" + t[0] + "}}", zeichen(t[0]))
     # Alte Sprungmarken (#impressum, #datenschutz) zeigen jetzt auf eigene Seiten.
     umleitung = ('<script>(function(){var h=location.hash;if(h==="#impressum"||h==="#datenschutz")'
                  'location.replace("/"+h.slice(1)+"/");if(h==="#beispiel"||h==="#preise"||h==="#leistungen")location.replace("/dashboards/"+h);})();</script>\n')
     return seite(
         pfad="/",
         titel=f"KI fürs Büro in Handwerk und Handel – {SITE['name']}",
-        beschreibung="Verpasste Anrufe, Angebote, Bestellungen, E-Rechnung: KI-Helfer für kleine Betriebe, mit Preisen und Demos zum Ausprobieren. Raum Bremen und remote.",
+        beschreibung="Verpasste Anrufe, Angebote, Bestellungen, E-Rechnung: KI-Helfer für kleine Betriebe, mit Demos zum Ausprobieren. Raum Bremen und remote.",
         inhalt=inhalt,
         jsonld=[unternehmen_ld()],
-        skripte=umleitung,
+        skripte=umleitung + f'<script src="/assets/start.js?v={SITE["version"]}" defer></script>\n',
     )
 
 
@@ -427,7 +475,7 @@ def agentseite():
     inhalt = kopf("Bestellung rein, Auftrag raus",
                   "Der Bestell-Agent liest PDF, Mail und Fax, vergleicht mit Ihren Stammdaten und fragt nur dort nach, wo etwas nicht passt. "
                   "Probieren Sie es an fünf Bestellungen aus. Alle Firmen und Preise darin sind erfunden.",
-                  [("Start", "/"), ("Bestell-Agent", "/bestell-agent/")])
+                  [("Start", "/"), ("Bestell-Agent", "/bestell-agent/")], thema="bestellungen")
     inhalt += "\n" + (ROOT / "src" / "bestell-agent.html").read_text(encoding="utf-8")
     inhalt += cta("Passt das zu Ihren Bestellungen?",
                   "Im kostenlosen Erstgespräch (15 Minuten) schauen wir, wie Ihre Bestellungen ankommen, "
@@ -446,7 +494,7 @@ def erechnungseite():
     inhalt = kopf("Die Rechnung, die sich selbst einträgt",
                   "Eine E-Rechnung ist eine Datei, aus der Ihre Buchhaltungssoftware Rechnungsnummer, Betrag und IBAN selbst ablesen kann. "
                   "Aus einem normalen PDF muss sie jemand abtippen. Probieren Sie beides aus.",
-                  [("Start", "/"), ("E-Rechnung", "/e-rechnung/")])
+                  [("Start", "/"), ("E-Rechnung", "/e-rechnung/")], thema="rechnungen")
     inhalt += "\n" + (ROOT / "src" / "e-rechnung.html").read_text(encoding="utf-8")
     inhalt += cta("Womit schreiben Sie heute Ihre Rechnungen?",
                   "Im kostenlosen Erstgespräch (15 Minuten) schauen wir, was Ihr Programm schon kann und was noch fehlt.",
@@ -465,7 +513,7 @@ def rueckrufseite():
                   "Der Rückruf-Agent geht ans Telefon, wenn Sie gerade nicht können. Er fragt nach, worum es geht, und schickt Ihnen eine Nachricht "
                   "mit allem, was Sie für den Rückruf brauchen. Hören Sie sich drei Anrufe an. Betrieb, Personen und Nummern sind erfunden, "
                   "alle Stimmen sind computererzeugt.",
-                  [("Start", "/"), ("Rückruf-Agent", "/rueckruf-agent/")])
+                  [("Start", "/"), ("Rückruf-Agent", "/rueckruf-agent/")], thema="anrufe")
     inhalt += "\n" + (ROOT / "src" / "rueckruf-agent.html").read_text(encoding="utf-8")
     inhalt += cta("Wer geht bei Ihnen ran, wenn Sie arbeiten?",
                   "Im kostenlosen Erstgespräch (15 Minuten) schauen wir, welche Anrufe bei Ihnen liegen bleiben "
@@ -485,7 +533,7 @@ def angebotsseite():
                   "Nach dem Termin sprechen Sie ins Handy, was Sie gesehen haben. Der Angebots-Agent macht daraus einen Entwurf mit Ihren Preisen "
                   "und fragt nach, wenn etwas fehlt. Probieren Sie es an drei Nachrichten aus. Betrieb, Kunden und Preise sind erfunden, "
                   "die Stimme ist computererzeugt.",
-                  [("Start", "/"), ("Angebots-Agent", "/angebots-agent/")])
+                  [("Start", "/"), ("Angebots-Agent", "/angebots-agent/")], thema="angebote")
     inhalt += "\n" + (ROOT / "src" / "angebots-agent.html").read_text(encoding="utf-8")
     inhalt += cta("Wann schreiben Sie Ihre Angebote?",
                   "Im kostenlosen Erstgespräch (15 Minuten) schauen wir, wie Sie heute kalkulieren, "
@@ -504,7 +552,7 @@ def chefreportseite():
     inhalt = kopf("Montags wissen, wo Sie stehen",
                   "Der Chef-Report macht aus fünf Listen eine Seite: was heute zu tun ist, ob die zugesagten Termine halten und was in den nächsten vier Wochen auf das Konto zukommt. "
                   "Sehen Sie sich drei Montage in einer Tischlerei an. Betrieb, Kunden und Zahlen sind erfunden.",
-                  [("Start", "/"), ("Chef-Report", "/chef-report/")])
+                  [("Start", "/"), ("Chef-Report", "/chef-report/")], thema="zahlen")
     inhalt += "\n" + (ROOT / "src" / "chef-report.html").read_text(encoding="utf-8")
     inhalt += cta("Was würden Sie montags gern wissen?",
                   "Im kostenlosen Erstgespräch (15 Minuten) schauen wir, wo Ihre Zahlen heute liegen "
@@ -521,7 +569,7 @@ def chefreportseite():
 def dashboardseite():
     inhalt = kopf("Ihre Zahlen auf einen Blick",
                   "Aus Excel, DATEV oder Ihrer Warenwirtschaft baue ich Power-BI-Dashboards für Vertrieb, Lager und Liquidität. "
-                  "Sie aktualisieren sich selbst und kosten einen festen Preis.",
+                  "Sie aktualisieren sich selbst und haben einen festen Preis.",
                   [("Start", "/"), ("Dashboards", "/dashboards/")])
     inhalt += "\n" + (ROOT / "src" / "dashboards.html").read_text(encoding="utf-8") + cta()
     return seite(
