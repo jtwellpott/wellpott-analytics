@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chef-Report: Umsatz, offene Rechnungen und Auffälligkeiten auf einer Seite – Wellpott Analytics</title>
-<meta name="description" content="Demo zum Ausprobieren: Jeden Montag eine Seite mit Umsatz, offenen Rechnungen und Auffälligkeiten in klaren Sätzen. Jede Zahl lässt sich nachrechnen. Mit Kosten-Nutzen-Rechner.">
+<title>Chef-Report: Umsatz, Termine und Konto auf einer Seite – Wellpott Analytics</title>
+<meta name="description" content="Demo zum Ausprobieren: Jeden Montag eine Seite mit Umsatz, offenen Rechnungen, zugesagten Terminen und einer Kontovorschau für vier Wochen. Jede Zahl lässt sich nachrechnen. Mit Kosten-Nutzen-Rechner.">
 <meta name="theme-color" content="#0f2a3d">
 <link rel="canonical" href="https://wellpott-analytics.de/chef-report/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="Wellpott Analytics">
-<meta property="og:title" content="Chef-Report: Umsatz, offene Rechnungen und Auffälligkeiten auf einer Seite – Wellpott Analytics">
-<meta property="og:description" content="Demo zum Ausprobieren: Jeden Montag eine Seite mit Umsatz, offenen Rechnungen und Auffälligkeiten in klaren Sätzen. Jede Zahl lässt sich nachrechnen. Mit Kosten-Nutzen-Rechner.">
+<meta property="og:title" content="Chef-Report: Umsatz, Termine und Konto auf einer Seite – Wellpott Analytics">
+<meta property="og:description" content="Demo zum Ausprobieren: Jeden Montag eine Seite mit Umsatz, offenen Rechnungen, zugesagten Terminen und einer Kontovorschau für vier Wochen. Jede Zahl lässt sich nachrechnen. Mit Kosten-Nutzen-Rechner.">
 <meta property="og:url" content="https://wellpott-analytics.de/chef-report/">
 <meta property="og:image" content="https://wellpott-analytics.de/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,9 +20,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="Wellpott Analytics – Praxiswissen" href="/feed.xml">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css?v=20261225-10">
-<link rel="stylesheet" href="/assets/bestell-agent/stil.css?v=20261225-10">
-<link rel="stylesheet" href="/assets/chef-report/stil.css?v=20261225-10">
+<link rel="stylesheet" href="/assets/site.css?v=20261225-11">
+<link rel="stylesheet" href="/assets/bestell-agent/stil.css?v=20261225-11">
+<link rel="stylesheet" href="/assets/chef-report/stil.css?v=20261225-11">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -42,7 +42,7 @@
   <div class="wrap">
     <nav class="krumen" aria-label="Brotkrumen"><a href="/">Start</a> / <a href="/chef-report/">Chef-Report</a></nav>
     <h1>Montags wissen, wo Sie stehen</h1>
-    <p class="sub">Der Chef-Report macht aus Rechnungen, Konto, Aufträgen und Stunden eine Seite in ganzen Sätzen. Ist nichts los, steht das auch da. Sehen Sie sich drei Montage in einer Tischlerei an. Betrieb, Kunden und Zahlen sind erfunden.</p>
+    <p class="sub">Der Chef-Report macht aus fünf Listen eine Seite: was heute zu tun ist, ob die zugesagten Termine halten und was in den nächsten vier Wochen auf das Konto zukommt. Sehen Sie sich drei Montage in einer Tischlerei an. Betrieb, Kunden und Zahlen sind erfunden.</p>
   </div>
 </div>
 <section class="ba cr flaeche demo-teil" id="demo" aria-label="Demo">
@@ -69,6 +69,8 @@
       <div><dt>Er kennt Ihre Kunden</dt><dd>Manche zahlen immer erst nach sechs Wochen. Gemeldet wird, wer anders zahlt als sonst, und nicht jeder, der über dem Ziel liegt.</dd></div>
       <div><dt>Er vergleicht Gleiches mit Gleichem</dt><dd>Vier Wochen mit denselben vier Wochen im Vorjahr. Steckt ein einzelner großer Auftrag dahinter, steht er dabei.</dd></div>
       <div><dt>Er sagt, was ihm fehlt</dt><dd>Unten steht, bis wann die Zahlen reichen. Fehlen Kontodaten, rät er vom Mahnen ab, statt falsche Namen zu nennen.</dd></div>
+      <div><dt>Er prüft, was Sie zugesagt haben</dt><dd>Aus den offenen Stunden rechnet er jeden Montag nach, ob die Termine halten. Wird es eng, erfahren Sie es, solange Sie noch umplanen können.</dd></div>
+      <div><dt>Er rechnet vor, statt zu raten</dt><dd>In die Kontovorschau kommen nur geschriebene Rechnungen und bekannte Zahlungen. Neue Aufträge und unerwartete Ausgaben schätzt er nicht.</dd></div>
     </dl>
   </div>
 </section>
@@ -99,13 +101,14 @@
     <h2>Was hier echt ist und was nicht</h2>
     <div class="echt">
       <div><h3>Echt</h3><ul>
-        <li>Jede Zahl und jeder Satz. Diese Seite rechnet sie aus den vier Listen aus, nach festen Regeln und ohne KI.</li>
+        <li>Jede Zahl und jeder Satz. Diese Seite rechnet sie aus den fünf Listen aus, nach festen Regeln und ohne KI.</li>
         <li>Ihre Änderungen. Tragen Sie eine Zahlung ein, rechnet der Report neu.</li>
         <li>Alles läuft nur in Ihrem Browser. Es wird nichts übertragen.</li>
       </ul></div>
       <div><h3>Nur gezeigt</h3><ul>
         <li>Der Betrieb. Tischlerei, Kunden und Beträge sind erfunden.</li>
         <li>Die sauberen Listen. In echten Listen fehlen Auftragsnummern, und Kunden stehen doppelt drin. Das Aufräumen ist am Anfang die meiste Arbeit.</li>
+        <li>Die gepflegten Termine. Im Einsatz kommen sie aus Ihrer Auftragsliste oder dem Kalender Ihres Handwerkerprogramms. Stehen sie nur auf einem Zettel, muss sie jemand eintragen. Löhne, Miete und Steuern tragen wir einmal zusammen ein.</li>
         <li>Der Weg zu Ihnen. Im Einsatz holt der Report die Zahlen aus Ihren Programmen und kommt montags früh per E-Mail.</li>
       </ul></div>
     </div>
@@ -120,7 +123,7 @@
       <p>Vielleicht brauchen Sie ihn gar nicht: Manche Rechnungsprogramme zeigen Umsatz und offene Rechnungen schon selbst. Der Report lohnt sich, wenn Ihre Zahlen in mehreren Programmen stecken.</p>
     </div>
     <ol>
-      <li><b>Sie geben mir drei vergangene Monate</b><span>Rechnungen, Kontoauszüge, Aufträge und Stunden, so wie sie sind. Den Umgang mit Ihren Daten regeln wir vorher schriftlich.</span></li>
+      <li><b>Sie geben mir drei vergangene Monate</b><span>Rechnungen, Kontoauszüge, Aufträge, Stunden und Termine, so wie sie sind. Den Umgang mit Ihren Daten regeln wir vorher schriftlich.</span></li>
       <li><b>Ich baue die Montagsseiten von damals</b><span>Zu jeder Zahl sehen Sie die Zeilen, aus denen sie entsteht.</span></li>
       <li><b>Sie vergleichen mit dem, was passiert ist</b><span>Hätte der Report etwas gemeldet, das Ihnen Geld gebracht hätte? Wenn nicht, lassen Sie es.</span></li>
     </ol>
@@ -149,8 +152,8 @@
     <span><a href="/bestell-agent/">Bestell-Agent</a><a href="/e-rechnung/">E-Rechnung</a><a href="/rueckruf-agent/">Rückruf-Agent</a><a href="/angebots-agent/">Angebots-Agent</a><a href="/chef-report/">Chef-Report</a><a href="/dashboards/">Dashboards</a><a href="/wissen/">Praxiswissen</a><a href="/feed.xml">RSS</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></span>
   </div>
 </footer>
-<script src="/assets/chef-report/daten.js?v=20261225-10" defer></script>
-<script src="/assets/chef-report/regeln.js?v=20261225-10" defer></script>
-<script src="/assets/chef-report/app.js?v=20261225-10" defer></script>
+<script src="/assets/chef-report/daten.js?v=20261225-11" defer></script>
+<script src="/assets/chef-report/regeln.js?v=20261225-11" defer></script>
+<script src="/assets/chef-report/app.js?v=20261225-11" defer></script>
 </body>
 </html>

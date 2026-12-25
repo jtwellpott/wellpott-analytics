@@ -10,7 +10,8 @@
     e.append(...kinder.flat().filter((k) => k !== null && k !== undefined && k !== false));
     return e;
   };
-  const { zahl, euro, kurz, lang, wochentag, summe } = Regeln;
+  const { zahl, euro, kurz, lang, wochentag, mitTag, summe } = Regeln;
+  const knapp = (iso) => (iso ? kurz(iso).slice(0, 6) : "–"); // 13.11.
 
   // ---------- Zustand ----------
   const leer = () => ({ bezahlt: [], berechnet: [], nachgeladen: false });
@@ -57,11 +58,41 @@
       ...b.dringend.map((d) => el("div", { class: an(d, "punkt"), "data-weg": schluessel(d) }, el("h4", {}, d.titel), el("p", {}, satz(d)), el("p", { class: "rat" }, d.rat))),
       el("h3", {}, "Wo Sie stehen"),
       ...b.lage.map((d) => el("div", { class: an(d, "lage"), "data-weg": schluessel(d) }, el("b", {}, d.titel), el("p", {}, satz(d)))),
+      el("h3", {}, "Die nächsten vier Wochen"),
+      vierWochen(b),
+      ...b.kommt.map((d) => el("div", { class: an(d, "lage"), "data-weg": schluessel(d) }, el("b", {}, d.titel), el("p", {}, satz(d)))),
       b.ruhig.length ? el("h3", {}, "Geprüft und in Ordnung") : null,
       ...b.ruhig.map((d) => el("p", { class: an(d, "ruhig"), "data-weg": schluessel(d) }, satz(d))),
       el("small", {}, b.fuss),
     ].filter(Boolean);
     $("blatt").replaceChildren(...teile);
+  }
+
+  // Eine Zeile je Auftrag, darunter das Konto. Alle Zeilen teilen sich die vier Wochen mit je fünf Arbeitstagen.
+  function vierWochen(b) {
+    const t = b.termine, v = b.vorschau, std = DATEN.kapazitaet * 4, proz = (x) => `${Math.min(100, Math.max(0, x * 100)).toFixed(2)}%`;
+    const montag = woche.montag, ende = Regeln.plus(montag, 25), WT = (iso) => `${wochentag(iso).slice(0, 2)} ${knapp(iso)}`;
+    const strich = (iso) => (Regeln.tagNr(montag, iso) + 1) / 20;
+    const zeile = (x) => {
+      const ziel = strich(x.a.zugesagt), von = x.ab / std, bis = x.unklar ? ziel : x.bis / std, ok = x.spaet ? Math.max(von, ziel) : bis;
+      const hinweis = x.unklar ? "Rest unklar" : x.spaet ? `erst ${WT(x.ende)}` : null, rechts = Math.max(bis, ziel);
+      return el("div", { class: "auf", title: `${x.a.was}, ${x.a.kunde}: zugesagt ${mitTag(x.a.zugesagt)}, ${x.unklar ? "Rest unklar" : `voraussichtlich fertig ${mitTag(x.ende)}`}` },
+        el("span", { class: "name" }, x.a.was),
+        el("span", { class: "bahn" },
+          el("i", { class: x.unklar ? "unklar" : null, style: `left:${proz(von)};width:${proz(ok - von)}` }),
+          x.spaet ? el("i", { class: "spaet", style: `left:${proz(ok)};width:${proz(bis - ok)}` }) : null,
+          el("u", { style: `left:${proz(ziel)}` }),
+          hinweis ? el("em", { style: rechts < 0.65 ? `left:calc(${proz(rechts)} + 8px)` : `right:calc(${proz(1 - Math.min(von, ziel))} + 8px)` }, hinweis) : null));
+    };
+    const max = v ? Math.max(...v.wochen.map((w) => w.min), 1) : 1;
+    const wochen = [0, 1, 2, 3].map((i) => Regeln.kw(Regeln.plus(montag, i * 7)).woche);
+    return el("div", { class: "vier", role: "group", "aria-label": "Zugesagte Termine und Kontostand der nächsten vier Wochen. Die Werte stehen in den Sätzen darunter und in ihren Rechenwegen." },
+      el("div", { class: "kwz" }, el("span", {}), el("span", {}, wochen.map((w) => el("span", {}, `KW ${w}`)))),
+      ...t.zugesagt.filter((x) => x.a.zugesagt <= ende).map(zeile),
+      v ? el("div", { class: "kto" }, el("span", { class: "name" }, "Konto", el("small", {}, "tiefster Stand, €")),
+        el("span", {}, v.wochen.map((w) => el("span", { class: w.knapp ? "knapp" : null, title: `KW ${w.kw}: tiefster Stand ${euro(w.min)}${w.am ? ` am ${mitTag(w.am)}` : ""}` },
+          el("b", {}, zahl(Math.round(w.min / 100) * 100)), el("i", { style: `height:${Math.max(2, (Math.max(0, w.min) / max) * 34).toFixed(1)}px` }))))) : null,
+      el("div", { class: "leg" }, el("span", {}, el("i", {}), "offene Arbeit"), el("span", {}, el("u", {}), "zugesagter Termin"), t.spaet.length ? el("span", {}, el("i", { class: "spaet" }), "zu spät") : null));
   }
 
   // ---------- Listen, wie sie in den Programmen liegen ----------
@@ -70,19 +101,22 @@
       [...s.rechnungen].reverse().sort((a, b) => (a.am < b.am ? 1 : a.am > b.am ? -1 : 0)).map((r) => ({ art: r.neu ? "hier" : null, z: [r.nr, kurz(r.am), r.kunde, zahl(r.netto, 2)] }))) },
     konto: { name: "Konto", zeilen: (s) => s.konto, tab: (s) => tabelle([["Eingang", "n"], ["Zweck", "n"], ["Auftraggeber"], ["Betrag", "r"]],
       [...s.konto].reverse().map((k) => ({ art: wahl.bezahlt.includes(k.nr) ? "hier" : null, z: [kurz(k.am), `RE ${k.nr}`, k.kunde, zahl(k.brutto, 2)] }))) },
-    auftraege: { name: "Aufträge", zeilen: (s) => s.auftraege, tab: (s) => tabelle([["Nr."], ["Auftrag"], ["Summe", "r"], ["Std.", "r"], ["fertig", "r"]],
-      s.auftraege.map((a) => ({ z: [a.nr, `${a.kunde}, ${a.was}`, zahl(a.wert, 2), zahl(a.plan), a.fertig ? kurz(a.fertig) : ""] }))) },
+    auftraege: { name: "Aufträge", zeilen: (s) => s.auftraege, tab: (s) => tabelle([["Auftrag"], ["Summe", "r"], ["Std.", "r"], ["zugesagt", "r"], ["fertig", "r"]],
+      s.auftraege.map((a) => ({ z: [mit(`${a.nr} ${a.was}`, a.kunde), zahl(a.wert), zahl(a.plan), a.zugesagt ? knapp(a.zugesagt) : "", a.fertig ? knapp(a.fertig) : ""] }))) },
     stunden: { name: "Stunden", zeilen: (s) => s.stunden, tab: (s) => tabelle([["Woche ab"], ["Auftrag"], ["Stunden", "r"]],
       [...s.stunden].sort((a, b) => (a.ab < b.ab ? 1 : a.ab > b.ab ? -1 : a.auftrag < b.auftrag ? -1 : 1)).map((x) => ({ z: [kurz(x.ab), x.auftrag, zahl(x.std)] }))) },
+    fristen: { name: "Fristen", zeilen: (s) => s.fristen, tab: (s) => tabelle([["Tag", "n"], ["Was"], ["Betrag", "r"]],
+      s.fristen.map((f) => ({ z: [kurz(f.am), f.was, f.betrag ? zahl(f.betrag, 2) : ""] }))) },
   };
 
   function zeichneQuellen(b) {
     const q = $("quellen"), kopf = [];
     if (meldung) kopf.push(el("div", { class: "meldung", role: "status" }, el("span", {}, meldung.text), el("button", { type: "button", class: "text", id: "ruecknahme", onclick: () => { wahl = leer(); meldung = null; zeichne(); } }, "Zurücksetzen")));
+    q.classList.toggle("fest", !offenerWeg);
     if (offenerWeg && !schmal.matches) return q.replaceChildren(el("div", { class: "weg", id: "weg" }, weg(b)));
     const geaendert = !meldung && (wahl.bezahlt.length || wahl.berechnet.length || wahl.nachgeladen);
     q.replaceChildren(...kopf,
-      el("h2", {}, `${zahl(b.zeilen)} Zeilen aus vier Listen`),
+      el("h2", {}, `${zahl(b.zeilen)} Zeilen aus fünf Listen`),
       el("p", {}, schmal.matches ? "Daraus entsteht die Montagsseite oben." : "Daraus entsteht die Montagsseite. Klicken Sie dort auf eine unterstrichene Stelle, dann sehen Sie, woher sie kommt."),
       geaendert ? el("p", {}, el("button", { type: "button", onclick: () => { wahl = leer(); zeichne(); } }, "Meine Änderungen zurücksetzen")) : "",
       el("div", { class: "reiter", role: "group", "aria-label": "Liste auswählen" }, Object.entries(LISTEN).map(([k, l]) =>
@@ -114,18 +148,7 @@
           { art: "sum", z: ["Zusammen", euro(summe(l, (r) => r.brutto))] }]),
       ];
     },
-    bestand(b) {
-      const l = b.bestand.offen.filter((x) => x.rest > 0);
-      return [
-        el("h2", {}, "Wie lange die Arbeit reicht"),
-        el("p", {}, `Geplante minus gebuchte Stunden. Werkstatt und Montage schaffen zusammen ${DATEN.kapazitaet} Stunden pro Woche. Gemeldet wird unter ${Regeln.SCHWELLE.vorlauf} Wochen.`),
-        tabelle([["Auftrag"], ["Reststunden", "r"]], [
-          ...l.map(({ a, rest }) => ({ z: [mit(`${a.was}, ${a.kunde}`, a.gebucht ? `${zahl(a.plan)} geplant, ${zahl(a.gebucht)} gebucht` : `${zahl(a.plan)} geplant, noch nicht begonnen`), zahl(rest)] })),
-          { art: "sum", z: ["Zusammen", zahl(b.bestand.std)] }]),
-        el("p", {}, `${zahl(b.bestand.std)} ÷ ${DATEN.kapazitaet} = ${zahl(b.bestand.wochen, 1)} Wochen`),
-      ];
-    },
-    vorlauf: (b) => WEGE.bestand(b),
+    vorlauf: (b) => WEGE.termine(b),
     zahler(b, d) {
       const s = b.stand, r = s.rechnungen.find((x) => x.nr === d.nr);
       const frueher = s.rechnungen.filter((x) => x.kunde === d.kunde && x.bezahlt);
@@ -163,8 +186,49 @@
       return [
         el("h2", {}, "Wie frisch die Listen sind"),
         el("p", {}, "Das prüft der Report zuerst. Fehlt etwas, sagt er es und meldet keine säumigen Kunden."),
-        tabelle([["Liste"], ["Stand", "r"]], [["Rechnungen", bis], ["Konto", k], ["Aufträge", bis], ["Stunden", bis]].map(([n, t]) => ({ art: t < bis ? "hier" : null, z: [n, tag(t)] }))),
+        tabelle([["Liste"], ["Stand", "r"]], [["Rechnungen", bis], ["Konto", k], ["Aufträge", bis], ["Stunden", bis], ["Fristen", bis]].map(([n, t]) => ({ art: t < bis ? "hier" : null, z: [n, tag(t)] }))),
         el("div", { class: "knoepfe" }, el("button", { type: "button", class: "haupt", onclick: () => aendere(() => { wahl.nachgeladen = true; }, { text: "Kontodaten sind da. Der Report hat neu gerechnet.", liste: "konto" }) }, "Konto abrufen")),
+      ];
+    },
+    puenktlich(b) {
+      const t = b.termine;
+      return [
+        el("h2", {}, "Rechtzeitig fertig geworden?"),
+        el("p", {}, "Alle Aufträge der letzten vier Wochen, für die ein Termin zugesagt war."),
+        tabelle([["Auftrag"], ["zugesagt", "r"], ["fertig", "r"]], t.fertig.map((a) => ({ art: a.fertig > a.zugesagt ? "hier" : null, z: [`${a.was}, ${a.kunde}`, knapp(a.zugesagt), knapp(a.fertig)] }))),
+      ];
+    },
+    termine(b) {
+      const t = b.termine, ohne = t.plan.some((x) => !x.a.zugesagt);
+      return [
+        el("h2", {}, "Halten die zugesagten Termine?"),
+        el("p", {}, `Der Report plant die offenen Stunden nacheinander ein, den frühesten Termin zuerst. ${DATEN.kapazitaet} Stunden schafft der Betrieb pro Woche, also ${DATEN.kapazitaet / 5} am Tag.`),
+        tabelle([["Auftrag"], ["fertig", "r"], ["zugesagt", "r"]], t.plan.map((x) => ({ art: x.spaet || x.unklar ? "hier" : null, z: [
+          mit(`${x.a.was}, ${x.a.kunde}`, x.unklar ? `${zahl(x.a.gebucht)} Stunden gebucht, ${zahl(x.a.plan)} geplant, Rest unklar` : `${zahl(x.rest)} Stunden offen, mit den vorigen ${zahl(x.bis)}`), x.unklar ? "?" : knapp(x.ende), knapp(x.a.zugesagt)] }))),
+        el("p", {}, `Zusammen ${zahl(b.bestand.std)} Stunden ÷ ${DATEN.kapazitaet} = ${zahl(b.bestand.wochen, 1)} Wochen Arbeit. Unter ${Regeln.SCHWELLE.vorlauf} Wochen meldet er sich.`),
+        ohne ? el("p", {}, "Steht kein Termin in der Liste, kann der Report auch keinen prüfen.") : null,
+        el("p", {}, "Das ist bewusst einfach. Wer woran arbeitet und wann das Holz kommt, weiß er nicht."),
+      ];
+    },
+    spaet: (b) => WEGE.termine(b),
+    fristen(b) {
+      const bis = Regeln.plus(woche.montag, 25), l = b.stand.fristen.filter((f) => f.am >= woche.montag && f.am <= bis);
+      return [
+        el("h2", {}, "Fristen und feste Zahlungen"),
+        el("p", {}, "Alles, was in den nächsten vier Wochen an einem bestimmten Tag ansteht."),
+        tabelle([["Tag", "n"], ["Was"], ["Betrag", "r"]], l.map((f) => ({ art: f.am < Regeln.plus(woche.montag, 7) ? "hier" : null, z: [knapp(f.am), f.was, f.betrag ? euro(f.betrag) : ""] }))),
+      ];
+    },
+    vorschau(b) {
+      const v = b.vorschau;
+      if (!v) return WEGE.konto(b);
+      return [
+        el("h2", {}, "So entsteht die Kontovorschau"),
+        el("p", {}, "Eine Rechnung, keine Vorhersage. Jeder Kunde zahlt wie sonst, neue Kunden zum Zahlungsziel. Neue Aufträge und unerwartete Ausgaben fehlen."),
+        tabelle([["Was"], ["Betrag", "r"], ["Konto", "r"]], [
+          { art: "sum", z: [`Stand ${wochentag(b.stand.bis)}`, "", zahl(Math.round(v.start))] },
+          ...v.posten.map((p) => ({ art: p.am === v.tief.am && Math.abs(p.stand - v.tief.stand) < 0.01 ? "hier" : null, z: [[el("span", { class: "tag" }, knapp(p.am)), p.was], `${p.betrag > 0 ? "+" : "−"}${zahl(Math.round(Math.abs(p.betrag)))}`, zahl(Math.round(p.stand))] }))]),
+        v.ohne.length ? el("p", {}, `Nicht eingerechnet, weil längst überfällig: ${v.ohne.map((r) => `${r.kunde}, ${euro(r.brutto)}`).join("; ")}.`) : null,
       ];
     },
     normal(b) {
@@ -193,7 +257,7 @@
   };
 
   function weg(b) {
-    const d = [...b.dringend, ...b.lage, ...b.ruhig].find((x) => schluessel(x) === offenerWeg);
+    const d = [...b.dringend, ...b.lage, ...b.kommt, ...b.ruhig].find((x) => schluessel(x) === offenerWeg);
     return [el("button", { type: "button", class: "text zurueck", onclick: () => { offenerWeg = null; zeichne(); } }, schmal.matches ? "Schließen" : "Zurück zu den Listen"), ...WEGE[d.id](b, d).filter(Boolean)];
   }
 
