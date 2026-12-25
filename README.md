@@ -58,7 +58,7 @@ Drei vorab vertonte Sprachnachrichten eines erfundenen Malerbetriebs, keine KI a
 
 ## Chef-Report
 
-Zahlen und Sätze rechnet die Seite selbst aus, ohne KI. `daten.js` enthält vier Listen (Rechnungen, Konto, Aufträge, Stunden) und die drei Montage. `regeln.js` macht daraus Kennzahlen und Sätze, die Meldegrenzen stehen dort unter `SCHWELLE`, auch die Formel des Rechners liegt dort. `app.js` ist die Oberfläche mit den Rechenwegen, die Startwerte des Rechners stehen unter `BASIS`. Wer Listen ändert, prüft danach alle drei Montage: Der Text unter dem Datum (`unter`) ist von Hand geschrieben und muss zum Ergebnis passen. Der Ausdruck muss auf eine Seite passen. Die Seite nutzt `bestell-agent/stil.css` mit.
+Zahlen und Sätze rechnet die Seite selbst aus, ohne KI. `daten.js` enthält fünf Listen (Rechnungen, Konto, Aufträge mit zugesagtem Termin, Stunden, Fristen mit festen Zahlungen) und die drei Montage. Der Kontostand steht dort nur einmal, spätere Stände rechnet `regeln.js` aus. Termine: offene Stunden nacheinander eingeplant, frühester Termin zuerst. Kontovorschau: nur geschriebene Rechnungen und bekannte Zahlungen, keine Schätzung. `regeln.js` macht daraus Kennzahlen und Sätze, die Meldegrenzen stehen dort unter `SCHWELLE`, auch die Formel des Rechners liegt dort. `app.js` ist die Oberfläche mit den Rechenwegen, die Startwerte des Rechners stehen unter `BASIS`. Wer Listen ändert, prüft danach alle drei Montage: Der Text unter dem Datum (`unter`) ist von Hand geschrieben und muss zum Ergebnis passen. Der Ausdruck muss auf eine Seite passen. Die Seite nutzt `bestell-agent/stil.css` mit.
 
 ## Datenschutz
 

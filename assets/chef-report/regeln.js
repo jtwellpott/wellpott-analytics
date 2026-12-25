@@ -1,4 +1,4 @@
-// Rechenregeln des Chef-Reports: normaler Programmcode, keine KI. Aus den vier Listen werden Kennzahlen,
+// Rechenregeln des Chef-Reports: normaler Programmcode, keine KI. Aus den fünf Listen werden Kennzahlen,
 // aus den Kennzahlen Sätze und zu jedem Satz die Zeilen, aus denen er entsteht.
 const Regeln = (() => {
   const MWST = 1.19;
@@ -11,6 +11,8 @@ const Regeln = (() => {
     liegt: 7, // Tage fertig, aber nicht abgerechnet
     stunden: 1.1, // gebuchte Stunden im Verhältnis zu geplanten
     vorlauf: 4, // Wochen Arbeit
+    termin: 1, // Arbeitstage nach dem zugesagten Termin
+    puffer: 10000, // Kontostand, unter dem es knapp wird
   };
 
   // ---------- Datum und Zahl ----------
@@ -32,6 +34,11 @@ const Regeln = (() => {
   function montagDerKw(jahr, woche) {
     return plus(montagVon(`${jahr}-01-04`), (woche - 1) * 7);
   }
+  // Arbeitstage zählen ab einem Montag: 0 ist der Montag selbst, 5 der Montag darauf.
+  const arbeitstag = (montag, n) => plus(montag, Math.floor(n / 5) * 7 + (n % 5));
+  const tagNr = (montag, iso) => { const t = tage(montag, iso), w = Math.floor(t / 7); return w * 5 + Math.min(4, t - w * 7); };
+  const werktag = (iso) => { const t = new Date(ms(iso)).getUTCDay(); return t === 6 ? plus(iso, 2) : t === 0 ? plus(iso, 1) : iso; };
+  const mitTag = (iso) => `${wochentag(iso)}, ${lang(iso)}`;
   const zahl = (n, stellen = 0) => n.toLocaleString("de-DE", { minimumFractionDigits: stellen, maximumFractionDigits: stellen });
   const euro = (n) => `${zahl(Math.round(n))} €`;
   const rund = (n) => `${zahl(Math.round(n / 100) * 100)} €`; // Im Report reichen volle Hunderter.
@@ -52,8 +59,8 @@ const Regeln = (() => {
   function stand(daten, woche, wahl = {}) {
     const bis = woche.stichtag;
     const kontoBis = woche.kontoBis && !wahl.nachgeladen ? woche.kontoBis : bis;
-    const auftraege = daten.auftraege.filter((a) => a[5] <= bis).map(([nr, kunde, was, wert, plan, seit, fertig, nachtrag]) => ({
-      nr, kunde, was, plan, seit,
+    const auftraege = daten.auftraege.filter((a) => a[5] <= bis).map(([nr, kunde, was, wert, plan, seit, zugesagt, fertig, nachtrag]) => ({
+      nr, kunde, was, plan, seit, zugesagt,
       wert: wert + (nachtrag && nachtrag[0] <= bis ? nachtrag[1] : 0),
       fertig: fertig && fertig <= bis ? fertig : null,
       gebucht: summe(daten.stunden.filter((s) => s[0] === nr && s[1] <= bis), (s) => s[2]),
@@ -78,7 +85,12 @@ const Regeln = (() => {
     }
     const konto = rechnungen.filter((r) => r.bezahlt).map((r) => ({ am: r.bezahlt, nr: r.nr, kunde: r.kunde, brutto: r.brutto })).sort((a, b) => (a.am < b.am ? -1 : a.am > b.am ? 1 : 0));
     const stunden = daten.stunden.filter((s) => s[1] <= bis).map(([auftrag, ab, std]) => ({ auftrag, ab, std }));
-    return { bis, kontoBis, luecke: kontoBis < bis, rechnungen, konto, auftraege, stunden };
+    const fristen = daten.fristen.map(([am, was, betrag]) => ({ am, was, betrag }));
+    // Kontostand: letzter bekannter Stand plus Eingänge minus Zahlungen seitdem. Von Hand eingetragene Zahlungen zählen immer.
+    const seit = daten.kontostand.am, hand = wahl.bezahlt || [];
+    const guthaben = daten.kontostand.betrag + summe(konto.filter((k) => k.am > seit || hand.includes(k.nr)), (k) => k.brutto)
+      - summe(fristen.filter((f) => f.am > seit && f.am <= kontoBis), (f) => f.betrag || 0);
+    return { bis, kontoBis, luecke: kontoBis < bis, rechnungen, konto, auftraege, stunden, fristen, guthaben };
   }
 
   // ---------- Kennzahlen ----------
@@ -123,14 +135,57 @@ const Regeln = (() => {
     return { offen, std, wochen: std / daten.kapazitaet };
   };
 
+  // Passen die zugesagten Termine? Offene Stunden nacheinander einplanen, der früheste Termin zuerst.
+  function termine(s, daten, montag) {
+    let bisher = 0;
+    const plan = s.auftraege.filter((a) => !a.fertig).sort((a, b) => ((a.zugesagt || "9") < (b.zugesagt || "9") ? -1 : (a.zugesagt || "9") > (b.zugesagt || "9") ? 1 : a.nr < b.nr ? -1 : 1)).map((a) => {
+      const rest = Math.max(0, a.plan - a.gebucht), ab = bisher;
+      bisher += rest;
+      const ende = arbeitstag(montag, Math.max(1, Math.ceil((bisher / daten.kapazitaet) * 5 - 1e-9)) - 1);
+      // Alle geplanten Stunden sind verbraucht, fertig ist er trotzdem nicht: Dann kennt nur die Werkstatt den Rest.
+      const unklar = rest === 0;
+      const verzug = a.zugesagt && !unklar ? Math.max(0, tagNr(montag, ende) - tagNr(montag, a.zugesagt)) : 0;
+      return { a, rest, ab, bis: bisher, ende, unklar, verzug, spaet: verzug > SCHWELLE.termin };
+    });
+    const zugesagt = plan.filter((x) => x.a.zugesagt);
+    const ab = plus(montagVon(s.bis), -21), fertig = s.auftraege.filter((a) => a.fertig && a.zugesagt && a.fertig >= ab).sort((a, b) => (a.fertig < b.fertig ? 1 : -1));
+    return { plan, zugesagt, passt: zugesagt.filter((x) => !x.spaet && !x.unklar), spaet: zugesagt.filter((x) => x.spaet), fertig, puenktlich: fertig.filter((a) => a.fertig <= a.zugesagt) };
+  }
+
+  // Kontovorschau für vier Wochen. Sie zählt nur, was feststeht: geschriebene Rechnungen und bekannte Zahlungen.
+  function vorschau(s, montag) {
+    if (s.luecke) return null;
+    const ende = plus(montag, 25), posten = [], ohne = [];
+    for (const r of s.rechnungen.filter((x) => !x.bezahlt)) {
+      const u = ueblich(s, r.kunde), am = werktag(plus(r.am, u === null ? tage(r.am, r.faellig) : u));
+      if (am <= s.bis) ohne.push(r); // Müsste längst da sein. Wann es kommt, wäre geraten.
+      else if (am <= ende) posten.push({ am, was: `${r.kunde}, RE\u00a0${r.nr.replace("-", "\u2011")}`, betrag: r.brutto });
+    }
+    for (const f of s.fristen) if (f.betrag && f.am > s.bis && f.am <= ende) posten.push({ am: f.am, was: f.was, betrag: -f.betrag });
+    posten.sort((a, b) => (a.am < b.am ? -1 : a.am > b.am ? 1 : b.betrag - a.betrag));
+    let stand_ = s.guthaben, tief = { am: null, stand: stand_ };
+    const wochen = [0, 1, 2, 3].map((i) => {
+      const ab = plus(montag, i * 7);
+      let min = i ? stand_ : s.guthaben, minAm = null;
+      const tageDerWoche = [...new Set(posten.filter((p) => p.am >= ab && p.am < plus(ab, 7)).map((p) => p.am))];
+      for (const t of tageDerWoche) { // Verglichen wird der Stand am Ende des Tages.
+        for (const p of posten.filter((x) => x.am === t)) { stand_ += p.betrag; p.stand = stand_; }
+        if (stand_ < min) { min = stand_; minAm = t; }
+        if (stand_ < tief.stand) tief = { am: t, stand: stand_ };
+      }
+      return { ab, kw: kw(ab).woche, min, am: minAm, knapp: min < SCHWELLE.puffer };
+    });
+    return { posten, ohne, wochen, tief, start: s.guthaben, ende };
+  }
+
   // ---------- Report ----------
   // Ein Satz ist eine Liste aus Text und { z: "Zahl" }; die Oberfläche hebt die Zahlen hervor.
   const z = (t) => ({ z: t });
   const prozent = (d) => `${zahl(Math.abs(d) * 100)} %`;
 
   function bericht(daten, woche, wahl = {}) {
-    const s = stand(daten, woche, wahl);
-    const dringend = [], lage = [], ruhig = [];
+    const s = stand(daten, woche, wahl), t = termine(s, daten, woche.montag), v = vorschau(s, woche.montag);
+    const dringend = [], lage = [], kommt = [], ruhig = [];
 
     // 1. Sind die Daten vollständig?
     if (s.luecke) {
@@ -168,11 +223,18 @@ const Regeln = (() => {
     // 4. Laufen Stunden aus dem Ruder?
     for (const a of s.auftraege.filter((x) => !x.fertig && x.gebucht > x.plan * SCHWELLE.stunden)) dringend.push({
       id: "stunden", nr: a.nr, titel: `${a.was} (${a.kunde}) dauert länger als geplant.`,
-      satz: ["Gebucht sind ", z(`${zahl(a.gebucht)} Stunden`), ", kalkuliert waren ", z(zahl(a.plan)), ". Fertig ist der Auftrag noch nicht."],
-      rat: "In der Werkstatt klären, woran es liegt. Zusatzwünsche gehören in einen Nachtrag.",
+      satz: ["Gebucht sind ", z(`${zahl(a.gebucht)} Stunden`), ", kalkuliert waren ", z(zahl(a.plan)), a.zugesagt ? `. Zugesagt ist der Auftrag für ${mitTag(a.zugesagt)}.` : ". Fertig ist der Auftrag noch nicht."],
+      rat: a.zugesagt ? "Heute in der Werkstatt klären, ob der Termin hält. Zusatzwünsche gehören in einen Nachtrag." : "In der Werkstatt klären, woran es liegt. Zusatzwünsche gehören in einen Nachtrag.",
     });
 
-    // 5. Reicht die Arbeit?
+    // 5. Hält ein zugesagter Termin nicht?
+    for (const x of t.spaet) dringend.push({
+      id: "spaet", nr: x.a.nr, titel: `${x.a.was} (${x.a.kunde}) wird nicht rechtzeitig fertig.`,
+      satz: [`Zugesagt ist ${mitTag(x.a.zugesagt)}. Nach den offenen Stunden wird es `, z(mitTag(x.ende)), "."],
+      rat: "Diese Woche umplanen oder den Kunden anrufen, solange noch Zeit ist.",
+    });
+
+    // 6. Reicht die Arbeit?
     const b = bestand(s, daten), knapp = b.wochen < SCHWELLE.vorlauf;
     const voll = Math.floor(b.wochen), ende = plus(montagVon(s.bis), 7 + voll * 7 + Math.floor((b.wochen - voll) * 5));
     const teil = +ende.slice(8) <= 10 ? "Anfang" : +ende.slice(8) <= 20 ? "Mitte" : "Ende"; // Genauer wäre geraten.
@@ -201,7 +263,25 @@ const Regeln = (() => {
         ? [`Bis ${wochentag(s.kontoBis)} gingen `, z(rund(kam)), " ein. Offen sind höchstens ", z(rund(summe(offen, (r) => r.brutto))), ", überfällig höchstens ", z(rund(summe(ueber, (r) => r.brutto))), "."]
         : ["Letzte Woche gingen ", z(rund(kam)), " ein. Offen sind noch ", z(rund(summe(offen, (r) => r.brutto))), ...(ueber.length ? [", davon ", z(rund(summe(ueber, (r) => r.brutto))), " überfällig."] : [", davon ist nichts überfällig."])],
     });
-    lage.push({ id: "bestand", titel: "Arbeit", satz: ["Die angenommenen Aufträge reichen noch für ", z(`${wochenText(b.wochen)} Wochen`), "."] });
+
+    if (t.fertig.length) lage.push({
+      id: "puenktlich", titel: "Termine",
+      satz: ["In den letzten vier Wochen wurden ", z(t.puenktlich.length === t.fertig.length ? `alle ${wort(t.fertig.length)} Aufträge` : `${wort(t.puenktlich.length)} von ${wort(t.fertig.length)} Aufträgen`), " rechtzeitig fertig."],
+    });
+
+    // Die nächsten vier Wochen
+    const alle = t.passt.length === t.zugesagt.length;
+    kommt.push({ id: "termine", titel: "Aufträge", satz: ["Nach den offenen Stunden ", ...(alle ? ["halten Sie ", z(`alle ${wort(t.zugesagt.length)} zugesagten Termine`)] : ["halten Sie ", z(`${wort(t.passt.length)} von ${wort(t.zugesagt.length)} zugesagten Terminen`)]), ". Die Arbeit reicht noch für ", z(`${wochenText(b.wochen)} Wochen`), "."] });
+    const faellig = s.fristen.filter((f) => f.am >= woche.montag && f.am < plus(woche.montag, 7));
+    kommt.push({ id: "fristen", titel: "Fristen", satz: faellig.length ? ["Diese Woche: ", ...faellig.flatMap((f, i) => [`${i ? ", " : ""}${wochentag(f.am)} `, z(f.was)]), "."] : ["Diese Woche ist ", z("nichts fällig"), "."] });
+    if (v) {
+      const mehr = liegt.length ? vorschau(stand(daten, woche, { ...wahl, berechnet: [...(wahl.berechnet || []), ...liegt.map((a) => a.nr)] }), woche.montag) : null;
+      kommt.push({
+        id: "vorschau", titel: "Konto",
+        satz: [v.tief.am ? `Ohne neue Rechnungen sinkt das Konto bis zum ${lang(v.tief.am)} auf ` : "Auch ohne neue Rechnungen bleibt das Konto über ", z(rund(v.tief.stand)), v.tief.stand < SCHWELLE.puffer ? ". Das ist knapp." : ".",
+          ...(mehr && mehr.tief.stand > v.tief.stand ? [` Schreiben Sie die ${liegt.length === 1 ? "fehlende Rechnung" : `${wort(liegt.length)} fehlenden Rechnungen`} heute, sind es `, z(rund(mehr.tief.stand)), "."] : [])],
+      });
+    } else kommt.push({ id: "vorschau", titel: "Konto", satz: ["Ohne ", z("aktuellen Kontostand"), " rechnet der Report keine Vorschau."] });
 
     // Geprüft und in Ordnung
     if (!s.luecke) {
@@ -214,8 +294,8 @@ const Regeln = (() => {
 
     const n = dringend.length;
     return {
-      stand: s, umsatz: u, zahler: zl, bestand: b, offen, dringend, lage, ruhig,
-      zeilen: s.rechnungen.length + s.konto.length + s.auftraege.length + s.stunden.length,
+      stand: s, umsatz: u, zahler: zl, bestand: b, offen, termine: t, vorschau: v, dringend, lage, kommt, ruhig,
+      zeilen: s.rechnungen.length + s.konto.length + s.auftraege.length + s.stunden.length + s.fristen.length,
       schlagzeile: n === 0 ? "Heute müssen Sie nichts entscheiden." : n === 1 ? "Eine Sache braucht heute Ihre Entscheidung." : `${gross(wort(n))} Dinge brauchen heute Ihre Entscheidung.`,
       fuss: `Zahlen bis ${wochentag(s.bis)}, ${lang(s.bis)}${s.luecke ? `, Konto nur bis ${wochentag(s.kontoBis)}` : ""}. Umsatz ohne, offene Rechnungen mit Mehrwertsteuer.`,
     };
@@ -227,6 +307,6 @@ const Regeln = (() => {
     return { kosten, zeit, luecke: Math.max(0, kosten - zeit), rest: zeit - kosten, spaeter: e.monat * 12 - zeit, frueher: (e.umsatz / 365) * e.tage };
   }
 
-  return { bericht, stand, umsatz, ueblich, zahler, bestand, rechnen, SCHWELLE, tage, plus, kw, montagVon, montagDerKw, wochentag, lang, kurz, zahl, euro, rund, summe };
+  return { bericht, stand, umsatz, ueblich, zahler, bestand, termine, vorschau, rechnen, SCHWELLE, tage, plus, tagNr, mitTag, kw, montagVon, montagDerKw, wochentag, lang, kurz, zahl, euro, rund, summe };
 })();
 if (typeof module !== "undefined") module.exports = Regeln;

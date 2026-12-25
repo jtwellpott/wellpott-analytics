@@ -1,16 +1,17 @@
 // Beispielbetrieb für den Chef-Report. Betrieb, Kunden und Beträge sind erfunden.
-// Vier Listen, wie sie in einem kleinen Betrieb in verschiedenen Programmen liegen.
+// Fünf Listen, wie sie in einem kleinen Betrieb in verschiedenen Programmen liegen.
 // Datum als JJJJ-MM-TT. Rechnungen netto, Kontoeingänge brutto (netto × 1,19).
 const DATEN = {
   betrieb: "Tischlerei Dierkhoop",
   zahlungsziel: 14, // Tage
   kapazitaet: 180, // Arbeitsstunden pro Woche in Werkstatt und Montage
+  kontostand: { am: "2026-11-06", betrag: 21400 }, // spätere Stände rechnet regeln.js aus Eingängen und Zahlungen
 
   // kontoBis: Bis zu diesem Tag liegen Kontodaten vor (Beispiel für eine Lücke). nachgeladen: Stand nach dem Nachladen.
   montage: [
     { id: "m1", montag: "2026-11-09", stichtag: "2026-11-06", unter: "Drei Dinge zu klären" },
     { id: "m2", montag: "2026-11-16", stichtag: "2026-11-13", unter: "Ruhige Woche" },
-    { id: "m3", montag: "2026-11-23", stichtag: "2026-11-20", unter: "Kontodaten fehlen", kontoBis: "2026-11-18" },
+    { id: "m3", montag: "2026-11-23", stichtag: "2026-11-20", unter: "Ein Termin wackelt", kontoBis: "2026-11-18" },
   ],
 
   // Rechnungsprogramm: Nummer, Datum, Kunde, Auftrag, netto
@@ -74,26 +75,27 @@ const DATEN = {
     ["2026-11-19", "26-294"], ["2026-11-20", "26-300"],
   ],
 
-  // Auftragsliste: Nummer, Kunde, was, Summe netto, geplante Stunden, angenommen am, fertig am, Nachtrag [am, netto]
+  // Auftragsliste: Nummer, Kunde, was, Summe netto, geplante Stunden, angenommen am, zugesagt für, fertig am, Nachtrag [am, netto]
   auftraege: [
-    ["1104", "Familie Ahrens", "Küche", 24300, 150, "2026-08-24", "2026-10-22"],
-    ["1109", "Herr Ohlsen", "Gartentor", 3200, 26, "2026-09-07", "2026-10-27"],
-    ["1112", "Architekturbüro Timmhoff", "Regalwand", 7600, 48, "2026-09-21", "2026-11-12", ["2026-11-11", 1300]],
-    ["1113", "Kindergarten Moorfrösche", "Garderoben", 9600, 70, "2026-09-14", "2026-10-26"],
-    ["1114", "Familie Tietjen", "Wohnzimmerschrank", 14500, 96, "2026-09-10", "2026-10-28"],
-    ["1115", "Familie Meinen", "Schrank in der Dachschräge", 6300, 44, "2026-09-22", "2026-11-02"],
-    ["1116", "Hausverwaltung Marschkamp", "Fenster richten", 1840, 14, "2026-10-19", "2026-11-03"],
-    ["1117", "Familie Cordes", "Innentüren", 5150, 36, "2026-09-28", "2026-11-04"],
-    ["1118", "Familie Stelljes", "Treppe", 24500, 190, "2026-09-02", "2026-11-19"],
-    ["1119", "Praxis Dr. Ellerhoop", "Behandlungszimmer", 11900, 110, "2026-09-30", "2026-11-17"],
-    ["1120", "Familie Renken", "Haustür mit Vordach", 7200, 62, "2026-10-01", "2026-11-13"],
-    ["1121", "Buchhandlung Siebenschwan", "Regale im Lesecafé", 18900, 160, "2026-10-06", null],
-    ["1122", "Familie Wessels", "Einbauschrank im Flur", 15600, 130, "2026-10-12", null],
-    ["1123", "Architekturbüro Timmhoff", "Konferenzraum", 29800, 210, "2026-10-14", null],
-    ["1124", "Familie Grote", "Küche", 22600, 150, "2026-10-20", null],
-    ["1125", "Hausverwaltung Marschkamp", "Acht Wohnungstüren", 11200, 90, "2026-10-26", null],
-    ["1126", "Frau Lührs", "Sideboard", 5400, 40, "2026-11-02", null],
-    ["1127", "Familie Behrens", "Gartenbank und Tisch", 5900, 45, "2026-11-11", null],
+    ["1104", "Familie Ahrens", "Küche", 24300, 150, "2026-08-24", "2026-10-23", "2026-10-22"],
+    ["1109", "Herr Ohlsen", "Gartentor", 3200, 26, "2026-09-07", "2026-10-30", "2026-10-27"],
+    ["1112", "Architekturbüro Timmhoff", "Regalwand", 7600, 48, "2026-09-21", "2026-11-13", "2026-11-12", ["2026-11-11", 1300]],
+    ["1113", "Kindergarten Moorfrösche", "Garderoben", 9600, 70, "2026-09-14", "2026-10-23", "2026-10-26"],
+    ["1114", "Familie Tietjen", "Wohnzimmerschrank", 14500, 96, "2026-09-10", "2026-10-30", "2026-10-28"],
+    ["1115", "Familie Meinen", "Schrank in der Dachschräge", 6300, 44, "2026-09-22", "2026-11-06", "2026-11-02"],
+    ["1116", "Hausverwaltung Marschkamp", "Fenster richten", 1840, 14, "2026-10-19", "2026-11-04", "2026-11-03"],
+    ["1117", "Familie Cordes", "Innentüren", 5150, 36, "2026-09-28", "2026-11-06", "2026-11-04"],
+    ["1118", "Familie Stelljes", "Treppe", 24500, 190, "2026-09-02", "2026-11-20", "2026-11-19"],
+    ["1119", "Praxis Dr. Ellerhoop", "Behandlungszimmer", 11900, 110, "2026-09-30", "2026-11-18", "2026-11-17"],
+    ["1120", "Familie Renken", "Haustür mit Vordach", 7200, 62, "2026-10-01", "2026-11-13", "2026-11-13"],
+    ["1121", "Buchhandlung Siebenschwan", "Regale im Lesecafé", 18900, 160, "2026-10-06", "2026-11-25", null],
+    ["1122", "Familie Wessels", "Einbauschrank im Flur", 15600, 130, "2026-10-12", "2026-11-27", null],
+    ["1123", "Architekturbüro Timmhoff", "Konferenzraum", 29800, 210, "2026-10-14", "2026-12-04", null],
+    ["1124", "Familie Grote", "Küche", 22600, 150, "2026-10-20", "2026-12-18", null],
+    ["1125", "Hausverwaltung Marschkamp", "Acht Wohnungstüren", 11200, 90, "2026-10-26", "2026-12-11", null],
+    ["1126", "Frau Lührs", "Sideboard", 5400, 40, "2026-11-02", "2026-12-18", null],
+    ["1127", "Familie Behrens", "Gartenbank und Tisch", 5900, 45, "2026-11-11", null, null],
+    ["1128", "Kindergarten Moorfrösche", "Spielpodest", 10400, 80, "2026-11-18", "2026-12-02", null],
   ],
 
   // Stundenzettel: Auftrag, Woche ab Montag, Stunden
@@ -111,6 +113,24 @@ const DATEN = {
     ["1120", "2026-11-02", 24], ["1120", "2026-11-09", 36],
     ["1121", "2026-11-09", 34], ["1121", "2026-11-16", 70],
     ["1122", "2026-11-16", 70],
+  ],
+
+  // Fristen und feste Zahlungen: Tag, was, Betrag (null: nur ein Termin)
+  fristen: [
+    ["2026-11-10", "Umsatzsteuer und Lohnsteuer", 11500],
+    ["2026-11-13", "Rechnung vom Holzhandel", 16500],
+    ["2026-11-16", "Leasing für zwei Transporter", 1850],
+    ["2026-11-18", "Angebot für die Ferienwohnung läuft ab", null],
+    ["2026-11-20", "Rechnung für Beschläge", 6400],
+    ["2026-11-26", "Krankenkassen", 11900],
+    ["2026-11-27", "Transporter zur Hauptuntersuchung", null],
+    ["2026-11-30", "Löhne", 23800],
+    ["2026-12-01", "Miete für die Werkstatt", 4100],
+    ["2026-12-04", "Rechnung vom Holzhandel", 12300],
+    ["2026-12-09", "Prüfung der Absauganlage", null],
+    ["2026-12-10", "Umsatzsteuer und Lohnsteuer", 12000],
+    ["2026-12-16", "Leasing für zwei Transporter", 1850],
+    ["2026-12-18", "Rechnung für Lacke und Beschläge", 5200],
   ],
 };
 if (typeof module !== "undefined") module.exports = DATEN;

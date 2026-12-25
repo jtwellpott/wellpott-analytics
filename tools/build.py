@@ -502,7 +502,7 @@ def angebotsseite():
 def chefreportseite():
     ordner, v = "/assets/chef-report", SITE["version"]
     inhalt = kopf("Montags wissen, wo Sie stehen",
-                  "Der Chef-Report macht aus Rechnungen, Konto, Aufträgen und Stunden eine Seite in ganzen Sätzen. Ist nichts los, steht das auch da. "
+                  "Der Chef-Report macht aus fünf Listen eine Seite: was heute zu tun ist, ob die zugesagten Termine halten und was in den nächsten vier Wochen auf das Konto zukommt. "
                   "Sehen Sie sich drei Montage in einer Tischlerei an. Betrieb, Kunden und Zahlen sind erfunden.",
                   [("Start", "/"), ("Chef-Report", "/chef-report/")])
     inhalt += "\n" + (ROOT / "src" / "chef-report.html").read_text(encoding="utf-8")
@@ -511,8 +511,8 @@ def chefreportseite():
                   "und ob sich ein Report dafür lohnt.",
                   "Erstgespräch Chef-Report")
     return seite(
-        pfad="/chef-report/", titel=f"Chef-Report: Umsatz, offene Rechnungen und Auffälligkeiten auf einer Seite – {SITE['name']}",
-        beschreibung="Demo zum Ausprobieren: Jeden Montag eine Seite mit Umsatz, offenen Rechnungen und Auffälligkeiten in klaren Sätzen. Jede Zahl lässt sich nachrechnen. Mit Kosten-Nutzen-Rechner.",
+        pfad="/chef-report/", titel=f"Chef-Report: Umsatz, Termine und Konto auf einer Seite – {SITE['name']}",
+        beschreibung="Demo zum Ausprobieren: Jeden Montag eine Seite mit Umsatz, offenen Rechnungen, zugesagten Terminen und einer Kontovorschau für vier Wochen. Jede Zahl lässt sich nachrechnen. Mit Kosten-Nutzen-Rechner.",
         inhalt=inhalt, aktiv="/#helfer",
         stile=f'<link rel="stylesheet" href="/assets/bestell-agent/stil.css?v={v}">\n<link rel="stylesheet" href="{ordner}/stil.css?v={v}">\n',
         skripte="".join(f'<script src="{ordner}/{n}.js?v={v}" defer></script>\n' for n in ("daten", "regeln", "app")))
