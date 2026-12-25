@@ -41,7 +41,7 @@ Ein Reel zeigt die Folien eines Decks nacheinander im Hochformat und baut jede F
 ```
 
 - `wie`: Folien eines anderen Decks derselben Woche übernehmen (sonst eigene `folien`).
-- `sprechtext`: eine Liste pro Folie, darin ein Text pro Aufbauschritt in der Reihenfolge, in der die Teile erscheinen (`titel`: alles in einem Text; `vergleich`: Kopf, Vorher, Besser, Tipp; `schritt`: Kopf, Text, jeder Punkt, Tipp; `liste`: Kicker, Überschrift, jeder Punkt, Tipp; `handgriff`: Kicker, Tasten/Zitat, Überschrift, jeder Punkt, Tipp; `checkliste`: Überschrift, jeder Punkt; `schluss`: Satz, Aufruf, Foto). `""` heißt: erscheint ohne eigenen Satz kurz nach dem vorigen Teil. Jeder Text endet mit einem Satzende.
+- `sprechtext`: eine Liste pro Folie, darin ein Text pro Aufbauschritt in der Reihenfolge, in der die Teile erscheinen (`titel`: alles in einem Text; `vergleich`: Kopf, Vorher, Besser, Tipp; `schritt`: Kopf, Text, jeder Punkt, Tipp; `liste`: Kicker, Überschrift, jeder Punkt, Tipp; `handgriff`: Kicker, Tasten/Zitat, Überschrift, jeder Punkt, Tipp; `checkliste`: Überschrift, jeder Punkt; `rechnung`: Überschrift, jede Zeile, Fazit; `schluss`: Satz, Aufruf, Foto). `""` heißt: erscheint ohne eigenen Satz kurz nach dem vorigen Teil. Jeder Text endet mit einem Satzende.
 - `ton`: Sprachaufnahme im Wochenordner. Das Skript sucht die Pausen in der Aufnahme und lässt jeden Teil erscheinen, wenn sein Satz beginnt. Der Zeitplan steht in der Ausgabe (`2.3@14.19` = Folie 2, Teil 3 ab 14,19 s); mit der Aufnahme vergleichen. Ohne `ton` richtet sich das Tempo nach der Textlänge.
 - Wortzeiten: ElevenLabs liefert bei `creative_get_flow_run_status` unter `words` die Zeit jedes Worts. Als `<datei>-sprecher.woerter.json` neben die Aufnahme legen (Liste aus `[Wort, Start, Ende]`), dann setzt das Skript die Satzanfänge danach statt nach der Pausensuche. Das ist bei schnellen Sprechern ohne deutliche Pausen nötig. Passt die Wortzahl nicht zum Sprechtext, nimmt es wieder die Pausensuche.
 - `tempo`: spielt die Stimme schneller ab (1.03 = 3 %, kaum hörbar). Christian spricht schon zügig, meist reicht 1.0. Reels möglichst unter 60 Sekunden halten, höchstens 90.
@@ -60,6 +60,7 @@ Ein Reel zeigt die Folien eines Decks nacheinander im Hochformat und baut jede F
 | `liste` | `kicker`, `h2`, `punkte` [{`etikett`, `t`, `u`}], `tipp` | Liste mit kurzen Etiketten (Mo, Mi, 1, 2 …) |
 | `handgriff` | `kicker`, `tasten` ["Strg","T"] oder `zitat` (Formel/Prompt), `h2`, `punkte`, `tipp` | Einzelgrafik am Mittwoch |
 | `checkliste` | `h2`, `punkte` [[Titel, Unterzeile], …] | Checkliste zum Abhaken, höchstens 7 Punkte |
+| `rechnung` | `h2`, `zeilen` [[Text, Wert], [Text, Wert, "kosten"], [Text, Wert, "ergebnis"]], `fazit`, `annahmen`, optional `kicker` | Beispielrechnung, Zeile für Zeile. Das Schild „Beispielrechnung“ steht immer oben, `annahmen` klein unten. `kosten` färbt den Wert orange, `ergebnis` macht die Zeile dunkel. Höchstens 5 Zeilen |
 | `schluss` | `h2`, `ruf`, optional `rolle` | gelbe Schlussfolie mit Johns Foto |
 | `vorstellung` | `kicker`, `h1`, `unter` | großes Foto von John |
 
@@ -81,12 +82,12 @@ Spalten mit `"r": true` werden rechtsbündig. Zellklassen: `merge` (verbundene Z
 
 Sonntags nach dem Artikel-Lauf der Website entstehen die Posts für Montag bis Freitag:
 
-1. **Woche und Thema:** Thema laut Themenplan (Projektnotiz `wellpott-content-strategie.md`, Strategie-Doc). Gibt es schon einen Artikel-PR für diesen Sonntag, dessen Beispiele übernehmen, damit alles zusammenpasst. Stehen in Buffer schon Posts für die Woche, nichts doppelt anlegen. Steht beim Thema ein Praxisfall (P4, D1 …), ihn aus der Praxisfall-Sammlung nehmen, die außerhalb dieses Repos in den Projektdateien liegt (`wellpott-analytics/use-case-historie.md`), und die Regeln unten einhalten.
+1. **Woche und Thema:** Thema laut Themenplan (Projektnotiz `wellpott-content-strategie.md`, seit 25.12.2026 mit Schwerpunkt Automatisierung entlang der fünf Helfer der Website). Gibt es schon einen Artikel-PR für diesen Sonntag, dessen Beispiele übernehmen, damit alles zusammenpasst. Stehen in Buffer schon Posts für die Woche, nichts doppelt anlegen. Steht beim Thema ein Praxisfall (P4, D1 …), ihn aus der Praxisfall-Sammlung nehmen, die außerhalb dieses Repos in den Projektdateien liegt (`wellpott-analytics/use-case-historie.md`), und die Regeln unten einhalten.
 2. **Ordner** `content/social/<JJJJ-MM-TT des Montags>-<kurzes-thema>/` mit `folien.json` und `beitraege.json` (gleicher Aufbau wie in `2027-01-04-ki-excel/`, mit `alttexte` je Bild):
-   - Mo 18:30 Instagram-Reel zum Wochenthema, 6 bis 8 Folien, 45 bis 60 Sekunden, Du-Form, mit Stimme
-   - Di 7:45 LinkedIn: sachlicher Text plus PDF-Karussell (`marke: person`, förmlich, ohne Ansprache) oder nur Text
-   - Mi 18:30 Instagram-Reel zum Handgriff, 1 bis 2 Folien, 15 bis 25 Sekunden, mit Stimme
-   - Fr 18:30 Instagram-Reel mit Checkliste oder Mythos/Fakt, 2 bis 3 Folien, 20 bis 35 Sekunden, mit Stimme
+   - Mo 18:30 Instagram-Reel zum Wochenthema, 6 bis 8 Folien, 45 bis 60 Sekunden, Du-Form, mit Stimme: Alltagsproblem, Lösung, was es bringt (mit Beispielrechnung), Schluss „Demo ausprobieren, Link im Profil“
+   - Di 7:45 LinkedIn zur Umsetzung: wie so etwas funktioniert, wie man es kosteneffizient umsetzt, kaufen oder einrichten lassen, wie man vorher mit alten Fällen testet. Sachlicher Text plus PDF-Karussell (`marke: person`, förmlich, ohne Ansprache, ohne Angebot) oder nur Text
+   - Mi 18:30 Instagram-Reel „Die Rechnung“, 2 bis 3 Folien (Folientyp `rechnung`), 15 bis 25 Sekunden, mit Stimme: eine Beispielrechnung samt Opportunitätskosten
+   - Fr 18:30 Instagram-Reel mit Selbsttest („Lohnt sich das bei dir?“, Folientyp `checkliste`) oder Mythos/Fakt, 2 bis 3 Folien, 20 bis 35 Sekunden, mit Stimme, Schluss „Mit deinen eigenen Fällen testen“
    - Die Folien eines Reels stehen in einem eigenen Deck (`format: jpg`, wird mitgerendert und dient als Vorlage); das Reel-Deck verweist mit `wie` darauf.
 3. **Sprechtexte vertonen** (siehe „Reels“), dann **rendern**, alle Bilder und einige Standbilder aus den Reels ansehen, Befunde beheben.
 4. **Commit und Push**, Pull Request als Entwurf. Die Dateien müssen online sein, bevor Buffer sie holen kann.
@@ -95,7 +96,9 @@ Sonntags nach dem Artikel-Lauf der Website entstehen die Posts für Montag bis F
 
 ## Regeln für Inhalte
 
-- **LinkedIn:** John schreibt dort als Fachmann auf seinem persönlichen Profil. Kein „Wellpott Analytics“, kein Logo, keine Website, kein Hinweis auf Angebote, Preise oder das Nebengewerbe. Fachartikel, keine Werbung.
+- **Kosten-Nutzen in jedem Beitrag:** was der Ablauf heute kostet, was es kostet, ihn liegen zu lassen (Opportunitätskosten: verlorene Aufträge, Abende, Fehler, Fristen) und was die Lösung kostet. Jede Zahl als „Beispielrechnung“ mit ihren Annahmen. Startwerte aus dem Rechner der passenden Demo-Seite (`assets/<helfer>/app.js`, `BASIS`), damit die Zahl auf der Website wiederkommt. Preise nur wie auf der Website, keine erfundenen Kundenstimmen.
+- **Thema statt Werbung:** Etwa vier von fünf Beiträgen arbeiten ein Thema aus. Instagram endet mit dem Hinweis auf die Demo („Link im Profil“), LinkedIn nie.
+- **LinkedIn:** John schreibt dort als Fachmann auf seinem persönlichen Profil. Kein „Wellpott Analytics“, kein Logo, keine Website, kein Hinweis auf eigene Angebote, eigene Preise oder das Nebengewerbe. Fachartikel, keine Werbung. Marktpreise fertiger Programme und Beispielrechnungen sind erlaubt.
 - **LinkedIn sehr förmlich:** sachlicher Ton, Leser nicht direkt ansprechen (kein „Sie“, kein „Ihr Unternehmen“), keine Fragen an die Leser, keine Bitte um Kommentare. John hat dort keine Community, die er anspricht.
 - **Praxisfälle aus Johns Beruf** nur anonymisiert und als übertragbares Muster:
   - Arbeitgeber nie nennen, höchstens „in einem internationalen Konsumgüterkonzern“.
