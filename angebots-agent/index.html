@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angebots-Agent: Angebote per Sprachnachricht schreiben – Wellpott Analytics</title>
+<meta name="description" content="Demo zum Ausprobieren: Ein Malerbetrieb spricht nach dem Termin eine Nachricht ein, daraus wird ein Angebot mit eigenen Preisen. Mit Kosten-Nutzen-Rechner für Ihre Werte.">
+<meta name="theme-color" content="#0f2a3d">
+<link rel="canonical" href="https://wellpott-analytics.de/angebots-agent/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Wellpott Analytics">
+<meta property="og:title" content="Angebots-Agent: Angebote per Sprachnachricht schreiben – Wellpott Analytics">
+<meta property="og:description" content="Demo zum Ausprobieren: Ein Malerbetrieb spricht nach dem Termin eine Nachricht ein, daraus wird ein Angebot mit eigenen Preisen. Mit Kosten-Nutzen-Rechner für Ihre Werte.">
+<meta property="og:url" content="https://wellpott-analytics.de/angebots-agent/">
+<meta property="og:image" content="https://wellpott-analytics.de/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wellpott Analytics: Ihre Zahlen. Auf einen Blick. Porträt von John Wellpott.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Wellpott Analytics – Praxiswissen" href="/feed.xml">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=20261225-4">
+<link rel="stylesheet" href="/assets/bestell-agent/stil.css?v=20261225-4">
+<link rel="stylesheet" href="/assets/rueckruf-agent/stil.css?v=20261225-4">
+<link rel="stylesheet" href="/assets/angebots-agent/stil.css?v=20261225-4">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Wellpott Analytics – Startseite"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f2a3d"/><rect x="7" y="17" width="5" height="9" rx="1" fill="#2e8b7a"/><rect x="13.5" y="12" width="5" height="14" rx="1" fill="#4f9fd1"/><rect x="20" y="6" width="5" height="20" rx="1" fill="#f2b33d"/></svg>Wellpott Analytics</a>
+    <nav class="main" aria-label="Hauptnavigation">
+      <a href="/#leistungen">Leistungen</a><a href="/#preise">Preise</a><a href="/#demos" aria-current="page">Demos</a><a href="/#ueber-mich">Über mich</a><a href="/wissen/">Praxiswissen</a>
+      <a class="btn small" href="/#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt">
+<div class="seitenkopf">
+  <div class="wrap">
+    <nav class="krumen" aria-label="Brotkrumen"><a href="/">Start</a> / <a href="/angebots-agent/">Angebots-Agent</a></nav>
+    <h1>Kurz eingesprochen, Angebot geschrieben</h1>
+    <p class="sub">Nach dem Termin sprechen Sie ins Handy, was Sie gesehen haben. Der Angebots-Agent macht daraus einen Entwurf mit Ihren Preisen und fragt nach, wenn etwas fehlt. Probieren Sie es an drei Nachrichten aus. Betrieb, Kunden und Preise sind erfunden, die Stimme ist computererzeugt.</p>
+  </div>
+</div>
+<section class="ba flaeche demo-teil" id="demo" aria-label="Demo">
+  <div class="wrap">
+    <noscript><p class="meldung">Für die Demo und den Rechner muss JavaScript eingeschaltet sein.</p></noscript>
+    <div class="anrufe" id="auswahl" role="group" aria-label="Sprachnachricht auswählen"></div>
+    <div class="werk">
+      <div class="gesagt">
+        <div class="abspielen">
+          <button id="play" class="haupt" type="button">Anhören</button>
+          <div class="welle"><div id="welle-alles"></div><div id="welle-gespielt"></div><input type="range" id="stelle" min="0" value="0" step="0.1" aria-label="Stelle in der Nachricht"></div>
+          <span id="uhr"></span>
+        </div>
+        <ol id="zeilen" class="mitschrift" aria-label="Mitschrift der Nachricht"></ol>
+        <div id="fragen" class="fragen"></div>
+        <audio id="ton" preload="none"></audio>
+      </div>
+      <div class="ergebnis">
+        <p class="status" id="status" aria-live="polite"></p>
+        <div class="papier" id="papier"></div>
+        <div class="freigabe" id="freigabe"></div>
+      </div>
+    </div>
+    <div class="liste">
+      <div>
+        <h2>Gerechnet wird mit Ihrer Preisliste</h2>
+        <p>Hier stehen erfundene Beispielpreise ohne Mehrwertsteuer. Tragen Sie Ihre eigenen ein, das Angebot oben rechnet sofort neu.</p>
+        <p class="gesamt" id="gesamt" aria-live="polite"></p>
+        <button id="preise-zurueck" class="text" type="button">Beispielpreise zurückholen</button>
+      </div>
+      <div id="preise" class="preise-liste"></div>
+    </div>
+  </div>
+</section>
+
+<section class="ba">
+  <div class="wrap">
+    <h2>Woran sich der Agent hält</h2>
+    <dl class="regeln">
+      <div><dt>Er erfindet keine Preise</dt><dd>Was nicht in Ihrer Liste steht, fragt er nach. Ihre Antwort kommt in die Liste und ist beim nächsten Angebot da.</dd></div>
+      <div><dt>Er zeigt, woher jede Zahl kommt</dt><dd>Ein Klick auf die Positionsnummer spielt die Stelle in Ihrer Nachricht ab. So finden Sie schnell heraus, ob er sich verhört hat.</dd></div>
+      <div><dt>Er trennt Internes ab</dt><dd>Zahlungsmoral, Bauchgefühl, Randbemerkungen: Das hilft ihm bei Rückfragen, steht aber nie im Angebot.</dd></div>
+      <div><dt>Er schickt nichts von allein ab</dt><dd>An ein Angebot sind Sie grundsätzlich gebunden (<a href="https://www.gesetze-im-internet.de/bgb/__145.html" rel="noopener">§ 145 BGB</a>). Deshalb geht nur raus, was Sie freigegeben haben.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="ba flaeche" id="rechner">
+  <div class="wrap">
+    <h2>Rechnet sich das bei Ihnen?</h2>
+    <p class="sub">Der Agent spart Bürozeit. Die Frage ist, was Sie eine gewonnene Stunde kostet und was sie Ihnen wert ist. Bei einem Angebot in der Woche lohnt es sich meist nicht.</p>
+    <div class="rechner">
+      <div>
+        <div class="vor" id="vor" role="group" aria-label="Beispiele"></div>
+        <div id="felder"></div>
+      </div>
+      <div>
+        <div class="gross" id="gross" aria-live="polite"></div>
+        <p class="urteil" id="urteil"></p>
+        <div class="balken" id="balken"></div>
+        <p class="rechenweg" id="rechenweg"></p>
+        <p class="fein">Gerechnet wird das erste Jahr einschließlich Einrichtung. Geld wird aus der Zeit erst, wenn Sie darin etwas Bezahltes tun, sonst ist es Feierabend. Aufträge, die Sie gewinnen, weil Ihr Angebot früher da ist, sind nicht eingerechnet. Alle Startwerte sind Annahmen, die Preise sind Beispiele und kein Angebot. Zur Einordnung: Fertige Handwerkerprogramme, die Angebote aus gesprochenen Angaben vorbereiten, kosten je nach Umfang rund 13 bis 120 € im Monat (Stand Dezember 2026).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ba">
+  <div class="wrap">
+    <h2>Was hier echt ist und was nicht</h2>
+    <div class="echt">
+      <div><h3>Echt</h3><ul>
+        <li>Das Angebot. Diese Seite rechnet es aus Mengen, Preisliste und Ihren Antworten zusammen, nach festen Regeln und ohne KI.</li>
+        <li>Das PDF entsteht über die Druckfunktion Ihres Browsers.</li>
+        <li>Was Sie hier eintragen, bleibt in Ihrem Browser. Es wird nichts übertragen.</li>
+      </ul></div>
+      <div><h3>Nur gezeigt</h3><ul>
+        <li>Die Sprachnachrichten. Sie sind geschrieben und von einer Computerstimme gesprochen.</li>
+        <li>Das Verstehen. Im Einsatz übernimmt das eine KI, hier ist das Ergebnis vorbereitet. Sie kann sich verhören, vor allem bei Zahlen, Namen und Baulärm.</li>
+        <li>Der Versand. Es ist kein Mailkonto angeschlossen.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="ba flaeche" id="test">
+  <div class="wrap test">
+    <div>
+      <h2>Erst an alten Angeboten üben</h2>
+      <p>Der Angebots-Agent ist neu und noch bei keinem Betrieb im Einsatz. Schreiben Sie Ihre Angebote schon mit einem Handwerkerprogramm, schauen wir zuerst, ob es das selbst kann. Dann richte ich lieber das ein, als etwas Neues danebenzustellen.</p>
+    </div>
+    <ol>
+      <li><b>Sie geben mir Preisliste und zehn alte Angebote</b><span>Daraus kommen Ihre Preise, Ihre Formulierungen und die Positionen, die immer dabei sind. Den Umgang mit den Kundendaten regeln wir vorher schriftlich.</span></li>
+      <li><b>Sie sprechen die zehn Termine noch einmal ein</b><span>So, wie Sie wirklich reden, auch auf der Baustelle.</span></li>
+      <li><b>Wir legen beides nebeneinander</b><span>Sie sehen jede Position, die fehlt oder nicht stimmt, und entscheiden dann, ob Sie damit arbeiten wollen.</span></li>
+    </ol>
+  </div>
+</section>
+<section class="eng">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>Wann schreiben Sie Ihre Angebote?</h2>
+        <p>Im kostenlosen Erstgespräch (15 Minuten) schauen wir, wie Sie heute kalkulieren, was Ihr Programm schon kann und ob sich ein Test lohnt.</p>
+        <a class="btn" href="mailto:kontakt@wellpott-analytics.de?subject=Erstgespr%C3%A4ch%20Angebots-Agent">Erstgespräch per E-Mail anfragen</a>
+      </div>
+      <ul class="contact-list">
+        <li><small>Telefon</small><a href="tel:+4915162869583">+49 1516 2869583</a></li>
+        <li><small>E-Mail</small><a href="mailto:kontakt@wellpott-analytics.de">kontakt@wellpott-analytics.de</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Wellpott Analytics · Stuhr bei Bremen</span>
+    <span><a href="/bestell-agent/">Bestell-Agent</a><a href="/e-rechnung/">E-Rechnung</a><a href="/rueckruf-agent/">Rückruf-Agent</a><a href="/angebots-agent/">Angebots-Agent</a><a href="/wissen/">Praxiswissen</a><a href="/feed.xml">RSS</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></span>
+  </div>
+</footer>
+<script src="/assets/angebots-agent/daten.js?v=20261225-4" defer></script>
+<script src="/assets/angebots-agent/regeln.js?v=20261225-4" defer></script>
+<script src="/assets/angebots-agent/app.js?v=20261225-4" defer></script>
+</body>
+</html>
