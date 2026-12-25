@@ -42,4 +42,4 @@ Der Umstieg muss kein IT-Großprojekt sein. So gehe ich in der Regel vor:
 
 > Excel bleibt dabei oft im Spiel, als Quelle oder für Ad-hoc-Analysen. Es muss nur nicht mehr das Fundament Ihres Berichtswesens sein.
 
-Wenn Sie in zwei oder mehr der Punkte oben Ihr Unternehmen wiedererkennen, lohnt sich ein kurzer Blick von außen. Im [Report-Check](/#preise) schaue ich mir Ihre bestehenden Auswertungen an und sage Ihnen konkret, was sich verbessern lässt.
+Wenn Sie in zwei oder mehr der Punkte oben Ihr Unternehmen wiedererkennen, lohnt sich ein kurzer Blick von außen. Im [Report-Check](/dashboards/#preise) schaue ich mir Ihre bestehenden Auswertungen an und sage Ihnen konkret, was sich verbessern lässt.

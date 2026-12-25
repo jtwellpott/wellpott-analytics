@@ -2,9 +2,9 @@
   "name": "Wellpott Analytics",
   "url": "https://wellpott-analytics.de",
   "autor": "John Wellpott",
-  "autor_kurz": "Power BI und Reporting für den Mittelstand, seit über zehn Jahren Business Intelligence in der Konsumgüterindustrie. Sitzt in Stuhr bei Bremen.",
+  "autor_kurz": "Nimmt kleinen Betrieben Büroarbeit ab: mit KI-Helfern, E-Rechnung und verständlichen Berichten. Seit über zehn Jahren Business Intelligence in der Konsumgüterindustrie. Sitzt in Stuhr bei Bremen.",
   "ort": "Stuhr bei Bremen",
-  "version": "20261225-4",
+  "version": "20261225-9",
   "google_verifizierung": "WbBirUqAZRjmDbch4Xqvzz8ZSTmQR5ykayqGRTthKKM",
   "kontakt": {
     "email": "kontakt@wellpott-analytics.de",
@@ -15,10 +15,25 @@
     "ort": "Stuhr"
   },
   "navigation": [
-    {"text": "Leistungen", "href": "/#leistungen"},
-    {"text": "Preise", "href": "/#preise"},
-    {"text": "Demos", "href": "/#demos"},
-    {"text": "Über mich", "href": "/#ueber-mich"},
-    {"text": "Praxiswissen", "href": "/wissen/"}
+    {
+      "text": "Helfer und Preise",
+      "href": "/#helfer"
+    },
+    {
+      "text": "Erst testen",
+      "href": "/#test"
+    },
+    {
+      "text": "Dashboards",
+      "href": "/dashboards/"
+    },
+    {
+      "text": "Über mich",
+      "href": "/#ueber-mich"
+    },
+    {
+      "text": "Praxiswissen",
+      "href": "/wissen/"
+    }
   ]
 }
