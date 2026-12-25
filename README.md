@@ -20,7 +20,7 @@ Statische Seite ohne Datenbank, ohne Cookies, ohne Tracking und ohne Drittanbiet
 | `assets/` | `site.css`, `demo.js` (Beispiel-Dashboard), `favicon.svg` |
 | `tools/build.py` | erzeugt alle Seiten |
 
-Erzeugt werden: `index.html`, `bestell-agent/`, `e-rechnung/`, `rueckruf-agent/`, `angebots-agent/`, `chef-report/`, `wissen/` (Übersicht und je Artikel `wissen/<slug>/`), `impressum/`, `datenschutz/`, `404.html`, `feed.xml` (RSS), `sitemap.xml`, `robots.txt`. Diese Dateien nicht von Hand ändern, sondern die Quellen.
+Erzeugt werden: `index.html`, `bestell-agent/`, `e-rechnung/`, `rueckruf-agent/`, `angebots-agent/`, `chef-report/`, `dashboards/`, `wissen/` (Übersicht und je Artikel `wissen/<slug>/`), `impressum/`, `datenschutz/`, `404.html`, `feed.xml` (RSS), `sitemap.xml`, `robots.txt`. Diese Dateien nicht von Hand ändern, sondern die Quellen.
 
 ## Neuen Artikel veröffentlichen
 

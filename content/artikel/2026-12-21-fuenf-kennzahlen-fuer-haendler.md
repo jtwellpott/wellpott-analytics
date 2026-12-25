@@ -64,4 +64,4 @@ Wie verteilt sich der Umsatz auf Ihre Kunden?
 
 Die gute Nachricht: Alle fünf Kennzahlen lassen sich aus Daten berechnen, die fast jeder Händler schon hat. Umsatz und Wareneinsatz kommen aus der Warenwirtschaft oder der Buchhaltung, Bestände aus dem Lagersystem, offene Posten aus der Debitorenbuchhaltung. In Power BI werden diese Quellen einmal verbunden, und ab dann rechnet sich jede Kennzahl automatisch, für jeden Monat, jede Filiale und jede Warengruppe.
 
-Wenn Sie sehen wollen, wie so eine Übersicht aussehen kann, schauen Sie sich das [Beispiel-Dashboard](/#beispiel) auf der Startseite an, oder schreiben Sie mir, welche Kennzahl Ihnen heute am meisten fehlt.
+Wenn Sie sehen wollen, wie so eine Übersicht aussehen kann, schauen Sie sich das [Beispiel-Dashboard](/dashboards/#beispiel) an, oder schreiben Sie mir, welche Kennzahl Ihnen heute am meisten fehlt.

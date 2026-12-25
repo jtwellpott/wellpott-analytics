@@ -5,7 +5,7 @@ thema: Power BI
 beschreibung: Sechs Anzeichen, dass Ihr Monatsbericht in Excel mehr Arbeit macht, als er nutzt, und wie ein schrittweiser Umstieg auf Power BI aussieht.
 ---
 
-Excel ist ein großartiges Werkzeug. Fast jedes Unternehmen, mit dem ich spreche, steuert seine Zahlen damit, und das ist auch gut so. Irgendwann kippt es aber: Die Datei, die früher in zehn Minuten aktualisiert war, kostet plötzlich jeden Monat einen ganzen Tag. Hier sind die Anzeichen, an denen Sie diesen Punkt erkennen.
+Excel ist ein großartiges Werkzeug. Viele Unternehmen steuern ihre Zahlen damit, und das ist auch gut so. Irgendwann kippt es aber: Die Datei, die früher in zehn Minuten aktualisiert war, kostet plötzlich jeden Monat einen ganzen Tag. Hier sind die Anzeichen, an denen Sie diesen Punkt erkennen.
 
 ## 1. Der Monatsbericht kostet Tage statt Minuten
 
@@ -42,4 +42,4 @@ Der Umstieg muss kein IT-Großprojekt sein. So gehe ich in der Regel vor:
 
 > Excel bleibt dabei oft im Spiel, als Quelle oder für Ad-hoc-Analysen. Es muss nur nicht mehr das Fundament Ihres Berichtswesens sein.
 
-Wenn Sie in zwei oder mehr der Punkte oben Ihr Unternehmen wiedererkennen, lohnt sich ein kurzer Blick von außen. Im [Report-Check](/#preise) schaue ich mir Ihre bestehenden Auswertungen an und sage Ihnen konkret, was sich verbessern lässt.
+Wenn Sie in zwei oder mehr der Punkte oben Ihr Unternehmen wiedererkennen, lohnt sich ein kurzer Blick von außen. Im [Report-Check](/dashboards/#preise) schaue ich mir Ihre bestehenden Auswertungen an und sage Ihnen konkret, was sich verbessern lässt.

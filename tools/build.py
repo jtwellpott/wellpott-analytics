@@ -13,12 +13,12 @@ Quellen:
   src/rueckruf-agent.html  Rückruf-Agent (Hörproben und Rechner)
   src/angebots-agent.html  Angebots-Agent (Sprachnachricht, Angebot und Rechner)
   src/chef-report.html     Chef-Report (Demo und Rechner)
+  src/dashboards.html      Power-BI-Dashboards (Leistungen, Beispiel, Pakete)
   src/datenschutz.html     Datenschutzerklärung
-  assets/                  site.css, demo.js, favicon.svg, bestell-agent/, e-rechnung/, rueckruf-agent/,
-                           angebots-agent/, chef-report/
+  assets/                  site.css, demo.js, favicon.svg, ein Ordner je Demo
 
 Ergebnis (im Hauptordner, weil GitHub Pages direkt aus main ausliefert):
-  index.html, bestell-agent/, e-rechnung/, rueckruf-agent/, angebots-agent/, chef-report/, wissen/, wissen/<slug>/, impressum/, datenschutz/, 404.html,
+  index.html, ein Ordner je Demo, dashboards/, wissen/, wissen/<slug>/, impressum/, datenschutz/, 404.html,
   feed.xml, sitemap.xml, robots.txt
 """
 import json
@@ -215,6 +215,7 @@ def seite(*, pfad, titel, beschreibung, inhalt, typ="website", jsonld=None, akti
       {nav}
       <a class="btn small" href="/#kontakt">Kontakt</a>
     </nav>
+    <details class="handymenue"><summary>Menü</summary><nav aria-label="Menü">{nav}<a href="/#kontakt">Kontakt</a></nav></details>
   </div>
 </header>
 
@@ -225,7 +226,7 @@ def seite(*, pfad, titel, beschreibung, inhalt, typ="website", jsonld=None, akti
 <footer>
   <div class="wrap">
     <span>© {date.today().year} {e(SITE['name'])} · {e(SITE['ort'])}</span>
-    <span><a href="/bestell-agent/">Bestell-Agent</a><a href="/e-rechnung/">E-Rechnung</a><a href="/rueckruf-agent/">Rückruf-Agent</a><a href="/angebots-agent/">Angebots-Agent</a><a href="/chef-report/">Chef-Report</a><a href="/wissen/">Praxiswissen</a><a href="/feed.xml">RSS</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></span>
+    <span><a href="/bestell-agent/">Bestell-Agent</a><a href="/e-rechnung/">E-Rechnung</a><a href="/rueckruf-agent/">Rückruf-Agent</a><a href="/angebots-agent/">Angebots-Agent</a><a href="/chef-report/">Chef-Report</a><a href="/dashboards/">Dashboards</a><a href="/wissen/">Praxiswissen</a><a href="/feed.xml">RSS</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></span>
   </div>
 </footer>
 {skripte}</body>
@@ -241,7 +242,7 @@ def unternehmen_ld():
         "@id": URL + "/#unternehmen",
         "name": SITE["name"],
         "url": URL + "/",
-        "description": "Power-BI-Dashboards und Datenanalyse für Selbstständige und Mittelstand, zum Festpreis.",
+        "description": "KI-Helfer für Anrufe, Angebote und Bestellungen, dazu E-Rechnung und Berichte für kleine und mittlere Betriebe.",
         "founder": {"@type": "Person", "name": SITE["autor"]},
         "email": k["email"],
         "telephone": k["telefon_link"].replace("tel:", ""),
@@ -254,7 +255,7 @@ def unternehmen_ld():
             "addressCountry": "DE",
         },
         "areaServed": ["Bremen", "Stuhr", "Weyhe", "Delmenhorst", "Deutschland"],
-        "knowsAbout": ["Power BI", "Business Intelligence", "Dashboards", "DAX", "Datenanalyse", "Reporting"],
+        "knowsAbout": ["KI-Agenten", "KI-Telefonassistent", "E-Rechnung", "Power BI", "Business Intelligence", "Dashboards", "DAX", "Datenanalyse", "Reporting"],
     }
 
 
@@ -292,7 +293,7 @@ def startseite(artikel):
       <div class="kopfzeile">
         <div>
           <h2>Praxiswissen</h2>
-          <p class="sub">Kurze Artikel zu Kennzahlen, Excel und Power BI, aus der Praxis für die Praxis.</p>
+          <p class="sub">Kurze Artikel, mit denen Sie Ihre Zahlen selbst besser in den Griff bekommen.</p>
         </div>
         <a class="btn line" href="/wissen/">Alle Artikel</a>
       </div>
@@ -306,14 +307,14 @@ def startseite(artikel):
     inhalt = (ROOT / "src" / "start.html").read_text(encoding="utf-8").replace("{{WISSEN}}", wissen)
     # Alte Sprungmarken (#impressum, #datenschutz) zeigen jetzt auf eigene Seiten.
     umleitung = ('<script>(function(){var h=location.hash;if(h==="#impressum"||h==="#datenschutz")'
-                 'location.replace("/"+h.slice(1)+"/");})();</script>\n')
+                 'location.replace("/"+h.slice(1)+"/");if(h==="#beispiel"||h==="#preise"||h==="#leistungen")location.replace("/dashboards/"+h);})();</script>\n')
     return seite(
         pfad="/",
-        titel=f"{SITE['name']} – Power-BI-Dashboards zum Festpreis",
-        beschreibung="Power-BI-Dashboards für Selbstständige und Mittelstand: Vertrieb, Lager und Liquidität aus Excel, DATEV oder Warenwirtschaft, automatisch aktualisiert, zum Festpreis. Raum Bremen und remote.",
+        titel=f"KI fürs Büro in Handwerk und Handel – {SITE['name']}",
+        beschreibung="Verpasste Anrufe, Angebote, Bestellungen, E-Rechnung: KI-Helfer für kleine Betriebe, mit Preisen und Demos zum Ausprobieren. Raum Bremen und remote.",
         inhalt=inhalt,
         jsonld=[unternehmen_ld()],
-        skripte=umleitung + f'<script src="/assets/demo.js?v={SITE["version"]}" defer></script>\n',
+        skripte=umleitung,
     )
 
 
@@ -435,7 +436,7 @@ def agentseite():
     return seite(
         pfad="/bestell-agent/", titel=f"Bestell-Agent: Bestellungen aus PDF, Mail und Fax erfassen – {SITE['name']}",
         beschreibung="Demo zum Ausprobieren: Bestellungen aus PDF, Mail und Fax gegen Stammdaten prüfen und als Importdatei ausgeben. Mit Kosten-Nutzen-Rechner für Ihre eigenen Werte.",
-        inhalt=inhalt, aktiv="/#demos",
+        inhalt=inhalt, aktiv="/#helfer",
         stile=f'<link rel="stylesheet" href="{ordner}/stil.css?v={v}">\n',
         skripte="".join(f'<script src="{ordner}/{n}.js?v={v}" defer></script>\n' for n in ("daten", "regeln", "app")))
 
@@ -453,7 +454,7 @@ def erechnungseite():
     return seite(
         pfad="/e-rechnung/", titel=f"E-Rechnung einfach erklärt, mit Demo zum Ausprobieren – {SITE['name']}",
         beschreibung="Was ist eine E-Rechnung und wofür ist sie gut? Eine Rechnung selbst abtippen, dann einlesen lassen und in die Datei schauen. Mit Beispieldateien und Fristen für 2027 und 2028.",
-        inhalt=inhalt, aktiv="/#demos",
+        inhalt=inhalt, aktiv="/#helfer",
         stile=f'<link rel="stylesheet" href="/assets/bestell-agent/stil.css?v={v}">\n<link rel="stylesheet" href="{ordner}/stil.css?v={v}">\n',
         skripte="".join(f'<script src="{ordner}/{n}.js?v={v}" defer></script>\n' for n in ("regeln", "app")))
 
@@ -473,7 +474,7 @@ def rueckrufseite():
     return seite(
         pfad="/rueckruf-agent/", titel=f"Rückruf-Agent: KI nimmt verpasste Anrufe an – {SITE['name']}",
         beschreibung="Drei Hörproben: Eine KI nimmt Anrufe für einen Handwerksbetrieb an, fragt nach und schickt dem Chef eine kurze Nachricht. Mit Kosten-Nutzen-Rechner für Ihre eigenen Werte.",
-        inhalt=inhalt, aktiv="/#demos",
+        inhalt=inhalt, aktiv="/#helfer",
         stile=f'<link rel="stylesheet" href="/assets/bestell-agent/stil.css?v={v}">\n<link rel="stylesheet" href="{ordner}/stil.css?v={v}">\n',
         skripte="".join(f'<script src="{ordner}/{n}.js?v={v}" defer></script>\n' for n in ("daten", "rechnung", "app")))
 
@@ -493,7 +494,7 @@ def angebotsseite():
     return seite(
         pfad="/angebots-agent/", titel=f"Angebots-Agent: Angebote per Sprachnachricht schreiben – {SITE['name']}",
         beschreibung="Demo zum Ausprobieren: Ein Malerbetrieb spricht nach dem Termin eine Nachricht ein, daraus wird ein Angebot mit eigenen Preisen. Mit Kosten-Nutzen-Rechner für Ihre Werte.",
-        inhalt=inhalt, aktiv="/#demos",
+        inhalt=inhalt, aktiv="/#helfer",
         stile="".join(f'<link rel="stylesheet" href="{o}/stil.css?v={v}">\n' for o in ("/assets/bestell-agent", "/assets/rueckruf-agent", ordner)),
         skripte="".join(f'<script src="{ordner}/{n}.js?v={v}" defer></script>\n' for n in ("daten", "regeln", "app")))
 
@@ -512,9 +513,22 @@ def chefreportseite():
     return seite(
         pfad="/chef-report/", titel=f"Chef-Report: Umsatz, offene Rechnungen und Auffälligkeiten auf einer Seite – {SITE['name']}",
         beschreibung="Demo zum Ausprobieren: Jeden Montag eine Seite mit Umsatz, offenen Rechnungen und Auffälligkeiten in klaren Sätzen. Jede Zahl lässt sich nachrechnen. Mit Kosten-Nutzen-Rechner.",
-        inhalt=inhalt, aktiv="/#demos",
+        inhalt=inhalt, aktiv="/#helfer",
         stile=f'<link rel="stylesheet" href="/assets/bestell-agent/stil.css?v={v}">\n<link rel="stylesheet" href="{ordner}/stil.css?v={v}">\n',
         skripte="".join(f'<script src="{ordner}/{n}.js?v={v}" defer></script>\n' for n in ("daten", "regeln", "app")))
+
+
+def dashboardseite():
+    inhalt = kopf("Ihre Zahlen auf einen Blick",
+                  "Aus Excel, DATEV oder Ihrer Warenwirtschaft baue ich Power-BI-Dashboards für Vertrieb, Lager und Liquidität. "
+                  "Sie aktualisieren sich selbst und kosten einen festen Preis.",
+                  [("Start", "/"), ("Dashboards", "/dashboards/")])
+    inhalt += "\n" + (ROOT / "src" / "dashboards.html").read_text(encoding="utf-8") + cta()
+    return seite(
+        pfad="/dashboards/", titel=f"Power-BI-Dashboards zum Festpreis – {SITE['name']}",
+        beschreibung="Power-BI-Dashboards für Vertrieb, Lager und Liquidität aus Excel, DATEV oder Warenwirtschaft. Mit Beispiel und Festpreisen, Raum Bremen und remote.",
+        inhalt=inhalt, aktiv="/dashboards/",
+        skripte=f'<script src="/assets/demo.js?v={SITE["version"]}" defer></script>\n')
 
 
 def rechtsseite(slug, titel):
@@ -566,7 +580,7 @@ def feed(artikel):
 def sitemap(artikel):
     heute = date.today().isoformat()
     neuester = artikel[0]["datum"].isoformat() if artikel else heute
-    eintraege = [("/", heute), ("/bestell-agent/", None), ("/e-rechnung/", None), ("/rueckruf-agent/", None), ("/angebots-agent/", None), ("/chef-report/", None), ("/wissen/", neuester), ("/impressum/", None), ("/datenschutz/", None)]
+    eintraege = [("/", heute), ("/bestell-agent/", None), ("/e-rechnung/", None), ("/rueckruf-agent/", None), ("/angebots-agent/", None), ("/chef-report/", None), ("/dashboards/", None), ("/wissen/", neuester), ("/impressum/", None), ("/datenschutz/", None)]
     eintraege += [(f"/wissen/{a['slug']}/", a["datum"].isoformat()) for a in artikel]
     zeilen = "".join(
         f"\n  <url>\n    <loc>{URL}{p}</loc>" + (f"\n    <lastmod>{d}</lastmod>" if d else "") + "\n  </url>"
@@ -591,6 +605,7 @@ def main():
     schreibe("rueckruf-agent/index.html", rueckrufseite())
     schreibe("angebots-agent/index.html", angebotsseite())
     schreibe("chef-report/index.html", chefreportseite())
+    schreibe("dashboards/index.html", dashboardseite())
     schreibe("wissen/index.html", wissen_index(artikel))
     for a in artikel:
         schreibe(f"wissen/{a['slug']}/index.html", artikelseite(a, artikel))
@@ -600,7 +615,7 @@ def main():
     schreibe("feed.xml", feed(artikel))
     schreibe("sitemap.xml", sitemap(artikel))
     schreibe("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n")
-    print(f"Fertig: Startseite, Bestell-Agent, E-Rechnung, Rückruf-Agent, Angebots-Agent, Chef-Report, {len(artikel)} Artikel, Rechtstexte, Feed, Sitemap.")
+    print(f"Fertig: Startseite, Bestell-Agent, E-Rechnung, Rückruf-Agent, Angebots-Agent, Chef-Report, Dashboards, {len(artikel)} Artikel, Rechtstexte, Feed, Sitemap.")
 
 
 if __name__ == "__main__":
