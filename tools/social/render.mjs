@@ -97,6 +97,17 @@ code{font-family:'JetBrains Mono';font-size:.9em;background:var(--watt);padding:
 .box{flex:none;width:46px;height:46px;border:4px solid var(--weser);border-radius:10px;margin-top:4px}
 .check .t{font-size:33px;font-weight:700;line-height:1.2}
 .check .u{font-size:25px;color:var(--ink-3);margin-top:6px}
+/* Beispielrechnung */
+.beispiel{align-self:flex-start;margin-top:64px;background:var(--kran);color:var(--tiefsee);border-radius:14px;padding:10px 20px;font-family:'Inter Display';font-weight:800;font-size:26px;letter-spacing:.08em;text-transform:uppercase}
+.rechnung{margin-top:40px;display:flex;flex-direction:column;gap:14px}
+.rechnung .zeile{display:flex;align-items:baseline;justify-content:space-between;gap:24px;background:#fff;border:2px solid var(--linie);border-radius:20px;padding:22px 28px}
+.rechnung .t{font-size:34px;font-weight:600;line-height:1.25}
+.rechnung .w{flex:none;font-family:'Inter Display';font-weight:800;font-size:46px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rechnung .zeile.kosten .w{color:var(--kran-dunkel)}
+.rechnung .zeile.ergebnis{background:var(--tiefsee);border-color:var(--tiefsee);color:#fff}
+.rechnung .zeile.ergebnis .w{color:var(--kran);font-size:56px}
+.annahmen{font-size:24px;line-height:1.35;color:var(--ink-3);margin-top:22px}
+.reel .rechnung .zeile{padding:20px 26px}
 /* Liste mit Etiketten (z. B. Wochentage) */
 .punkte{list-style:none;margin-top:56px;display:flex;flex-direction:column;gap:22px}
 .punkte li{display:flex;gap:28px;align-items:flex-start;background:#fff;border:2px solid var(--linie);border-radius:24px;padding:26px 30px}
@@ -214,6 +225,20 @@ ${fuss()}</div>`;
       return `<div class="s${R}">${kopf}<h2 style="margin-top:48px;font-size:62px" data-auf>${f.h2}</h2>
 <ul class="check">${f.punkte.map(([t, u]) => `<li data-auf><span class="box"></span><div><div class="t">${t}</div>${u ? `<div class="u">${u}</div>` : ''}</div></li>`).join('')}</ul>
 ${fuss()}</div>`;
+    case 'rechnung': {
+      // zeilen: [["5 Angebote pro Woche × 30 Min.", "120 Std./Jahr"], ["Kosten im 1. Jahr", "1.560 €", "kosten"], …]
+      // dritte Angabe: "kosten" (Wert orange) oder "ergebnis" (dunkle Zeile). Das Wort „Beispielrechnung“ steht immer da.
+      const zeile = (z) => {
+        const [t, w, cls] = Array.isArray(z) ? z : [z.t, z.w, z.cls];
+        return `<div class="zeile${cls ? ` ${cls}` : ''}" data-auf><span class="t">${t}</span><span class="w">${w}</span></div>`;
+      };
+      return `<div class="s${R}">${kopf}<div class="beispiel">${f.kicker || 'Beispielrechnung'}</div>
+<h2 style="margin-top:26px;font-size:64px" data-auf>${f.h2}</h2>
+<div class="rechnung">${f.zeilen.map(zeile).join('')}</div>
+${f.fazit ? `<div class="tipp" style="margin-top:32px;font-size:36px" data-auf>${f.fazit}</div>` : ''}
+${f.annahmen ? `<div class="annahmen">${f.annahmen}</div>` : ''}
+${fuss()}</div>`;
+    }
     case 'schluss':
       return `<div class="s gelb schluss${R}">${kopf}
 <h2 data-auf>${f.h2}</h2><div class="ruf" data-auf>${f.ruf}</div>
