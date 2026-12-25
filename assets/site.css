@@ -327,37 +327,152 @@
   .handymenue nav a:hover,.handymenue nav a[aria-current=page]{background:var(--watt)}
   @media (max-width:860px){nav.main{display:none}.handymenue{display:block}}
 
-  /* ---------- Startseite: Tagesblatt und Helfer ---------- */
-  #helfer,#test,#ueber-mich,#kontakt{scroll-margin-top:66px}
-  .hero.tag{padding:56px 0 64px}
-  .hero.tag .wrap{grid-template-columns:1.08fr 1fr;gap:56px}
-  .hero.tag h1{font-size:clamp(38px,5vw,60px);line-height:1.05;text-wrap:balance}
-  .hero.tag .ort{margin:0 0 14px}
-  .hero.tag .ansprechpartner{margin-bottom:0}
-  .tagesblatt{background:#fff;border-radius:6px;border-top:14px solid var(--kran);box-shadow:0 34px 60px -36px rgba(15,42,61,.6),0 2px 8px rgba(15,42,61,.08);padding:18px 26px 14px}
-  .blattkopf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px;margin:0 0 6px}
-  .blattkopf b{font-family:var(--display);font-size:22px;letter-spacing:-.015em}
-  .blattkopf span{font-size:13.5px;color:var(--ink-2)}
-  .tagesblatt ol{list-style:none;margin:0;padding:0}
-  .tagesblatt li{border-top:1px solid var(--linie)}
-  .tagesblatt a{display:grid;grid-template-columns:58px 1fr;padding:12px 0;color:inherit;text-decoration:none;line-height:1.35}
-  .tagesblatt time{grid-row:span 2;font-weight:700;color:var(--weser);font-variant-numeric:tabular-nums;font-size:15.5px}
-  .tagesblatt a span{font-size:15px;color:var(--ink-2)}
-  .tagesblatt a b{font-size:16.5px;margin-top:2px}
-  .tagesblatt a:hover b{text-decoration:underline;text-decoration-color:var(--kran);text-decoration-thickness:3px;text-underline-offset:4px}
-  .helfer{border-bottom:1px solid var(--linie)}
-  .helfer article{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 226px;gap:12px 40px;align-items:center;padding:30px 0;border-top:1px solid var(--linie)}
-  .helfer .name{margin:0 0 4px;font-size:15px;font-weight:600;color:var(--weser)}
-  .helfer h3{margin:0 0 6px;font-size:24px;line-height:1.2;letter-spacing:-.018em;text-wrap:balance}
-  .helfer p{margin:0;color:var(--ink-2);font-size:16px}
-  .helfer dl{margin:0;display:grid;gap:12px;font-size:16px;line-height:1.4}
-  .helfer dt{font-size:14px;color:var(--ink-2)}
-  .helfer dd{margin:0;font-weight:600}
-  .helfer .btn{text-align:center;padding-inline:12px}
-  .helfer .btn.line{border-color:var(--weser)}
-  #helfer .fineprint{color:var(--ink-2)}
+  /* ---------- Die fünf Themen: je eine Farbe, ein Zeichen, ein Gegenstand ---------- */
+  .t-anrufe{--t:#b53a2b;--auf:#fff;--leise:#fbe3df}
+  .t-angebote{--t:#ef9040;--z:#b45c0d;--auf:#0f2a3d;--leise:#4a2607}
+  .t-bestellungen{--t:#1f5f8b;--auf:#fff;--leise:#dcebf6}
+  .t-rechnungen{--t:#1d6b5d;--auf:#fff;--leise:#d8efe9}
+  .t-zahlen{--t:#5f3c69;--auf:#fff;--leise:#eddff2}
+  .zeichen{width:1.25em;height:1.25em;flex:none}
+  .themen-leiste{background:#fff;border-bottom:1px solid var(--linie)}
+  .themen-leiste .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+  .themen-leiste a{display:flex;align-items:center;justify-content:center;gap:9px;height:56px;color:var(--tiefsee);text-decoration:none;font-weight:600;font-size:16px;box-shadow:inset 0 -5px var(--t)}
+  .themen-leiste .zeichen{color:var(--z,var(--t));transition:color .15s}
+  .themen-leiste a:hover{background:var(--nebel)}
+  .themen-leiste a[aria-current]{background:var(--t);color:var(--auf)}
+  .themen-leiste a[aria-current] .zeichen{color:inherit}
+  .faelle .themen-leiste{position:sticky;top:66px;z-index:10}
+
+  /* Oben: der Schreibtisch */
+  .hero.pult{padding:0;background:#fff}
+  .pult .wrap{max-width:none;padding:0;gap:0;grid-template-columns:minmax(0,47fr) minmax(0,53fr);align-items:stretch}
+  .sagt{padding:56px 28px 56px max(22px,calc(50vw - 538px));align-self:center}
+  .sagt h1{font-size:clamp(36px,4vw,54px);line-height:1.06;text-wrap:balance}
+  .sagt .lead{margin-bottom:26px}
+  .sagt .ansprechpartner{margin-bottom:0}
+  .schreibtisch{position:relative;min-height:640px;overflow:hidden;background:
+    linear-gradient(90deg,rgba(60,28,6,.28),transparent 26px),
+    repeating-linear-gradient(180deg,transparent 0 126px,rgba(70,34,8,.34) 126px 128px),
+    linear-gradient(180deg,#c99461,#b57f4c)}
+  .dinge{position:absolute;inset:0;margin:auto;height:100%;aspect-ratio:724/673;max-width:100%}
+  .schreibtisch img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 9px rgba(50,22,4,.38))}
+  .schreibtisch a{position:absolute;text-decoration:none;color:var(--auf);transform:rotate(var(--w));transition:transform .18s}
+  .schreibtisch a:hover,.schreibtisch a:focus-visible{transform:rotate(var(--w)) scale(1.035);z-index:3}
+  .schreibtisch a span{position:absolute;left:var(--l,50%);bottom:var(--b,7%);transform:translateX(-50%) rotate(calc(var(--w)*-1));display:flex;align-items:center;gap:8px;background:var(--t);padding:9px 15px 9px 12px;border-radius:7px;font-weight:700;font-size:18px;line-height:1.2;box-shadow:0 5px 12px rgba(40,18,4,.4)}
+  .schreibtisch .tasse{position:absolute;width:15%;right:3.5%;top:43%}
+  .schreibtisch .t-zahlen{--w:-5deg;width:35%;left:4%;top:4%;--b:6%;--l:36%}
+  .schreibtisch .t-angebote{--w:5deg;width:31%;right:4%;top:-5%;--b:-5%}
+  .schreibtisch .t-bestellungen{--w:4deg;width:33%;left:4%;top:56%;--b:7%}
+  .schreibtisch .t-rechnungen{--w:-4deg;width:32%;right:5%;top:54%;--b:9%}
+  .schreibtisch .t-anrufe{--w:-7deg;width:22%;left:39%;top:21%;--b:-3%}
+
+  /* Je Thema ein farbiges Band: worum es geht, heute, mit Helfer */
+  .fall{overflow-x:clip;background:var(--t);color:var(--auf);padding:68px 0;scroll-margin-top:121px}
+  .fall .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-template-rows:auto 1fr;gap:26px 48px}
+  .fall h2{display:flex;align-items:center;gap:12px;font-size:clamp(42px,3.7vw,50px);line-height:1;letter-spacing:-.035em;margin:0 0 20px}
+  .fall h2 .zeichen{width:1em;height:1em}
+  .fall .nutzen{font-size:25px;font-weight:700;line-height:1.22;letter-spacing:-.015em;margin:0 0 10px;text-wrap:balance}
+  .fall .satz{margin:0;max-width:40ch}
+  .fall .bild{grid-column:2;grid-row:1/3;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px}
+  .fall figure{margin:0;display:flex;flex-direction:column}
+  .fall figcaption{font-size:16px;line-height:1.4;min-height:5.6em}
+  .fall figcaption b{display:block;font-size:19px}
+  .fall .heute img{display:block;margin:auto;max-width:100%;width:auto;height:auto;max-height:370px;transform:rotate(-4deg);filter:drop-shadow(0 12px 10px rgba(0,0,0,.3))}
+  .fall .dann{position:relative}
+  .fall .dann::before{content:"";position:absolute;left:-36px;top:calc(50% + 2.8em);width:24px;height:40px;margin-top:-20px;background:var(--auf);clip-path:polygon(0 0,100% 50%,0 100%)}
+  .zettel-neu{margin-block:auto;background:#fff;color:var(--tiefsee);border-radius:10px;padding:22px 24px;box-shadow:0 18px 30px -12px rgba(0,0,0,.42);font-size:16px;line-height:1.42;overflow:hidden}
+  .zettel-neu :is(p,ul,ol,dl,dd){margin:0;padding:0}
+  .zettel-neu .oben{display:flex;justify-content:space-between;margin:-22px -24px 16px;padding:9px 24px;background:var(--tiefsee);color:#fff}
+  .zettel-neu .gross{font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin-bottom:10px}
+  .zettel-neu .nr{color:var(--weser);font-size:19px}
+  .zettel-neu ul{list-style:none;margin-top:12px}
+  .zettel-neu ul li{border-top:1px solid var(--linie);padding:7px 0}
+  .zettel-neu table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  .zettel-neu td{padding:6px 0;border-top:1px solid var(--linie)}
+  .zettel-neu td+td{text-align:right;padding-left:10px;white-space:nowrap}
+  .zettel-neu .summe td{font-weight:800;border-top:2px solid var(--tiefsee)}
+  .zettel-neu .unten{margin:16px -24px -22px;padding:11px 24px;font-weight:700}
+  .zettel-neu .gelb{background:#ffe6cc}
+  .zettel-neu .gruen{background:#d5ece6;color:#124c42}
+  .zettel-neu .haken li{padding-left:28px;position:relative}
+  .zettel-neu .haken li::before{content:"";position:absolute;left:4px;top:11px;width:13px;height:7px;border:solid #1d6b5d;border-width:0 0 3px 3px;transform:rotate(-45deg)}
+  .zettel-neu .frage{background:#fff0cc;margin:8px -24px -22px;padding:14px 24px 18px}
+  .zettel-neu .frage b{display:block;font-size:18px}
+  .zettel-neu .felder{display:grid;gap:9px}
+  .zettel-neu .felder div{display:flex;justify-content:space-between;gap:12px;background:#e4f3ef;border-radius:6px;padding:9px 12px}
+  .zettel-neu .felder dd{font-weight:700}
+  .zettel-neu ol{list-style:none}
+  .zettel-neu ol li{padding:9px 0 9px;border-top:1px solid var(--linie)}
+  .zettel-neu ol li:first-child{border:0;padding-top:0}
+  .zettel-neu ol li:last-child{padding-bottom:0}
+  .zettel-neu ol b{display:block;font-size:18px}
+  .ton{display:flex;align-items:center;gap:2px;height:44px;margin:-22px -24px 16px!important;padding:8px 24px!important;background:var(--tiefsee);color:#fff}
+  .ton i{flex:1;background:var(--t);border-radius:2px;min-width:0}
+  .ton span{margin-left:10px;font-size:15px;font-variant-numeric:tabular-nums}
+  .zahlen-dazu{align-self:end}
+  .zahlen-dazu dl{margin:0 0 22px;display:grid;gap:12px}
+  .zahlen-dazu dt{font-size:15px;color:var(--leise)}
+  .zahlen-dazu dd{margin:0;font-weight:700;font-size:18px;line-height:1.35}
+  .zahlen-dazu .btn{background:#fff;color:var(--tiefsee);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+  .fall :focus-visible{outline-color:var(--auf)}
+  .auch{margin:18px 0 0;font-size:16px}
+  .auch a{color:inherit;font-weight:700}
+  .kleingedrucktes{padding:34px 0;font-size:15px;color:var(--ink-2)}
+  .kleingedrucktes p{margin:0 0 8px;max-width:88ch}
+  #test,#ueber-mich,#kontakt{scroll-margin-top:66px}
   .faq h2{margin-bottom:28px}
-  .mehr{margin:28px 0 0;font-size:18px}
-  @media (max-width:980px){.helfer article{grid-template-columns:1fr 1fr}.helfer .btn{justify-self:start;padding-inline:22px}}
-  @media (max-width:900px){.hero.tag .wrap{grid-template-columns:1fr;gap:40px}}
-  @media (max-width:640px){.helfer article{grid-template-columns:1fr;gap:16px;padding:26px 0}.tagesblatt{padding:16px 18px 8px}.hero.tag{padding:36px 0 48px}section{padding:60px 0}}
+
+  /* Unterseiten: Kopf in der Farbe des Themas, mit demselben Gegenstand */
+  .seitenkopf.farbig{background:var(--t);color:var(--auf);border:0;overflow:hidden;padding:0}
+  .farbig .wrap{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:48px}
+  .farbig .wrap>div{padding:40px 0 42px}
+  .farbig .wrap>img{align-self:start;width:100%;height:auto;margin:40px 0 -400px;transform:rotate(4deg);filter:drop-shadow(0 12px 10px rgba(0,0,0,.3))}
+  .farbig :is(.krumen,.krumen a){color:var(--leise)}
+  .farbig .krumen a:hover{color:var(--auf)}
+  .farbig .sub{color:inherit;max-width:62ch}
+  .farbig :focus-visible{outline-color:var(--auf)}
+  .thema-wort{display:flex;align-items:center;gap:10px;margin:16px 0 0;font-weight:800;font-size:22px}
+
+  @media (max-width:1000px){
+    .fall .wrap{grid-template-columns:1fr;grid-template-rows:none}
+    .fall .bild{grid-column:1;grid-row:auto}
+    .fall figcaption{min-height:0;margin-bottom:18px}
+    .fall .dann::before{top:55%}
+  }
+  @media (max-width:900px){
+    .pult .wrap{grid-template-columns:1fr}
+    .pult .wrap{display:flex;flex-direction:column}
+    .sagt{display:contents}
+    .sagt>*{margin-inline:22px!important}
+    .sagt h1{margin-block:30px 24px}
+    .sagt .lead{margin-block:28px 22px}
+    .sagt .cta-row{margin-bottom:18px}
+    .sagt .ansprechpartner{align-self:flex-start;margin-bottom:34px}
+    .sagt h1,.schreibtisch{order:-1}
+    .schreibtisch{min-height:0;aspect-ratio:39/43;max-height:760px;width:100%}
+    .dinge{aspect-ratio:auto;width:100%;max-width:700px}
+  }
+  @media (max-width:640px){
+    section{padding:60px 0}
+    .fall{padding:38px 0 44px}
+    .fall .wrap{gap:24px}
+    .fall h2{font-size:46px;margin-bottom:14px}
+    .fall .nutzen{font-size:22px}
+    .fall .bild{grid-template-columns:1fr;gap:46px}
+    .fall .heute{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:18px;align-items:center}
+    .fall .heute img{max-height:170px}
+    .fall .heute figcaption{margin:0}
+    .fall .dann::before{left:50%;top:-36px;margin:0 0 0 -20px;width:40px;height:22px;clip-path:polygon(0 0,100% 0,50% 100%)}
+    .zahlen-dazu dl{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px}
+    .zahlen-dazu .btn{display:block;text-align:center}
+    .themen-leiste .wrap{padding:0;gap:0;display:flex}
+    .themen-leiste a{flex:1;gap:7px}
+    .themen-leiste a[aria-current]{flex:2.6}
+    .themen-leiste a:not([aria-current]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    .themen-leiste .zeichen{width:26px;height:26px}
+    .themen-leiste a[aria-current] .zeichen{width:22px;height:22px}
+    .schreibtisch a span{font-size:15px;padding:7px 10px 7px 8px;gap:6px}
+    .farbig .wrap{grid-template-columns:minmax(0,1fr);position:relative}
+    .farbig .wrap>div{padding:24px 0 30px}
+    .farbig .wrap>img{position:absolute;right:22px;top:11px;width:auto;height:82px;margin:0}
+  }

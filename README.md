@@ -10,7 +10,8 @@ Statische Seite ohne Datenbank, ohne Cookies, ohne Tracking und ohne Drittanbiet
 |---|---|
 | `content/site.json` | Name, Kontakt, Navigation, Versionsnummer für CSS/JS |
 | `content/artikel/*.md` | Praxiswissen-Artikel, ein Artikel pro Datei |
-| `src/start.html` | Inhalt der Startseite; `{{WISSEN}}` wird durch die drei neuesten Artikel ersetzt |
+| `src/start.html` | Inhalt der Startseite; `{{WISSEN}}` wird durch die drei neuesten Artikel ersetzt, `{{THEMENLEISTE}}` und `{{ICON:…}}` durch Leiste und Zeichen der fünf Themen |
+| `assets/helfer/`, `assets/start.js` | Gegenstände der fünf Themen (Schreibtisch, farbige Bänder, Kopf der Unterseiten) und die mitlaufende Themenleiste |
 | `src/bestell-agent.html`, `assets/bestell-agent/` | Seite `/bestell-agent/`: Demo und Kosten-Nutzen-Rechner |
 | `src/e-rechnung.html`, `assets/e-rechnung/` | Seite `/e-rechnung/`: Demo, Formate, Fristen. Die Demo liest `beispiel-xrechnung.xml`; `tools/beispiel_zugferd.py` baut daraus das Beispiel-PDF (nur nach Änderungen an der Rechnung nötig) |
 | `src/rueckruf-agent.html`, `assets/rueckruf-agent/` | Seite `/rueckruf-agent/`: drei Hörproben mit Nachricht an den Chef und Rechner |
@@ -21,6 +22,10 @@ Statische Seite ohne Datenbank, ohne Cookies, ohne Tracking und ohne Drittanbiet
 | `tools/build.py` | erzeugt alle Seiten |
 
 Erzeugt werden: `index.html`, `bestell-agent/`, `e-rechnung/`, `rueckruf-agent/`, `angebots-agent/`, `chef-report/`, `dashboards/`, `wissen/` (Übersicht und je Artikel `wissen/<slug>/`), `impressum/`, `datenschutz/`, `404.html`, `feed.xml` (RSS), `sitemap.xml`, `robots.txt`. Diese Dateien nicht von Hand ändern, sondern die Quellen.
+
+## Die fünf Themen
+
+Anrufe, Angebote, Bestellungen, Rechnungen und Zahlen haben je eine Farbe (`.t-…` in `site.css`), ein Zeichen und einen Gegenstand (`THEMEN` in `tools/build.py`). Startseite, Themenleiste und Unterseiten benutzen dieselben Angaben. Preise stehen auf der Startseite nur als „Einrichtung ab …“, Monatspreise nicht.
 
 ## Neuen Artikel veröffentlichen
 
