@@ -14,11 +14,12 @@ Statische Seite ohne Datenbank, ohne Cookies, ohne Tracking und ohne Drittanbiet
 | `src/bestell-agent.html`, `assets/bestell-agent/` | Seite `/bestell-agent/`: Demo und Kosten-Nutzen-Rechner |
 | `src/e-rechnung.html`, `assets/e-rechnung/` | Seite `/e-rechnung/`: Demo, Formate, Fristen. Die Demo liest `beispiel-xrechnung.xml`; `tools/beispiel_zugferd.py` baut daraus das Beispiel-PDF (nur nach Änderungen an der Rechnung nötig) |
 | `src/rueckruf-agent.html`, `assets/rueckruf-agent/` | Seite `/rueckruf-agent/`: drei Hörproben mit Nachricht an den Chef und Rechner |
+| `src/chef-report.html`, `assets/chef-report/` | Seite `/chef-report/`: drei Montagsseiten einer erfundenen Tischlerei mit Rechenweg und Rechner |
 | `src/impressum.html`, `src/datenschutz.html` | Rechtstexte |
 | `assets/` | `site.css`, `demo.js` (Beispiel-Dashboard), `favicon.svg` |
 | `tools/build.py` | erzeugt alle Seiten |
 
-Erzeugt werden: `index.html`, `bestell-agent/`, `e-rechnung/`, `rueckruf-agent/`, `wissen/` (Übersicht und je Artikel `wissen/<slug>/`), `impressum/`, `datenschutz/`, `404.html`, `feed.xml` (RSS), `sitemap.xml`, `robots.txt`. Diese Dateien nicht von Hand ändern, sondern die Quellen.
+Erzeugt werden: `index.html`, `bestell-agent/`, `e-rechnung/`, `rueckruf-agent/`, `chef-report/`, `wissen/` (Übersicht und je Artikel `wissen/<slug>/`), `impressum/`, `datenschutz/`, `404.html`, `feed.xml` (RSS), `sitemap.xml`, `robots.txt`. Diese Dateien nicht von Hand ändern, sondern die Quellen.
 
 ## Neuen Artikel veröffentlichen
 
@@ -49,6 +50,10 @@ Die Demo läuft vollständig im Browser und ruft keine KI auf. `daten.js` enthä
 ## Rückruf-Agent
 
 Drei vorab vertonte Gespräche (ElevenLabs, alle Stimmen computererzeugt), kein Telefonanschluss und keine KI auf der Seite. `daten.js` enthält Texte, Zeilenzeiten in Sekunden der MP3-Dateien und die Angaben der Nachricht; `ab` ist die Zeile, nach der eine Angabe erscheint. `rechnung.js` ist die Formel des Rechners, die Startwerte stehen in `app.js` unter `BASIS`. Wer einen Text ändert, muss neu vertonen und die Zeiten anpassen. Rufnummern nur aus dem Bereich für Film und Fernsehen (0171 39200 00 bis 99). Die Seite nutzt `bestell-agent/stil.css` mit, Änderungen dort auf beiden Seiten ansehen.
+
+## Chef-Report
+
+Zahlen und Sätze rechnet die Seite selbst aus, ohne KI. `daten.js` enthält vier Listen (Rechnungen, Konto, Aufträge, Stunden) und die drei Montage. `regeln.js` macht daraus Kennzahlen und Sätze, die Meldegrenzen stehen dort unter `SCHWELLE`, auch die Formel des Rechners liegt dort. `app.js` ist die Oberfläche mit den Rechenwegen, die Startwerte des Rechners stehen unter `BASIS`. Wer Listen ändert, prüft danach alle drei Montage: Der Text unter dem Datum (`unter`) ist von Hand geschrieben und muss zum Ergebnis passen. Der Ausdruck muss auf eine Seite passen. Die Seite nutzt `bestell-agent/stil.css` mit.
 
 ## Datenschutz
 
