@@ -15,11 +15,12 @@ Statische Seite ohne Datenbank, ohne Cookies, ohne Tracking und ohne Drittanbiet
 | `src/e-rechnung.html`, `assets/e-rechnung/` | Seite `/e-rechnung/`: Demo, Formate, Fristen. Die Demo liest `beispiel-xrechnung.xml`; `tools/beispiel_zugferd.py` baut daraus das Beispiel-PDF (nur nach Änderungen an der Rechnung nötig) |
 | `src/rueckruf-agent.html`, `assets/rueckruf-agent/` | Seite `/rueckruf-agent/`: drei Hörproben mit Nachricht an den Chef und Rechner |
 | `src/angebots-agent.html`, `assets/angebots-agent/` | Seite `/angebots-agent/`: Sprachnachricht wird zum Angebot, mit Preisliste und Rechner |
+| `src/chef-report.html`, `assets/chef-report/` | Seite `/chef-report/`: drei Montagsseiten einer erfundenen Tischlerei mit Rechenweg und Rechner |
 | `src/impressum.html`, `src/datenschutz.html` | Rechtstexte |
 | `assets/` | `site.css`, `demo.js` (Beispiel-Dashboard), `favicon.svg` |
 | `tools/build.py` | erzeugt alle Seiten |
 
-Erzeugt werden: `index.html`, `bestell-agent/`, `e-rechnung/`, `rueckruf-agent/`, `angebots-agent/`, `wissen/` (Übersicht und je Artikel `wissen/<slug>/`), `impressum/`, `datenschutz/`, `404.html`, `feed.xml` (RSS), `sitemap.xml`, `robots.txt`. Diese Dateien nicht von Hand ändern, sondern die Quellen.
+Erzeugt werden: `index.html`, `bestell-agent/`, `e-rechnung/`, `rueckruf-agent/`, `angebots-agent/`, `chef-report/`, `wissen/` (Übersicht und je Artikel `wissen/<slug>/`), `impressum/`, `datenschutz/`, `404.html`, `feed.xml` (RSS), `sitemap.xml`, `robots.txt`. Diese Dateien nicht von Hand ändern, sondern die Quellen.
 
 ## Neuen Artikel veröffentlichen
 
@@ -54,6 +55,10 @@ Drei vorab vertonte Gespräche (ElevenLabs, alle Stimmen computererzeugt), kein 
 ## Angebots-Agent
 
 Drei vorab vertonte Sprachnachrichten eines erfundenen Malerbetriebs, keine KI auf der Seite. `daten.js` enthält die Beispiel-Preisliste, die Texte mit Zeilenzeiten in Sekunden der MP3-Dateien, die Posten und die Rückfragen; `ab` ist die Zeile, nach der eine Angabe erscheint. `regeln.js` rechnet daraus das Angebot und enthält die Formel des Rechners, die Startwerte stehen in `app.js` unter `BASIS`. Wer einen Text ändert, muss neu vertonen und Zeiten und Wellenform anpassen. Die Seite nutzt `bestell-agent/stil.css` und `rueckruf-agent/stil.css` mit, Änderungen dort auf allen Seiten ansehen. Der Knopf „Drucken“ druckt nur das Angebot, die Regeln dafür stehen am Ende von `angebots-agent/stil.css`.
+
+## Chef-Report
+
+Zahlen und Sätze rechnet die Seite selbst aus, ohne KI. `daten.js` enthält vier Listen (Rechnungen, Konto, Aufträge, Stunden) und die drei Montage. `regeln.js` macht daraus Kennzahlen und Sätze, die Meldegrenzen stehen dort unter `SCHWELLE`, auch die Formel des Rechners liegt dort. `app.js` ist die Oberfläche mit den Rechenwegen, die Startwerte des Rechners stehen unter `BASIS`. Wer Listen ändert, prüft danach alle drei Montage: Der Text unter dem Datum (`unter`) ist von Hand geschrieben und muss zum Ergebnis passen. Der Ausdruck muss auf eine Seite passen. Die Seite nutzt `bestell-agent/stil.css` mit.
 
 ## Datenschutz
 
