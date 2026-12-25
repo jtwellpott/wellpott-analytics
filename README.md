@@ -12,11 +12,12 @@ Statische Seite ohne Datenbank, ohne Cookies, ohne Tracking und ohne Drittanbiet
 | `content/artikel/*.md` | Praxiswissen-Artikel, ein Artikel pro Datei |
 | `src/start.html` | Inhalt der Startseite; `{{WISSEN}}` wird durch die drei neuesten Artikel ersetzt |
 | `src/bestell-agent.html`, `assets/bestell-agent/` | Seite `/bestell-agent/`: Demo und Kosten-Nutzen-Rechner |
+| `src/e-rechnung.html`, `assets/e-rechnung/` | Seite `/e-rechnung/`: Demo, Formate, Fristen. Die Demo liest `beispiel-xrechnung.xml`; `tools/beispiel_zugferd.py` baut daraus das Beispiel-PDF (nur nach Änderungen an der Rechnung nötig) |
 | `src/impressum.html`, `src/datenschutz.html` | Rechtstexte |
 | `assets/` | `site.css`, `demo.js` (Beispiel-Dashboard), `favicon.svg` |
 | `tools/build.py` | erzeugt alle Seiten |
 
-Erzeugt werden: `index.html`, `bestell-agent/`, `wissen/` (Übersicht und je Artikel `wissen/<slug>/`), `impressum/`, `datenschutz/`, `404.html`, `feed.xml` (RSS), `sitemap.xml`, `robots.txt`. Diese Dateien nicht von Hand ändern, sondern die Quellen.
+Erzeugt werden: `index.html`, `bestell-agent/`, `e-rechnung/`, `wissen/` (Übersicht und je Artikel `wissen/<slug>/`), `impressum/`, `datenschutz/`, `404.html`, `feed.xml` (RSS), `sitemap.xml`, `robots.txt`. Diese Dateien nicht von Hand ändern, sondern die Quellen.
 
 ## Neuen Artikel veröffentlichen
 

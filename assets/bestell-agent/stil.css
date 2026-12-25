@@ -1,4 +1,4 @@
-/* Nur für /bestell-agent/. Farben und Schriften kommen aus site.css. */
+/* Für /bestell-agent/ und als Grundlage für /e-rechnung/. Farben und Schriften kommen aus site.css. */
 .ba{--frage:#fff3d6;--gut:#1d6b5d}
 .ba *{min-width:0}
 .ba.demo-teil{padding:36px 0 72px}
