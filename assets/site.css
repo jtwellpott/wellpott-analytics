@@ -190,7 +190,8 @@
   /* Fuß und Rechtliches */
   footer{padding:34px 0;color:var(--ink-3);font-size:14px;border-top:1px solid var(--linie)}
   footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  footer a{color:var(--ink-2);margin-left:18px}
+  footer .wrap span:last-child{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--ink-2)}
   .legal{padding:60px 0;border-top:1px solid var(--linie);font-size:15px;color:var(--ink-2);background:var(--nebel)}
   .legal h2{font-size:26px}
   .legal h3{font-size:17px;margin:26px 0 6px;color:var(--tiefsee)}
@@ -282,3 +283,18 @@
   .szene{margin:0 0 44px;position:relative;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(15,42,61,.7)}
   .szene img{display:block;width:100%;height:clamp(220px,32vw,380px);object-fit:cover;object-position:50% 35%}
   .szene figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 24px 18px;background:linear-gradient(0deg,rgba(15,42,61,.85),rgba(15,42,61,0));color:#fff;font-weight:600;font-size:16px}
+
+  /* ---------- Bestell-Agent auf der Startseite ---------- */
+  .agent{background:var(--tiefsee);color:#fff;padding:72px 0}
+  .agent .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+  .agent p{color:#c7d6e2;font-size:18px;margin:0 0 28px;max-width:52ch}
+  .agent .cta-row{margin:0}
+  .agent .btn.line{color:#fff;border-color:rgba(255,255,255,.4)}
+  .agent .btn.line:hover{border-color:#fff}
+  .agent figure{margin:0;position:relative;padding-bottom:84px}
+  .agent img{display:block;width:78%;height:330px;object-fit:cover;object-position:0 12%;border-radius:6px}
+  .agent figcaption{position:absolute;right:0;bottom:0;width:74%;background:#fff3d6;color:var(--tiefsee);border-radius:14px;padding:16px 18px;font-size:15.5px;line-height:1.45;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+  .agent figcaption strong{display:block;font-family:var(--display);font-size:18px;margin-bottom:4px}
+  .agent figcaption small{display:block;color:var(--ink-2);font-size:13.5px;margin-top:8px}
+  @media (max-width:900px){.agent .wrap{grid-template-columns:1fr;gap:36px}.agent figure{max-width:520px}}
+  @media (max-width:520px){.agent figure{padding-bottom:110px}.agent img{width:90%;height:270px}.agent figcaption{width:88%}}

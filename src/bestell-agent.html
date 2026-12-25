@@ -1,0 +1,67 @@
+<section class="ba flaeche demo-teil" id="demo" aria-label="Demo">
+  <div class="wrap">
+    <noscript><p class="meldung">Für die Demo und den Rechner muss JavaScript eingeschaltet sein.</p></noscript>
+    <div class="tisch">
+      <nav class="eingang" id="eingang" aria-label="Eingegangene Bestellungen"></nav>
+      <div class="beleg" id="beleg"></div>
+      <div class="auftrag" id="auftrag"></div>
+    </div>
+    <div class="imp">
+      <div><h2>Importdatei für die Warenwirtschaft</h2><p id="impstand" aria-live="polite"></p></div>
+      <div class="knoepfe"><button id="laden" class="haupt">CSV herunterladen</button><button id="kopie">Kopieren</button></div>
+      <pre id="csv" tabindex="0" aria-label="Inhalt der Importdatei"></pre>
+    </div>
+  </div>
+</section>
+
+<section class="ba">
+  <div class="wrap">
+    <h2>Was hier wirklich passiert</h2>
+    <div class="echt">
+      <div><h3>Echt</h3><ul>
+        <li>Die Prüfung auf Artikel, Einheiten, Preise, übliche Mengen, Lieferadresse und doppelte Bestellungen rechnet diese Seite selbst, nach festen Regeln und ohne KI.</li>
+        <li>Die Importdatei entsteht aus Ihren Entscheidungen und lässt sich in Excel öffnen.</li>
+        <li>Demo und Rechner laufen nur in Ihrem Browser. Was Sie hier eingeben, wird nicht übertragen.</li>
+      </ul></div>
+      <div><h3>Nur gezeigt</h3><ul>
+        <li>Das Lesen der Bestellungen. Im Einsatz übernimmt das eine KI, auf dieser Seite sind die Lese-Ergebnisse vorbereitet.</li>
+        <li>Der Posteingang. Er ist nachgestellt, es ist kein Mailkonto angeschlossen.</li>
+        <li>Die Übergabe. Es wird nichts in eine Warenwirtschaft geschrieben. Welche Spalten Ihre Software braucht, klären wir bei der Einrichtung.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="ba flaeche" id="rechner">
+  <div class="wrap">
+    <h2>Rechnet sich das bei Ihnen?</h2>
+    <p class="sub">Tragen Sie Ihre eigenen Werte ein. Bei wenigen Bestellungen am Tag lohnt es sich oft nicht, und auch das zeigt der Rechner.</p>
+    <div class="rechner">
+      <div>
+        <div class="vor" id="vor" role="group" aria-label="Beispiele"></div>
+        <div id="felder"></div>
+      </div>
+      <div>
+        <div class="gross" id="gross" aria-live="polite"></div>
+        <p class="urteil" id="urteil"></p>
+        <div class="weg3" id="weg3"></div>
+        <svg id="bild" role="img" aria-label="Aufgelaufenes Ergebnis über zwölf Monate"></svg>
+        <p class="fein">Gerechnet mit 21 Arbeitstagen im Monat. Gezählt wird frei werdende Arbeitszeit. Bares Geld wird daraus, wenn Überstunden, eine Aushilfe oder eine Neueinstellung wegfallen. Vermiedene Fehler sind nicht eingerechnet. Alle Startwerte sind Annahmen, die Preise sind Beispiele und kein Angebot. Zum Vergleich: Im deutschen Handel kostete eine Arbeitsstunde 2025 im Schnitt 37,20 € (<a href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/04/PD26_148_624.html" rel="noopener">Statistisches Bundesamt</a>).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ba" id="test">
+  <div class="wrap test">
+    <div>
+      <h2>Erst testen, dann entscheiden</h2>
+      <p>Der Agent ist neu und noch bei keinem Kunden im Einsatz. Wie gut er Ihre Bestellungen liest, weiß vorher niemand, auch ich nicht. Deshalb steht am Anfang ein Test mit Ihren eigenen Belegen.</p>
+    </div>
+    <ol>
+      <li><b>Sie wählen 50 alte Bestellungen aus</b><span>Auch die schwierigen. Dazu eine Artikelliste und eine Kundenliste. Den Umgang mit Ihren Daten regeln wir vorher schriftlich.</span></li>
+      <li><b>Der Agent liest alle 50</b><span>Ich vergleiche jede Position mit dem Auftrag, den Ihr Team damals angelegt hat.</span></li>
+      <li><b>Sie bekommen die Trefferquote</b><span>Mit jeder falsch gelesenen Position. Dann entscheiden Sie, ob es sich lohnt.</span></li>
+    </ol>
+  </div>
+</section>
