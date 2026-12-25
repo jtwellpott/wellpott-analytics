@@ -8,11 +8,12 @@ Quellen:
   content/artikel/*.md     Praxiswissen-Artikel (Kopfteil + Markdown, siehe README)
   src/start.html           Inhalt der Startseite ({{WISSEN}} = neueste Artikel)
   src/impressum.html       Impressum
+  src/bestell-agent.html   Bestell-Agent (Demo und Rechner)
   src/datenschutz.html     Datenschutzerklärung
-  assets/                  site.css, demo.js, favicon.svg
+  assets/                  site.css, demo.js, favicon.svg, bestell-agent/
 
 Ergebnis (im Hauptordner, weil GitHub Pages direkt aus main ausliefert):
-  index.html, wissen/, wissen/<slug>/, impressum/, datenschutz/, 404.html,
+  index.html, bestell-agent/, wissen/, wissen/<slug>/, impressum/, datenschutz/, 404.html,
   feed.xml, sitemap.xml, robots.txt
 """
 import json
@@ -21,6 +22,7 @@ import shutil
 from datetime import date
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = json.loads((ROOT / "content" / "site.json").read_text(encoding="utf-8"))
@@ -164,7 +166,7 @@ LOGO = ('<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rec
         '<rect x="20" y="6" width="5" height="20" rx="1" fill="#f2b33d"/></svg>')
 
 
-def seite(*, pfad, titel, beschreibung, inhalt, typ="website", jsonld=None, aktiv="", skripte=""):
+def seite(*, pfad, titel, beschreibung, inhalt, typ="website", jsonld=None, aktiv="", skripte="", stile=""):
     kanon = URL + pfad
     aktuell = ' aria-current="page"'
     nav = "".join(
@@ -198,7 +200,7 @@ def seite(*, pfad, titel, beschreibung, inhalt, typ="website", jsonld=None, akti
 <link rel="alternate" type="application/rss+xml" title="{e(SITE['name'])} – Praxiswissen" href="/feed.xml">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css?v={SITE['version']}">
-{ld}</head>
+{stile}{ld}</head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <header class="top">
@@ -218,7 +220,7 @@ def seite(*, pfad, titel, beschreibung, inhalt, typ="website", jsonld=None, akti
 <footer>
   <div class="wrap">
     <span>© {date.today().year} {e(SITE['name'])} · {e(SITE['ort'])}</span>
-    <span><a href="/wissen/">Praxiswissen</a><a href="/feed.xml">RSS</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></span>
+    <span><a href="/bestell-agent/">Bestell-Agent</a><a href="/wissen/">Praxiswissen</a><a href="/feed.xml">RSS</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></span>
   </div>
 </footer>
 {skripte}</body>
@@ -348,15 +350,17 @@ k.forEach(function(c){c.hidden=!!t&&c.getAttribute('data-thema')!==t;});});});})
                           "publisher": {"@id": URL + "/#unternehmen"}}])
 
 
-def cta():
+def cta(titel="Ihre Zahlen, auf einen Blick?",
+        text="Im kostenlosen Erstgespräch (15 Minuten) schauen wir gemeinsam, welche Auswertungen Ihnen am meisten bringen.",
+        betreff="Erstgespräch Dashboard"):
     k = SITE["kontakt"]
     return f"""<section class="eng">
   <div class="wrap">
     <div class="contact">
       <div>
-        <h2>Ihre Zahlen, auf einen Blick?</h2>
-        <p>Im kostenlosen Erstgespräch (15 Minuten) schauen wir gemeinsam, welche Auswertungen Ihnen am meisten bringen.</p>
-        <a class="btn" href="mailto:{e(k['email'])}?subject=Erstgespr%C3%A4ch%20Dashboard">Erstgespräch per E-Mail anfragen</a>
+        <h2>{e(titel)}</h2>
+        <p>{e(text)}</p>
+        <a class="btn" href="mailto:{e(k['email'])}?subject={quote(betreff)}">Erstgespräch per E-Mail anfragen</a>
       </div>
       <ul class="contact-list">
         <li><small>Telefon</small><a href="{e(k['telefon_link'])}">{e(k['telefon'])}</a></li>
@@ -412,6 +416,25 @@ def artikelseite(a, alle):
                  beschreibung=a["beschreibung"], inhalt=inhalt, typ="article", aktiv="/wissen/", jsonld=[ld])
 
 
+def agentseite():
+    ordner, v = "/assets/bestell-agent", SITE["version"]
+    inhalt = kopf("Bestellung rein, Auftrag raus",
+                  "Der Bestell-Agent liest PDF, Mail und Fax, vergleicht mit Ihren Stammdaten und fragt nur dort nach, wo etwas nicht passt. "
+                  "Probieren Sie es an fünf Bestellungen aus. Alle Firmen und Preise darin sind erfunden.",
+                  [("Start", "/"), ("Bestell-Agent", "/bestell-agent/")])
+    inhalt += "\n" + (ROOT / "src" / "bestell-agent.html").read_text(encoding="utf-8")
+    inhalt += cta("Passt das zu Ihren Bestellungen?",
+                  "Im kostenlosen Erstgespräch (15 Minuten) schauen wir, wie Ihre Bestellungen ankommen, "
+                  "welche Warenwirtschaft Sie nutzen und ob sich ein Test lohnt.",
+                  "Erstgespräch Bestell-Agent")
+    return seite(
+        pfad="/bestell-agent/", titel=f"Bestell-Agent: Bestellungen aus PDF, Mail und Fax erfassen – {SITE['name']}",
+        beschreibung="Demo zum Ausprobieren: Bestellungen aus PDF, Mail und Fax gegen Stammdaten prüfen und als Importdatei ausgeben. Mit Kosten-Nutzen-Rechner für Ihre eigenen Werte.",
+        inhalt=inhalt, aktiv="/bestell-agent/",
+        stile=f'<link rel="stylesheet" href="{ordner}/stil.css?v={v}">\n',
+        skripte="".join(f'<script src="{ordner}/{n}.js?v={v}" defer></script>\n' for n in ("daten", "regeln", "app")))
+
+
 def rechtsseite(slug, titel):
     text = (ROOT / "src" / f"{slug}.html").read_text(encoding="utf-8")
     inhalt = kopf(titel, krumen=[("Start", "/")]) + f"""
@@ -461,7 +484,7 @@ def feed(artikel):
 def sitemap(artikel):
     heute = date.today().isoformat()
     neuester = artikel[0]["datum"].isoformat() if artikel else heute
-    eintraege = [("/", heute), ("/wissen/", neuester), ("/impressum/", None), ("/datenschutz/", None)]
+    eintraege = [("/", heute), ("/bestell-agent/", None), ("/wissen/", neuester), ("/impressum/", None), ("/datenschutz/", None)]
     eintraege += [(f"/wissen/{a['slug']}/", a["datum"].isoformat()) for a in artikel]
     zeilen = "".join(
         f"\n  <url>\n    <loc>{URL}{p}</loc>" + (f"\n    <lastmod>{d}</lastmod>" if d else "") + "\n  </url>"
@@ -481,6 +504,7 @@ def main():
     if (ROOT / "wissen").exists():
         shutil.rmtree(ROOT / "wissen")
     schreibe("index.html", startseite(artikel))
+    schreibe("bestell-agent/index.html", agentseite())
     schreibe("wissen/index.html", wissen_index(artikel))
     for a in artikel:
         schreibe(f"wissen/{a['slug']}/index.html", artikelseite(a, artikel))
@@ -490,7 +514,7 @@ def main():
     schreibe("feed.xml", feed(artikel))
     schreibe("sitemap.xml", sitemap(artikel))
     schreibe("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n")
-    print(f"Fertig: Startseite, {len(artikel)} Artikel, Rechtstexte, Feed, Sitemap.")
+    print(f"Fertig: Startseite, Bestell-Agent, {len(artikel)} Artikel, Rechtstexte, Feed, Sitemap.")
 
 
 if __name__ == "__main__":

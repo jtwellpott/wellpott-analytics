@@ -1,0 +1,105 @@
+/* Nur für /bestell-agent/. Farben und Schriften kommen aus site.css. */
+.ba{--frage:#fff3d6;--gut:#1d6b5d}
+.ba *{min-width:0}
+.ba.demo-teil{padding:36px 0 72px}
+.ba :is(h2,h3){text-wrap:balance}
+#rechner,#test,#demo{scroll-margin-top:66px}
+.ba button{font:inherit;color:inherit;min-height:44px;padding:9px 16px;border-radius:10px;border:1.5px solid var(--linie);background:#fff;cursor:pointer;font-weight:600;font-size:16px;text-align:left}
+.ba button:hover{border-color:var(--weser)}
+.ba button.haupt{background:var(--kran);border-color:var(--kran);font-weight:700}
+.ba button:disabled,.ba button.haupt:disabled{background:transparent;border-color:var(--linie);color:var(--ink-2);cursor:default}
+.ba button.text{border-color:transparent;background:none;color:var(--weser);padding-inline:6px}
+
+/* Arbeitsplatz: Eingang, Beleg, Auftrag */
+.tisch{background:#fff;border:1px solid var(--linie);border-radius:18px;box-shadow:0 30px 60px -40px rgba(15,42,61,.55);display:grid;grid-template-columns:218px minmax(0,1fr) minmax(0,1.2fr);overflow:hidden;font-size:16px;line-height:1.5}
+.eingang{border-right:1px solid var(--linie);padding:12px 8px}
+.ba .eingang button{display:grid;width:100%;border-color:transparent;background:none;padding:10px 12px;margin-bottom:4px;font-weight:400;line-height:1.35}
+.eingang button b{font-size:15.5px}
+.eingang button span{font-size:14px;color:var(--ink-2)}
+.ba .eingang button:hover{background:var(--nebel)}
+.ba .eingang button[aria-current=true]{background:var(--watt);border-color:var(--weser)}
+.eingang button .st{font-weight:600;color:var(--tiefsee)}
+.eingang button .st.gut{color:var(--gut)}
+.eingang .st:not(.gut)::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--kran);margin-right:7px}
+.beleg{background:#d3e0e8;padding:18px}
+.papier{background:#fff;color:#1a2730;border-radius:3px;box-shadow:0 3px 12px rgba(11,28,41,.19);padding:24px 22px;min-height:420px;font-size:15px}
+.papier pre{white-space:pre-wrap;font:inherit;margin:0;overflow-wrap:anywhere}
+.papier .mk{border-bottom:1px solid #cfd9df;padding-bottom:12px;margin-bottom:16px;font-size:14px;color:#4b5f6c}
+.papier .bk{font:700 20px Georgia,serif}
+.papier h3{font:700 18px Georgia,serif;margin:26px 0 8px}
+.papier table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+.papier th{text-align:left;border-bottom:1.5px solid #1a2730;padding:5px 6px 5px 0;font-weight:600}
+.papier td{border-bottom:1px solid #d9e1e6;padding:7px 6px 7px 0;vertical-align:top}
+.papier :is(td,th):last-child{text-align:right;padding-right:0}
+.papier :is(td,th):nth-child(3){white-space:nowrap}
+.papier small{display:block;font-size:14px;color:#4b5f6c;margin-top:12px}
+.papier.bild{padding:0;min-height:0}
+.papier img{display:block;width:100%;height:auto;border-radius:3px}
+.auftrag{padding:18px 20px 20px;display:flex;flex-direction:column;gap:16px}
+.quelle{font-size:14.5px;color:var(--ink-2);border-bottom:1px solid var(--linie);padding-bottom:12px}
+.stand h2{font-size:25px;margin:0}
+.stand p{color:var(--ink-2);margin:4px 0 0;font-size:15px}
+.frage{background:var(--frage);border-radius:12px;padding:14px 16px}
+.frage h3{font-size:18px;line-height:1.2;margin:0}
+.frage p{font-size:15px;margin:4px 0 10px;overflow-wrap:anywhere}
+.frage div{display:flex;flex-wrap:wrap;gap:8px}
+.ba .frage button{font-size:15px}
+.ba .frage button[aria-pressed=true]{background:var(--gut);border-color:var(--gut);color:#fff}
+.frage.ok{background:none;border:1.5px solid var(--linie);padding:12px 15px}
+.pos{width:100%;border-collapse:collapse}
+.pos td{border-top:1px solid var(--linie);padding:9px 0;vertical-align:top}
+.pos tr:last-child td{border-bottom:1px solid var(--linie)}
+.pos td+td{text-align:right;padding-left:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pos small{display:block;font-size:14px;color:var(--ink-2)}
+.pos .weg{opacity:.6;text-decoration:line-through}
+.pos i{font-style:normal;background:var(--frage);border-radius:5px;padding:1px 7px;font-weight:600}
+.ab{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.ab b{font:700 22px var(--display);font-variant-numeric:tabular-nums}
+.meldung{background:var(--frage);border-radius:10px;padding:10px 14px;margin:0 0 16px}
+.imp{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:end}
+.imp h2{font-size:clamp(24px,2.8vw,30px);margin:0}
+.imp p{color:var(--ink-2);margin:6px 0 0}
+.knoepfe{display:flex;gap:10px;flex-wrap:wrap}
+.imp pre{grid-column:1/-1;margin:0;overflow-x:auto;background:var(--tiefsee);color:#dcebf4;border-radius:12px;padding:16px 18px;font:14px/1.65 ui-monospace,Menlo,Consolas,monospace;max-height:280px}
+
+.echt{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px;margin-top:22px}
+.echt h3{font-size:21px;margin:0}
+.echt ul{margin:10px 0 0;padding:0;list-style:none}
+.echt li{border-top:1px solid var(--linie);padding:11px 0;color:var(--ink-2)}
+
+/* Kosten-Nutzen-Rechner */
+.rechner{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px}
+.vor{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.feld{display:grid;grid-template-columns:1fr 108px;gap:2px 14px;align-items:center;margin-bottom:16px;line-height:1.4}
+.feld label{font-weight:600}
+.feld small{display:block;font-size:14px;color:var(--ink-2);font-weight:400}
+.feld input[type=number]{font:inherit;color:inherit;width:100%;min-height:44px;border:1.5px solid #b4c6d2;border-radius:9px;background:#fff;padding:6px 10px;text-align:right;font-weight:600}
+.feld input[type=range]{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--weser)}
+.gross{font:800 clamp(44px,7vw,72px)/1 var(--display);letter-spacing:-.035em;color:var(--gut);font-variant-numeric:tabular-nums}
+.gross.minus{color:#a8321f}
+.urteil{font-size:19px;margin:8px 0 0;max-width:46ch}
+.weg3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0 10px}
+.weg3 b{display:block;font:700 23px var(--display);font-variant-numeric:tabular-nums}
+.weg3 span{display:block;font-size:14.5px;line-height:1.4;color:var(--ink-2)}
+#bild{display:block;width:100%;height:250px;overflow:visible}
+#bild text{fill:var(--tiefsee);font:600 14px var(--text)}
+#bild .l{fill:var(--ink-2);font-weight:400}
+.fein{font-size:14.5px;color:var(--ink-2);margin:14px 0 0;max-width:72ch}
+
+.test{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 56px;align-items:start}
+.test p{color:var(--ink-2);margin:0}
+.test ol{margin:0;padding:0;list-style:none}
+.test li{border-top:1px solid var(--linie);padding:14px 0}
+.test li b{display:block;font-size:18px}
+.test li span{color:var(--ink-2)}
+
+@media(max-width:1080px){
+  .tisch{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+  .eingang{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--linie);display:flex;gap:6px;overflow-x:auto;padding:10px}
+  .ba .eingang button{flex:none;width:184px;margin:0}
+}
+@media(max-width:760px){
+  .tisch,.echt,.rechner,.test,.imp{grid-template-columns:minmax(0,1fr)}
+  .papier{min-height:0}.beleg{padding:14px}.auftrag{padding:18px 16px}
+}
+@media(max-width:420px){.weg3{gap:10px}.weg3 b{font-size:19px}.papier{padding:20px 16px}}

@@ -11,11 +11,12 @@ Statische Seite ohne Datenbank, ohne Cookies, ohne Tracking und ohne Drittanbiet
 | `content/site.json` | Name, Kontakt, Navigation, Versionsnummer für CSS/JS |
 | `content/artikel/*.md` | Praxiswissen-Artikel, ein Artikel pro Datei |
 | `src/start.html` | Inhalt der Startseite; `{{WISSEN}}` wird durch die drei neuesten Artikel ersetzt |
+| `src/bestell-agent.html`, `assets/bestell-agent/` | Seite `/bestell-agent/`: Demo und Kosten-Nutzen-Rechner |
 | `src/impressum.html`, `src/datenschutz.html` | Rechtstexte |
 | `assets/` | `site.css`, `demo.js` (Beispiel-Dashboard), `favicon.svg` |
 | `tools/build.py` | erzeugt alle Seiten |
 
-Erzeugt werden: `index.html`, `wissen/` (Übersicht und je Artikel `wissen/<slug>/`), `impressum/`, `datenschutz/`, `404.html`, `feed.xml` (RSS), `sitemap.xml`, `robots.txt`. Diese Dateien nicht von Hand ändern, sondern die Quellen.
+Erzeugt werden: `index.html`, `bestell-agent/`, `wissen/` (Übersicht und je Artikel `wissen/<slug>/`), `impressum/`, `datenschutz/`, `404.html`, `feed.xml` (RSS), `sitemap.xml`, `robots.txt`. Diese Dateien nicht von Hand ändern, sondern die Quellen.
 
 ## Neuen Artikel veröffentlichen
 
@@ -38,6 +39,10 @@ Erzeugt werden: `index.html`, `wissen/` (Übersicht und je Artikel `wissen/<slug
 5. Auf einem Zweig pushen, Pull Request ansehen, nach `main` mergen. GitHub Pages veröffentlicht automatisch (dauert ein bis zwei Minuten).
 
 Regeln für Inhalte: Sie-Form, Ich-Perspektive von John, konkret und ohne Werbesprech. Keine Kundennamen und keine Zahlen von Arbeitgebern oder Kunden. Jeder Artikel endet mit einem Hinweis auf ein passendes Angebot (Report-Check, Dashboard-Paket oder Erstgespräch). Veröffentlicht wird nur nach Johns Freigabe.
+
+## Bestell-Agent
+
+Die Demo läuft vollständig im Browser und ruft keine KI auf. `daten.js` enthält die erfundenen Bestellungen samt vorbereiteten Lese-Ergebnissen, `regeln.js` die Prüfregeln, den CSV-Export und die Formeln des Rechners, `app.js` die Oberfläche (dort stehen auch die Startwerte des Rechners unter `BASIS`). Neue Firmennamen vorher im Netz suchen, damit keine echte Firma getroffen wird. Nach Änderungen an CSS oder JS die `version` in `content/site.json` hochzählen, sonst sehen wiederkehrende Besucher die alte Fassung.
 
 ## Datenschutz
 

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bestell-Agent: Bestellungen aus PDF, Mail und Fax erfassen – Wellpott Analytics</title>
+<meta name="description" content="Demo zum Ausprobieren: Bestellungen aus PDF, Mail und Fax gegen Stammdaten prüfen und als Importdatei ausgeben. Mit Kosten-Nutzen-Rechner für Ihre eigenen Werte.">
+<meta name="theme-color" content="#0f2a3d">
+<link rel="canonical" href="https://wellpott-analytics.de/bestell-agent/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Wellpott Analytics">
+<meta property="og:title" content="Bestell-Agent: Bestellungen aus PDF, Mail und Fax erfassen – Wellpott Analytics">
+<meta property="og:description" content="Demo zum Ausprobieren: Bestellungen aus PDF, Mail und Fax gegen Stammdaten prüfen und als Importdatei ausgeben. Mit Kosten-Nutzen-Rechner für Ihre eigenen Werte.">
+<meta property="og:url" content="https://wellpott-analytics.de/bestell-agent/">
+<meta property="og:image" content="https://wellpott-analytics.de/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wellpott Analytics: Ihre Zahlen. Auf einen Blick. Porträt von John Wellpott.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Wellpott Analytics – Praxiswissen" href="/feed.xml">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=20261225-1">
+<link rel="stylesheet" href="/assets/bestell-agent/stil.css?v=20261225-1">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Wellpott Analytics – Startseite"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f2a3d"/><rect x="7" y="17" width="5" height="9" rx="1" fill="#2e8b7a"/><rect x="13.5" y="12" width="5" height="14" rx="1" fill="#4f9fd1"/><rect x="20" y="6" width="5" height="20" rx="1" fill="#f2b33d"/></svg>Wellpott Analytics</a>
+    <nav class="main" aria-label="Hauptnavigation">
+      <a href="/#leistungen">Leistungen</a><a href="/#preise">Preise</a><a href="/bestell-agent/" aria-current="page">Bestell-Agent</a><a href="/#ueber-mich">Über mich</a><a href="/wissen/">Praxiswissen</a>
+      <a class="btn small" href="/#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt">
+<div class="seitenkopf">
+  <div class="wrap">
+    <nav class="krumen" aria-label="Brotkrumen"><a href="/">Start</a> / <a href="/bestell-agent/">Bestell-Agent</a></nav>
+    <h1>Bestellung rein, Auftrag raus</h1>
+    <p class="sub">Der Bestell-Agent liest PDF, Mail und Fax, vergleicht mit Ihren Stammdaten und fragt nur dort nach, wo etwas nicht passt. Probieren Sie es an fünf Bestellungen aus. Alle Firmen und Preise darin sind erfunden.</p>
+  </div>
+</div>
+<section class="ba flaeche demo-teil" id="demo" aria-label="Demo">
+  <div class="wrap">
+    <noscript><p class="meldung">Für die Demo und den Rechner muss JavaScript eingeschaltet sein.</p></noscript>
+    <div class="tisch">
+      <nav class="eingang" id="eingang" aria-label="Eingegangene Bestellungen"></nav>
+      <div class="beleg" id="beleg"></div>
+      <div class="auftrag" id="auftrag"></div>
+    </div>
+    <div class="imp">
+      <div><h2>Importdatei für die Warenwirtschaft</h2><p id="impstand" aria-live="polite"></p></div>
+      <div class="knoepfe"><button id="laden" class="haupt">CSV herunterladen</button><button id="kopie">Kopieren</button></div>
+      <pre id="csv" tabindex="0" aria-label="Inhalt der Importdatei"></pre>
+    </div>
+  </div>
+</section>
+
+<section class="ba">
+  <div class="wrap">
+    <h2>Was hier wirklich passiert</h2>
+    <div class="echt">
+      <div><h3>Echt</h3><ul>
+        <li>Die Prüfung auf Artikel, Einheiten, Preise, übliche Mengen, Lieferadresse und doppelte Bestellungen rechnet diese Seite selbst, nach festen Regeln und ohne KI.</li>
+        <li>Die Importdatei entsteht aus Ihren Entscheidungen und lässt sich in Excel öffnen.</li>
+        <li>Demo und Rechner laufen nur in Ihrem Browser. Was Sie hier eingeben, wird nicht übertragen.</li>
+      </ul></div>
+      <div><h3>Nur gezeigt</h3><ul>
+        <li>Das Lesen der Bestellungen. Im Einsatz übernimmt das eine KI, auf dieser Seite sind die Lese-Ergebnisse vorbereitet.</li>
+        <li>Der Posteingang. Er ist nachgestellt, es ist kein Mailkonto angeschlossen.</li>
+        <li>Die Übergabe. Es wird nichts in eine Warenwirtschaft geschrieben. Welche Spalten Ihre Software braucht, klären wir bei der Einrichtung.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="ba flaeche" id="rechner">
+  <div class="wrap">
+    <h2>Rechnet sich das bei Ihnen?</h2>
+    <p class="sub">Tragen Sie Ihre eigenen Werte ein. Bei wenigen Bestellungen am Tag lohnt es sich oft nicht, und auch das zeigt der Rechner.</p>
+    <div class="rechner">
+      <div>
+        <div class="vor" id="vor" role="group" aria-label="Beispiele"></div>
+        <div id="felder"></div>
+      </div>
+      <div>
+        <div class="gross" id="gross" aria-live="polite"></div>
+        <p class="urteil" id="urteil"></p>
+        <div class="weg3" id="weg3"></div>
+        <svg id="bild" role="img" aria-label="Aufgelaufenes Ergebnis über zwölf Monate"></svg>
+        <p class="fein">Gerechnet mit 21 Arbeitstagen im Monat. Gezählt wird frei werdende Arbeitszeit. Bares Geld wird daraus, wenn Überstunden, eine Aushilfe oder eine Neueinstellung wegfallen. Vermiedene Fehler sind nicht eingerechnet. Alle Startwerte sind Annahmen, die Preise sind Beispiele und kein Angebot. Zum Vergleich: Im deutschen Handel kostete eine Arbeitsstunde 2025 im Schnitt 37,20 € (<a href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/04/PD26_148_624.html" rel="noopener">Statistisches Bundesamt</a>).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ba" id="test">
+  <div class="wrap test">
+    <div>
+      <h2>Erst testen, dann entscheiden</h2>
+      <p>Der Agent ist neu und noch bei keinem Kunden im Einsatz. Wie gut er Ihre Bestellungen liest, weiß vorher niemand, auch ich nicht. Deshalb steht am Anfang ein Test mit Ihren eigenen Belegen.</p>
+    </div>
+    <ol>
+      <li><b>Sie wählen 50 alte Bestellungen aus</b><span>Auch die schwierigen. Dazu eine Artikelliste und eine Kundenliste. Den Umgang mit Ihren Daten regeln wir vorher schriftlich.</span></li>
+      <li><b>Der Agent liest alle 50</b><span>Ich vergleiche jede Position mit dem Auftrag, den Ihr Team damals angelegt hat.</span></li>
+      <li><b>Sie bekommen die Trefferquote</b><span>Mit jeder falsch gelesenen Position. Dann entscheiden Sie, ob es sich lohnt.</span></li>
+    </ol>
+  </div>
+</section>
+<section class="eng">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>Passt das zu Ihren Bestellungen?</h2>
+        <p>Im kostenlosen Erstgespräch (15 Minuten) schauen wir, wie Ihre Bestellungen ankommen, welche Warenwirtschaft Sie nutzen und ob sich ein Test lohnt.</p>
+        <a class="btn" href="mailto:kontakt@wellpott-analytics.de?subject=Erstgespr%C3%A4ch%20Bestell-Agent">Erstgespräch per E-Mail anfragen</a>
+      </div>
+      <ul class="contact-list">
+        <li><small>Telefon</small><a href="tel:+4915162869583">+49 1516 2869583</a></li>
+        <li><small>E-Mail</small><a href="mailto:kontakt@wellpott-analytics.de">kontakt@wellpott-analytics.de</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Wellpott Analytics · Stuhr bei Bremen</span>
+    <span><a href="/bestell-agent/">Bestell-Agent</a><a href="/wissen/">Praxiswissen</a><a href="/feed.xml">RSS</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></span>
+  </div>
+</footer>
+<script src="/assets/bestell-agent/daten.js?v=20261225-1" defer></script>
+<script src="/assets/bestell-agent/regeln.js?v=20261225-1" defer></script>
+<script src="/assets/bestell-agent/app.js?v=20261225-1" defer></script>
+</body>
+</html>
