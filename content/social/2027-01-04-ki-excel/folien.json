@@ -883,6 +883,44 @@
      ""
     ]
    ]
+  },
+  {
+   "datei": "di-instagram-story",
+   "format": "story",
+   "marke": "wellpott",
+   "folien": [
+    {
+     "typ": "rechnung",
+     "h2": "Was kostet dich Suchen und Korrigieren?",
+     "zeilen": [
+      [
+       "2 Std. pro Woche × 50&nbsp;€",
+       "100&nbsp;€",
+       "kosten"
+      ],
+      [
+       "Im Monat",
+       "430&nbsp;€",
+       "ergebnis"
+      ]
+     ],
+     "fazit": "Saubere Listen sind die Voraussetzung, damit ein Agent deine Bestellungen liest. <b>Demo: Link unten.</b>",
+     "annahmen": "Annahmen: 2 Stunden pro Woche, 50&nbsp;€ pro Stunde, 4,3 Wochen im Monat."
+    }
+   ]
+  },
+  {
+   "datei": "do-instagram-story",
+   "format": "story",
+   "marke": "wellpott",
+   "folien": [
+    {
+     "typ": "titel",
+     "kicker": "Seit 1. Januar",
+     "h1": "E-Rechnung: Pflicht ab 800.000&nbsp;€ Umsatz",
+     "unter": "Wie sie aussieht und was sie spart, zeigt die Demo. Link unten."
+    }
+   ]
   }
  ]
 }

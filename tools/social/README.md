@@ -2,7 +2,8 @@
 
 `node tools/social/render.mjs content/social/<woche>` liest `<woche>/folien.json` und schreibt die Folien in denselben Ordner:
 Instagram als JPEG (1080 × 1350, `<datei>-01.jpg` …), LinkedIn als PDF (`<datei>.pdf`, eine Folie pro Seite),
-Reels als MP4 (1080 × 1920, 30 Bilder/s, `<datei>.mp4` plus Titelbild `<datei>-titelbild.jpg`).
+Reels als MP4 (1080 × 1920, 30 Bilder/s, `<datei>.mp4` plus Titelbild `<datei>-titelbild.jpg`),
+Stories (`"format": "story"`) als JPEG im Hochformat (1080 × 1920, `<datei>-01.jpg`). Bei Stories bleibt oben Platz für die Profilzeile und unten ein großer freier Bereich für den Link-Sticker; Balken der Titelfolie entfallen.
 Mit Decknamen als weiteren Argumenten entstehen nur diese Decks: `node tools/social/render.mjs content/social/<woche> mo-instagram-reel`.
 Läuft Text über den Rand oder in die Fußzeile, bricht das Skript mit einer Meldung ab: Text kürzen oder auf zwei Folien aufteilen.
 Die Bilder danach trotzdem ansehen, die Prüfung findet nicht alles (zum Beispiel Text über einem Gesicht).
@@ -87,6 +88,7 @@ Sonntags nach dem Artikel-Lauf der Website entstehen die Posts für Montag bis F
    - Mo 18:30 Instagram-Reel zum Wochenthema, 6 bis 8 Folien, 45 bis 60 Sekunden, Du-Form, mit Stimme: Alltagsproblem, Lösung, was es bringt (mit Beispielrechnung), Schluss „Demo ausprobieren, Link im Profil“
    - Di 7:45 LinkedIn zur Umsetzung: wie so etwas funktioniert, wie man es kosteneffizient umsetzt, kaufen oder einrichten lassen, wie man vorher mit alten Fällen testet. Sachlicher Text plus PDF-Karussell (`marke: person`, förmlich, ohne Ansprache, ohne Angebot) oder nur Text
    - Mi 18:30 Instagram-Reel „Die Rechnung“, 2 bis 3 Folien (Folientyp `rechnung`), 15 bis 25 Sekunden, mit Stimme: eine Beispielrechnung samt Opportunitätskosten
+   - Di und Do 12:15 Instagram-Story mit Link-Sticker zur Demo des Wochenthemas (John, 26.12.2026): eine Folie (`format: story`), meist `rechnung` mit der Beispielrechnung der Woche oder `titel` mit einer Frage oder Frist, Text endet mit „Link unten.“ In Buffer: Bild als Asset, `metadata.instagram = {type: "story", shouldShareToFeed: false, link: "https://wellpott-analytics.de/<demo>/"}`. Stories verschwinden nach 24 Stunden, sie holen Leute, die schon folgen, auf die Demo-Seite
    - Fr 18:30 Instagram-Reel mit Selbsttest („Lohnt sich das bei dir?“, Folientyp `checkliste`) oder Mythos/Fakt, 2 bis 3 Folien, 20 bis 35 Sekunden, mit Stimme, Schluss „Mit deinen eigenen Fällen testen“
    - Die Folien eines Reels stehen in einem eigenen Deck (`format: jpg`, wird mitgerendert und dient als Vorlage); das Reel-Deck verweist mit `wie` darauf.
 3. **Sprechtexte vertonen** (siehe „Reels“), dann **rendern**, alle Bilder und einige Standbilder aus den Reels ansehen, Befunde beheben.
