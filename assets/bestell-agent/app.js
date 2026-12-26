@@ -21,7 +21,7 @@
     { id: "preis", name: "Agent pro Monat (€)", tipp: "Beispielwert, kein Angebot", min: 0, max: 10000 },
     { id: "setup", name: "Einrichtung einmalig (€)", tipp: "Beispielwert, kein Angebot", min: 0, max: 100000 },
   ];
-  const BASIS = { anzahl: 30, minuten: 5, anteil: 70, lohn: 35, preis: 490, setup: 2900 };
+  const BASIS = { anzahl: 30, minuten: 5, anteil: 70, lohn: 35, preis: 490, setup: 1500 };
   const BEISPIELE = [["10 am Tag", 10], ["30 am Tag", 30], ["60 am Tag", 60]];
 
   const z = { auf: "rensing", wahl: {}, frei: { spanholt: true }, rechner: { ...BASIS } };
