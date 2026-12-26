@@ -24,8 +24,8 @@
   /* Kopf */
   header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--linie)}
   header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
-  .logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;letter-spacing:-.01em;color:var(--tiefsee);text-decoration:none;font-size:18px}
-  .logo svg{display:block}
+  .logo{flex:none}
+  .logo img{display:block;width:162px;height:42px}
   nav.main{display:flex;gap:26px;align-items:center}
   nav.main a{color:var(--ink-2);text-decoration:none;font-size:15px}
   nav.main a:hover{color:var(--tiefsee)}
@@ -259,8 +259,7 @@
   .rechtliches h3{font-size:18px;margin:28px 0 6px;color:var(--tiefsee)}
   .rechtliches p{margin:0 0 10px}
   @media print{header.top,footer,.contact,.toc{display:none}}
-  .logo{white-space:nowrap}
-  @media (max-width:420px){.logo{font-size:16px;gap:8px}.logo svg{width:28px;height:28px}nav.main{gap:12px}nav.main a{font-size:14px}.btn.small{padding:8px 12px}}
+  @media (max-width:420px){.logo img{width:147px;height:38px}nav.main{gap:12px}nav.main a{font-size:14px}.btn.small{padding:8px 12px}}
   header.top .wrap{gap:12px}
   @media (max-width:420px){nav.main a[href="/wissen/"]{font-size:0}nav.main a[href="/wissen/"]::after{content:"Wissen";font-size:14px}}
 

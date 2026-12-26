@@ -21,7 +21,8 @@ const here = path.dirname(new URL(import.meta.url).pathname);
 const bild = (datei) => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(here, datei)).toString('base64');
 const foto = bild('john-wellpott-800.jpg');
 
-const logo = (s = 44) => `<svg width="${s}" height="${s}" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f2a3d"/><rect x="7" y="17" width="5" height="9" rx="1" fill="#2e8b7a"/><rect x="13.5" y="12" width="5" height="14" rx="1" fill="#4f9fd1"/><rect x="20" y="6" width="5" height="20" rx="1" fill="#f2b33d"/></svg>`;
+const zeichen = fs.readFileSync(path.join(here, '../../assets/favicon.svg'), 'utf8');
+const logo = (s = 48) => zeichen.replace(/ width="\d+" height="\d+">/, ` width="${s}" height="${s}">`);
 
 const CSS = `
 :root{--tiefsee:#0f2a3d;--weser:#1f5f8b;--weser-hell:#4f9fd1;--kran:#f2b33d;--kran-dunkel:#d9971c;--seegras:#2e8b7a;--watt:#eaf1f5;--nebel:#f6f9fb;--linie:#d6e1e9;--ink-2:#3c5466;--ink-3:#6a8090}
@@ -36,7 +37,6 @@ body{font-family:Inter,sans-serif;color:var(--tiefsee);-webkit-font-smoothing:an
 .kopf .marke img{width:44px;height:44px;border-radius:50%;object-fit:cover}
 .kopf .zahl{font-family:Inter;font-weight:500;font-size:26px;color:var(--ink-3)}
 .dark .kopf .zahl{color:#9fb3c2}
-.dark .kopf svg rect:first-child{fill:#1f3b52}
 .fuss{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-size:26px;color:var(--ink-3);font-weight:500;position:relative}
 .dark .fuss{color:#9fb3c2}
 .gelb .fuss{color:var(--tiefsee)}

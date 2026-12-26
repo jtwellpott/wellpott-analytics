@@ -18,7 +18,8 @@ Statische Seite ohne Datenbank, ohne Cookies, ohne Tracking und ohne Drittanbiet
 | `src/angebots-agent.html`, `assets/angebots-agent/` | Seite `/angebots-agent/`: Sprachnachricht wird zum Angebot, mit Preisliste und Rechner |
 | `src/chef-report.html`, `assets/chef-report/` | Seite `/chef-report/`: drei Montagsseiten einer erfundenen Tischlerei mit Rechenweg und Rechner |
 | `src/impressum.html`, `src/datenschutz.html` | Rechtstexte |
-| `assets/` | `site.css`, `demo.js` (Beispiel-Dashboard), `favicon.svg` |
+| `assets/logo/`, `assets/icons/`, `assets/favicon.svg`, `favicon.ico`, `site.webmanifest` | Logo und Icons, siehe „Logo“ |
+| `assets/` | `site.css`, `demo.js` (Beispiel-Dashboard) |
 | `tools/build.py` | erzeugt alle Seiten |
 
 Erzeugt werden: `index.html`, `bestell-agent/`, `e-rechnung/`, `rueckruf-agent/`, `angebots-agent/`, `chef-report/`, `dashboards/`, `wissen/` (Übersicht und je Artikel `wissen/<slug>/`), `impressum/`, `datenschutz/`, `404.html`, `feed.xml` (RSS), `sitemap.xml`, `robots.txt`. Diese Dateien nicht von Hand ändern, sondern die Quellen.
@@ -26,6 +27,14 @@ Erzeugt werden: `index.html`, `bestell-agent/`, `e-rechnung/`, `rueckruf-agent/`
 ## Die fünf Themen
 
 Anrufe, Angebote, Bestellungen, Rechnungen und Zahlen haben je eine Farbe (`.t-…` in `site.css`), ein Zeichen und einen Gegenstand (`THEMEN` in `tools/build.py`). Startseite, Themenleiste und Unterseiten benutzen dieselben Angaben. Preise stehen auf der Startseite nur als „Einrichtung ab …“, Monatspreise nicht.
+
+## Logo
+
+Das W ist der Rumpf eines Frachters („Pott“), die drei Säulen darauf sind Ladung und Diagramm zugleich. Farben: Rumpf Tiefsee `#0f2a3d` (auf dunklem Grund weiß), Säulen Seegras `#2e8b7a`, Weser hell `#4f9fd1`, Kran `#f2b33d`. Der Schriftzug ist Outfit (OFL), in Pfade umgewandelt.
+
+- `assets/logo/wellpott-analytics.svg` für hellen, `wellpott-analytics-auf-dunkel.svg` für dunklen Grund, `zeichen.svg` ohne Schrift, `kachel.svg` als Quadrat.
+- `assets/favicon.svg` ist eine eigene Fassung für kleine Größen. Der Social-Renderer benutzt sie ebenfalls.
+- Nach einer Änderung am Logo die `version` in `content/site.json` erhöhen, sonst zeigen Browser das alte.
 
 ## Neuen Artikel veröffentlichen
 
