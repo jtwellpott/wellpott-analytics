@@ -92,7 +92,7 @@
     { id: "monat", name: "Agent pro Monat (€)", tipp: "Telefondienst und Betreuung, Beispielwert", min: 0, max: 10000 },
     { id: "setup", name: "Einrichtung einmalig (€)", tipp: "Beispielwert, kein Angebot", min: 0, max: 100000 },
   ];
-  const BASIS = { anrufe: 8, neu: 25, gewinn: 10, ertrag: 250, monat: 100, setup: 300 };
+  const BASIS = { anrufe: 8, neu: 25, gewinn: 10, ertrag: 250, monat: 100, setup: 490 };
   const BEISPIELE = [["3 pro Woche", 3], ["8 pro Woche", 8], ["20 pro Woche", 20]];
   let werte = { ...BASIS };
 

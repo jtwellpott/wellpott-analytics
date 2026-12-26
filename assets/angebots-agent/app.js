@@ -238,7 +238,7 @@
     { id: "monat", name: "Agent pro Monat (€)", tipp: "Beispielwert, kein Angebot", min: 0, max: 10000 },
     { id: "setup", name: "Einrichtung einmalig (€)", tipp: "Preisliste und Textbausteine, Beispielwert", min: 0, max: 100000 },
   ];
-  const BASIS = { angebote: 5, heute: 45, kuenftig: 15, stunde: 50, monat: 80, setup: 600 };
+  const BASIS = { angebote: 5, heute: 45, kuenftig: 15, stunde: 50, monat: 80, setup: 890 };
   const BEISPIELE = [["1 pro Woche", 1], ["5 pro Woche", 5], ["12 pro Woche", 12]];
   let werte = { ...BASIS };
 
