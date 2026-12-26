@@ -15,7 +15,7 @@ Quellen:
   src/chef-report.html     Chef-Report (Demo und Rechner)
   src/dashboards.html      Power-BI-Dashboards (Leistungen, Beispiel, Pakete)
   src/datenschutz.html     Datenschutzerklärung
-  assets/                  site.css, demo.js, favicon.svg, ein Ordner je Demo
+  assets/                  site.css, demo.js, favicon.svg, logo/, icons/, ein Ordner je Demo
 
 Ergebnis (im Hauptordner, weil GitHub Pages direkt aus main ausliefert):
   index.html, ein Ordner je Demo, dashboards/, wissen/, wissen/<slug>/, impressum/, datenschutz/, 404.html,
@@ -166,9 +166,8 @@ def lade_artikel():
 
 # ---------------------------------------------------------------- Seitenrahmen
 
-LOGO = ('<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f2a3d"/>'
-        '<rect x="7" y="17" width="5" height="9" rx="1" fill="#2e8b7a"/><rect x="13.5" y="12" width="5" height="14" rx="1" fill="#4f9fd1"/>'
-        '<rect x="20" y="6" width="5" height="20" rx="1" fill="#f2b33d"/></svg>')
+# Logo und Icons: assets/logo/, assets/icons/, assets/favicon.svg, /favicon.ico (Herkunft: README, Abschnitt „Logo“)
+LOGO = f'<img src="/assets/logo/wellpott-analytics.svg?v={SITE["version"]}" width="162" height="42" alt="">'
 
 
 def seite(*, pfad, titel, beschreibung, inhalt, typ="website", jsonld=None, aktiv="", skripte="", stile=""):
@@ -197,20 +196,23 @@ def seite(*, pfad, titel, beschreibung, inhalt, typ="website", jsonld=None, akti
 <meta property="og:title" content="{e(titel)}">
 <meta property="og:description" content="{e(beschreibung)}">
 <meta property="og:url" content="{e(kanon)}">
-<meta property="og:image" content="{URL}/assets/og.jpg">
+<meta property="og:image" content="{URL}/assets/og.jpg?v={SITE['version']}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Wellpott Analytics: KI, die Ihrem Büro Arbeit abnimmt. Porträt von John Wellpott.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="{e(SITE['name'])} – Praxiswissen" href="/feed.xml">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico?v={SITE['version']}" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg?v={SITE['version']}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v={SITE['version']}">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/site.css?v={SITE['version']}">
 {stile}{ld}</head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="{e(SITE['name'])} – Startseite">{LOGO}{e(SITE['name'])}</a>
+    <a class="logo" href="/" aria-label="{e(SITE['name'])} – Startseite">{LOGO}</a>
     <nav class="main" aria-label="Hauptnavigation">
       {nav}
       <a class="btn small" href="/#kontakt">Kontakt</a>
@@ -242,6 +244,7 @@ def unternehmen_ld():
         "@id": URL + "/#unternehmen",
         "name": SITE["name"],
         "url": URL + "/",
+        "logo": URL + "/assets/icons/icon-512.png",
         "description": "KI-Helfer für Anrufe, Angebote und Bestellungen, dazu E-Rechnung und Berichte für kleine und mittlere Betriebe.",
         "founder": {"@type": "Person", "name": SITE["autor"]},
         "email": k["email"],
