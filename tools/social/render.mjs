@@ -22,7 +22,7 @@ const bild = (datei) => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(he
 const foto = bild('john-wellpott-800.jpg');
 
 const zeichen = fs.readFileSync(path.join(here, '../../assets/favicon.svg'), 'utf8');
-const logo = (s = 48) => zeichen.replace(/ width="\d+" height="\d+">/, ` width="${s}" height="${s}">`);
+const logo = (s = 44) => zeichen.replace(/ width="\d+" height="\d+">/, ` width="${s}" height="${s}">`);
 
 const CSS = `
 :root{--tiefsee:#0f2a3d;--weser:#1f5f8b;--weser-hell:#4f9fd1;--kran:#f2b33d;--kran-dunkel:#d9971c;--seegras:#2e8b7a;--watt:#eaf1f5;--nebel:#f6f9fb;--linie:#d6e1e9;--ink-2:#3c5466;--ink-3:#6a8090}
