@@ -1,0 +1,119 @@
+{
+ "decks": [
+  {
+   "datei": "mo-instagram-reel",
+   "format": "reel",
+   "marke": "wellpott",
+   "ton": "mo-instagram-reel-sprecher.mp3",
+   "tempo": 1.0,
+   "folien": [
+    {
+     "typ": "titel",
+     "kicker": "Die Rechnung",
+     "h1": "Eine Stunde am Tag kostet dich 1.200&nbsp;€ im Monat",
+     "unter": "Rechnen wir nach."
+    },
+    {
+     "typ": "rechnung",
+     "h2": "Die Stunde, die jeden Tag liegen bleibt",
+     "zeilen": [
+      ["1 Stunde pro Arbeitstag", "20 Std."],
+      ["× 60&nbsp;€ pro Stunde", "1.200&nbsp;€", "kosten"],
+      ["Aufs Jahr", "14.400&nbsp;€", "ergebnis"]
+     ],
+     "fazit": "Angebote am Abend, Bestellungen abtippen, Zahlen suchen: <b>Welche Stunde ist es bei dir?</b>",
+     "annahmen": "Annahmen: 20 Arbeitstage im Monat, 60&nbsp;€ pro Stunde für deine Zeit oder die einer Fachkraft."
+    },
+    {
+     "typ": "schluss",
+     "h2": "Erst rechnen, dann automatisieren.",
+     "ruf": "Rechner und Demos: Link im Profil."
+    }
+   ],
+   "sprechtext": [
+    [
+     "Eine Stunde am Tag kostet dich zwölfhundert Euro im Monat. Rechnen wir nach."
+    ],
+    [
+     "Nimm eine Stunde, die jeden Tag liegen bleibt.",
+     "Eine Stunde pro Arbeitstag sind rund zwanzig Stunden im Monat.",
+     "Bei sechzig Euro pro Stunde sind das zwölfhundert Euro.",
+     "Aufs Jahr gerechnet vierzehntausendvierhundert Euro.",
+     "Angebote am Abend, Bestellungen abtippen, Zahlen suchen. Welche Stunde ist es bei dir?"
+    ],
+    [
+     "Erst rechnen, dann automatisieren.",
+     "Rechner und Demos findest du über den Link im Profil.",
+     ""
+    ]
+   ]
+  },
+  {
+   "datei": "mi-instagram-reel",
+   "format": "reel",
+   "marke": "wellpott",
+   "ton": "mi-instagram-reel-sprecher.mp3",
+   "tempo": 1.0,
+   "folien": [
+    {
+     "typ": "titel",
+     "kicker": "Ab 1. Januar 2027",
+     "h1": "Das PDF per Mail reicht als Rechnung nicht mehr",
+     "unter": "Für viele Betriebe, bei Rechnungen an andere Firmen."
+    },
+    {
+     "typ": "liste",
+     "kicker": "E-Rechnung",
+     "h2": "Wer muss wann?",
+     "punkte": [
+      {"etikett": "2025", "t": "Empfangen", "u": "jeder Betrieb, schon heute"},
+      {"etikett": "2027", "t": "Verschicken", "u": "bei mehr als 800.000&nbsp;€ Umsatz im Vorjahr"},
+      {"etikett": "2028", "t": "Verschicken", "u": "fast alle, außer Kleinunternehmer und Beträge bis 250&nbsp;€"}
+     ],
+     "tipp": "Ein PDF zählt dann als sonstige Rechnung und <b>reicht nicht mehr.</b>"
+    },
+    {
+     "typ": "rechnung",
+     "h2": "Lohnt sich das Einrichten?",
+     "zeilen": [
+      ["Einrichtung", "ab 390&nbsp;€", "kosten"],
+      ["40 Eingangsrechnungen einlesen statt abtippen", "2,7 Std."],
+      ["× 45&nbsp;€ pro Stunde", "120&nbsp;€/Monat"],
+      ["Bezahlt nach", "gut 3 Monaten", "ergebnis"]
+     ],
+     "annahmen": "Annahmen: 40 Eingangsrechnungen im Monat, je 4 Minuten Abtippen gespart, 45&nbsp;€ pro Stunde."
+    },
+    {
+     "typ": "schluss",
+     "h2": "Betrifft dich das?",
+     "ruf": "Die Demo zeigt in vier Schritten, was eine E-Rechnung ist. Link im Profil."
+    }
+   ],
+   "sprechtext": [
+    [
+     "Ab dem ersten Januar reicht für viele Betriebe das PDF per Mail als Rechnung nicht mehr."
+    ],
+    [
+     "Wer muss wann?",
+     "",
+     "Empfangen muss jeder Betrieb schon seit zweitausendfünfundzwanzig.",
+     "Ab dem ersten Januar verschickt E-Rechnungen, wer im Vorjahr mehr als achthunderttausend Euro Umsatz hatte.",
+     "Ab zweitausendachtundzwanzig fast alle.",
+     "Ein PDF reicht dann nicht mehr."
+    ],
+    [
+     "Lohnt sich das Einrichten?",
+     "Die Einrichtung kostet ab dreihundertneunzig Euro.",
+     "Dafür liest du vierzig Eingangsrechnungen im Monat ein, statt sie abzutippen. Das spart fast drei Stunden.",
+     "Bei fünfundvierzig Euro pro Stunde sind das rund hundertzwanzig Euro im Monat.",
+     "Nach gut drei Monaten ist es bezahlt."
+    ],
+    [
+     "Betrifft dich das?",
+     "Die Demo zeigt in vier Schritten, was eine E-Rechnung ist. Link im Profil.",
+     ""
+    ]
+   ]
+  }
+ ]
+}

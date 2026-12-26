@@ -139,6 +139,10 @@ code{font-family:'JetBrains Mono';font-size:.9em;background:var(--watt);padding:
 .reel td{padding:12px 10px}
 .reel .tipp{margin-top:28px;font-size:38px;padding:28px 32px}
 .reel.schluss h2{margin-top:110px}
+/* Story: oben Platz für Profilzeile, unten frei für den Link-Sticker */
+.s.reel.story{padding:250px 84px 760px 84px}
+.story .titelblock{margin-top:40px}
+.story .balken{display:none}
 .s.foto.reel{padding:0}
 .s.foto.reel .bild{height:1340px}
 .s.foto.reel .verlauf{top:760px;height:1160px;background:linear-gradient(to bottom,rgba(15,42,61,0) 0%,rgba(15,42,61,.92) 40%,#0f2a3d 55%)}
@@ -179,8 +183,8 @@ const tabelle = ({ spalten, zeilen }) => {
 };
 
 const render = (f, ctx) => {
-  const { i, n, weiter, marke, reel } = ctx;
-  const R = reel ? ' reel' : '';
+  const { i, n, weiter, marke, reel, story } = ctx;
+  const R = reel ? (story ? ' reel story' : ' reel') : '';
   const kopf = `<div class="kopf"><div class="marke">${marke.kopf()}</div>${n > 1 && !reel ? `<span class="zahl">${i} / ${n}</span>` : ''}</div>`;
   const fuss = (w = weiter) => `<div class="fuss"><span>${marke.fuss}</span>${w ? `<span class="weiter">${w} ${pfeil}</span>` : ''}</div>`;
   const kopfMitNr = (nr, h2, stil = '') => `<div class="fehlerkopf" data-auf>${nr ? `<div class="nr">${nr}</div>` : ''}<h2${stil}>${h2}</h2></div>`;
@@ -523,18 +527,21 @@ for (const deck of plan.decks) {
   const n = folien.length;
   const pdf = deck.format === 'pdf';
   const reel = deck.format === 'reel';
-  const html = folien.map((f, k) => render(f, { i: k + 1, n, marke, reel, weiter: k < n - 1 && !reel ? (pdf ? 'Weiter' : 'Wischen') : '' }));
+  // Story: Hochformat wie ein Reel, aber je Folie ein Standbild (JPEG 1080×1920)
+  const story = deck.format === 'story';
+  const html = folien.map((f, k) => render(f, { i: k + 1, n, marke, reel: reel || story, story, weiter: k < n - 1 && !reel && !story ? (pdf ? 'Weiter' : 'Wischen') : '' }));
   if (reel) {
     const vorher = fehler;
     for (const [k, h] of html.entries()) await laden(h, `${deck.datei} Folie ${k + 1}`, 1920);
     if (fehler === vorher) erzeugt.push(...await reelBauen(deck, folien, marke, html));
     continue;
   }
+  const hoehe = story ? 1920 : 1350;
   for (const [k, h] of html.entries()) {
-    await laden(h, `${deck.datei} Folie ${k + 1}`);
+    await laden(h, `${deck.datei} Folie ${k + 1}`, hoehe);
     if (!pdf) {
       const f = path.join(OUT, `${deck.datei}-${String(k + 1).padStart(2, '0')}.jpg`);
-      await p.screenshot({ path: f, type: 'jpeg', quality: 90, clip: { x: 0, y: 0, width: 1080, height: 1350 } });
+      await p.screenshot({ path: f, type: 'jpeg', quality: 90, clip: { x: 0, y: 0, width: 1080, height: hoehe } });
       erzeugt.push(f);
     }
   }
