@@ -14,6 +14,7 @@ Quellen:
   src/angebots-agent.html  Angebots-Agent (Sprachnachricht, Angebot und Rechner)
   src/chef-report.html     Chef-Report (Demo und Rechner)
   src/dashboards.html      Power-BI-Dashboards (Leistungen, Beispiel, Pakete)
+  src/fuer-haendler.html   Zielgruppen-Seite für Händler im Raum Bremen
   src/datenschutz.html     Datenschutzerklärung
   assets/                  site.css, demo.js, favicon.svg, logo/, icons/, ein Ordner je Demo
 
@@ -228,7 +229,7 @@ def seite(*, pfad, titel, beschreibung, inhalt, typ="website", jsonld=None, akti
 <footer>
   <div class="wrap">
     <span>© {date.today().year} {e(SITE['name'])} · {e(SITE['ort'])}</span>
-    <span><a href="/bestell-agent/">Bestell-Agent</a><a href="/e-rechnung/">E-Rechnung</a><a href="/rueckruf-agent/">Rückruf-Agent</a><a href="/angebots-agent/">Angebots-Agent</a><a href="/chef-report/">Chef-Report</a><a href="/dashboards/">Dashboards</a><a href="/wissen/">Praxiswissen</a><a href="/feed.xml">RSS</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></span>
+    <span><a href="/bestell-agent/">Bestell-Agent</a><a href="/e-rechnung/">E-Rechnung</a><a href="/rueckruf-agent/">Rückruf-Agent</a><a href="/angebots-agent/">Angebots-Agent</a><a href="/chef-report/">Chef-Report</a><a href="/dashboards/">Dashboards</a><a href="/fuer-haendler/">Für Händler</a><a href="/wissen/">Praxiswissen</a><a href="/feed.xml">RSS</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></span>
   </div>
 </footer>
 {skripte}</body>
@@ -582,6 +583,29 @@ def dashboardseite():
         skripte=f'<script src="/assets/demo.js?v={SITE["version"]}" defer></script>\n')
 
 
+def haendlerseite():
+    inhalt = kopf("Weniger Büroarbeit für Händler im Raum Bremen",
+                  "Bestellungen, Lieferantenrechnungen und Kennzahlen: Ich nehme kleinen Handelsbetrieben wiederkehrende Büroarbeit ab, "
+                  "mit Helfern, die Sie vorher mit Ihren eigenen Fällen testen.",
+                  [("Start", "/"), ("Für Händler", "/fuer-haendler/")])
+    inhalt += "\n" + (ROOT / "src" / "fuer-haendler.html").read_text(encoding="utf-8")
+    inhalt += cta("Wo bleibt bei Ihnen die Zeit?",
+                  "Im kostenlosen Erstgespräch (15 Minuten) schauen wir, welche Aufgabe sich bei Ihnen zuerst lohnt.",
+                  "Erstgespräch Handel")
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "Automatisierung und Power-BI-Dashboards für Händler",
+        "provider": {"@id": URL + "/#unternehmen"},
+        "areaServed": ["Bremen", "Stuhr", "Weyhe", "Delmenhorst", "Syke"],
+        "url": URL + "/fuer-haendler/",
+    }
+    return seite(
+        pfad="/fuer-haendler/", titel=f"Für Händler im Raum Bremen: Bestellungen, E-Rechnung, Kennzahlen – {SITE['name']}",
+        beschreibung="Weniger Büroarbeit für Händler in Bremen, Stuhr, Weyhe und Delmenhorst: Bestellungen automatisch erfassen, E-Rechnungen empfangen, Kennzahlen im Dashboard. Vorher mit eigenen Fällen testen.",
+        inhalt=inhalt, jsonld=[ld])
+
+
 def rechtsseite(slug, titel):
     text = (ROOT / "src" / f"{slug}.html").read_text(encoding="utf-8")
     inhalt = kopf(titel, krumen=[("Start", "/")]) + f"""
@@ -631,7 +655,7 @@ def feed(artikel):
 def sitemap(artikel):
     heute = date.today().isoformat()
     neuester = artikel[0]["datum"].isoformat() if artikel else heute
-    eintraege = [("/", heute), ("/bestell-agent/", None), ("/e-rechnung/", None), ("/rueckruf-agent/", None), ("/angebots-agent/", None), ("/chef-report/", None), ("/dashboards/", None), ("/wissen/", neuester), ("/impressum/", None), ("/datenschutz/", None)]
+    eintraege = [("/", heute), ("/bestell-agent/", None), ("/e-rechnung/", None), ("/rueckruf-agent/", None), ("/angebots-agent/", None), ("/chef-report/", None), ("/dashboards/", None), ("/fuer-haendler/", None), ("/wissen/", neuester), ("/impressum/", None), ("/datenschutz/", None)]
     eintraege += [(f"/wissen/{a['slug']}/", a["datum"].isoformat()) for a in artikel]
     zeilen = "".join(
         f"\n  <url>\n    <loc>{URL}{p}</loc>" + (f"\n    <lastmod>{d}</lastmod>" if d else "") + "\n  </url>"
@@ -657,6 +681,7 @@ def main():
     schreibe("angebots-agent/index.html", angebotsseite())
     schreibe("chef-report/index.html", chefreportseite())
     schreibe("dashboards/index.html", dashboardseite())
+    schreibe("fuer-haendler/index.html", haendlerseite())
     schreibe("wissen/index.html", wissen_index(artikel))
     for a in artikel:
         schreibe(f"wissen/{a['slug']}/index.html", artikelseite(a, artikel))
@@ -666,7 +691,7 @@ def main():
     schreibe("feed.xml", feed(artikel))
     schreibe("sitemap.xml", sitemap(artikel))
     schreibe("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n")
-    print(f"Fertig: Startseite, Bestell-Agent, E-Rechnung, Rückruf-Agent, Angebots-Agent, Chef-Report, Dashboards, {len(artikel)} Artikel, Rechtstexte, Feed, Sitemap.")
+    print(f"Fertig: Startseite, Bestell-Agent, E-Rechnung, Rückruf-Agent, Angebots-Agent, Chef-Report, Dashboards, Für Händler, {len(artikel)} Artikel, Rechtstexte, Feed, Sitemap.")
 
 
 if __name__ == "__main__":

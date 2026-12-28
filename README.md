@@ -17,12 +17,13 @@ Statische Seite ohne Datenbank, ohne Cookies, ohne Tracking und ohne Drittanbiet
 | `src/rueckruf-agent.html`, `assets/rueckruf-agent/` | Seite `/rueckruf-agent/`: drei Hörproben mit Nachricht an den Chef und Rechner |
 | `src/angebots-agent.html`, `assets/angebots-agent/` | Seite `/angebots-agent/`: Sprachnachricht wird zum Angebot, mit Preisliste und Rechner |
 | `src/chef-report.html`, `assets/chef-report/` | Seite `/chef-report/`: drei Montagsseiten einer erfundenen Tischlerei mit Rechenweg und Rechner |
+| `src/fuer-haendler.html` | Zielgruppen-Seite `/fuer-haendler/` (Händler im Raum Bremen): passende Helfer, Kennzahlen, Fragen. Preise dort mit der Startseite abgleichen, wenn sie sich ändern |
 | `src/impressum.html`, `src/datenschutz.html` | Rechtstexte |
 | `assets/logo/`, `assets/icons/`, `assets/favicon.svg`, `favicon.ico`, `site.webmanifest` | Logo und Icons, siehe „Logo“ |
 | `assets/` | `site.css`, `demo.js` (Beispiel-Dashboard) |
 | `tools/build.py` | erzeugt alle Seiten |
 
-Erzeugt werden: `index.html`, `bestell-agent/`, `e-rechnung/`, `rueckruf-agent/`, `angebots-agent/`, `chef-report/`, `dashboards/`, `wissen/` (Übersicht und je Artikel `wissen/<slug>/`), `impressum/`, `datenschutz/`, `404.html`, `feed.xml` (RSS), `sitemap.xml`, `robots.txt`. Diese Dateien nicht von Hand ändern, sondern die Quellen.
+Erzeugt werden: `index.html`, `bestell-agent/`, `e-rechnung/`, `rueckruf-agent/`, `angebots-agent/`, `chef-report/`, `dashboards/`, `fuer-haendler/`, `wissen/` (Übersicht und je Artikel `wissen/<slug>/`), `impressum/`, `datenschutz/`, `404.html`, `feed.xml` (RSS), `sitemap.xml`, `robots.txt`. Diese Dateien nicht von Hand ändern, sondern die Quellen.
 
 ## Die fünf Themen
 
@@ -51,7 +52,7 @@ Das W ist der Rumpf eines Frachters („Pott“), die drei Säulen darauf sind L
    ```
 
    Optional: `entwurf: ja` (wird nicht veröffentlicht), `slug: eigene-adresse`. Artikel mit einem Datum in der Zukunft erscheinen erst, wenn an oder nach diesem Tag neu gebaut wird.
-   Themen bisher: `Power BI`, `Kennzahlen`, `Finanzen`. Neue Themen erscheinen automatisch als Filter.
+   Themen bisher: `Power BI`, `Kennzahlen`, `Finanzen`, `Automatisierung`. Neue Themen erscheinen automatisch als Filter.
 3. Text in Markdown: `## Überschrift`, `### Unterüberschrift`, Absätze, Listen mit `-` oder `1.`, `**fett**`, `*kursiv*`, `[Link](/#kontakt)`, Tabellen mit `|`, und `> Merksatz` für einen hervorgehobenen Kasten.
 4. `python3 tools/build.py`
 5. Auf einem Zweig pushen, Pull Request ansehen, nach `main` mergen. GitHub Pages veröffentlicht automatisch (dauert ein bis zwei Minuten).
