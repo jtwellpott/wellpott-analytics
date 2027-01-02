@@ -1,51 +1,79 @@
 {
-  "woche": "2027-01-04",
-  "thema": "Warum KI an Excel-Listen scheitert",
-  "saeule": "Daten KI-fit",
-  "freigabe": "John, 21.12.2026 (Entscheidungskarte: Ja, so einplanen); 22.12.2026 Instagram auf Reels umgestellt (Karte: Ja, Mo, Mi und Fr als Reels)",
-  "beitraege": [
-    {
-      "kanal": "instagram",
-      "zeit": "2027-01-04T18:30:00+01:00",
-      "format": "reel",
-      "dateien": [
-        "mo-instagram-reel.mp4"
-      ],
-      "text": "KI ist nur so schlau wie die Tabelle, die du ihr gibst. Welcher dieser Fehler ist bei euch Standard?\n\nSaubere Listen sind die Voraussetzung, damit ein Agent später deine Bestellungen oder Preise lesen kann. Und sie sparen schon heute Geld: Zwei Stunden Suchen und Korrigieren pro Woche sind bei 50 € pro Stunde rund 430 € im Monat (Beispielrechnung).\n\n#excel #künstlicheintelligenz #powerbi #datenqualität #büroalltag",
-      "titelbild": "mo-instagram-reel-titelbild.jpg",
-      "ki_erzeugt": true
-    },
-    {
-      "kanal": "linkedin",
-      "zeit": "2027-01-05T07:45:00+01:00",
-      "format": "dokument",
-      "dateien": [
-        "di-linkedin-karussell.pdf"
-      ],
-      "dokumenttitel": "Warum KI an Excel-Listen scheitert",
-      "text": "Warum KI an vielen Excel-Listen scheitert\n\nOb KI vorhandene Excel-Listen einfach auswerten kann, ist derzeit eine häufige Frage. Die Antwort hängt weniger von der KI ab als von der Struktur der Daten.\n\nTypische Ursachen in der Praxis:\n1. Verbundene Zellen und Zwischensummen mitten in der Tabelle\n2. Ein Kunde, drei Schreibweisen: „Müller GmbH“, „Mueller“, „Müller G.m.b.H.“\n3. Monate als Spalten statt als Zeilen\n4. Farben als Information, etwa „rot bedeutet offen“\n5. Mehrere Versionen derselben Datei ohne eindeutig aktuelle Fassung\n\nFür Menschen sind solche Listen lesbar. Für eine KI sind sie mehrdeutig.\n\nDie meisten dieser Punkte lassen sich mit überschaubarem Aufwand beheben. Davon profitieren nicht nur KI-Anwendungen, sondern jede Auswertung und jeder Monatsbericht.\n\nIm angehängten Dokument sind die fünf Punkte jeweils mit einem Vorher-Nachher-Beispiel dargestellt.\n\n#KI #Excel #PowerBI #Datenqualität"
-    },
-    {
-      "kanal": "instagram",
-      "zeit": "2027-01-06T18:30:00+01:00",
-      "format": "reel",
-      "dateien": [
-        "mi-instagram-reel.mp4"
-      ],
-      "text": "Der Shortcut, der mehr für deine KI tut als jeder Prompt. Probier ihn heute an einer deiner Listen aus.\n\n#excel #exceltipps #künstlicheintelligenz #powerbi #büroalltag",
-      "titelbild": "mi-instagram-reel-titelbild.jpg",
-      "ki_erzeugt": true
-    },
-    {
-      "kanal": "instagram",
-      "zeit": "2027-01-08T18:30:00+01:00",
-      "format": "reel",
-      "dateien": [
-        "fr-instagram-reel.mp4"
-      ],
-      "text": "Schick das an die Person, die bei euch die Liste pflegt. Sie wird es dir danken.\n\nDie Checkliste spart Zeit, die sonst ins Suchen und Korrigieren geht. Beispielrechnung: Zwei Stunden pro Woche sind bei 50 € pro Stunde rund 430 € im Monat, Zeit, die bei den Kunden fehlt.\n\n#excel #künstlicheintelligenz #powerbi #datenqualität #büroalltag",
-      "titelbild": "fr-instagram-reel-titelbild.jpg",
-      "ki_erzeugt": true
-    }
-  ]
+ "woche": "2027-01-04",
+ "thema": "Warum KI an Excel-Listen scheitert",
+ "saeule": "Daten KI-fit",
+ "freigabe": "John, 21.12.2026 (Entscheidungskarte: Ja, so einplanen); 22.12.2026 Instagram auf Reels umgestellt (Karte: Ja, Mo, Mi und Fr als Reels)",
+ "beitraege": [
+  {
+   "kanal": "instagram",
+   "zeit": "2027-01-04T18:30:00+01:00",
+   "format": "reel",
+   "dateien": [
+    "mo-instagram-reel.mp4"
+   ],
+   "text": "KI ist nur so schlau wie die Tabelle, die du ihr gibst. Welcher dieser Fehler ist bei euch Standard?\n\nSaubere Listen sind die Voraussetzung, damit ein Agent später deine Bestellungen oder Preise lesen kann. Und sie sparen schon heute Geld: Zwei Stunden Suchen und Korrigieren pro Woche sind bei 50 € pro Stunde rund 430 € im Monat (Beispielrechnung).\n\n#excel #künstlicheintelligenz #powerbi #datenqualität #büroalltag",
+   "titelbild": "mo-instagram-reel-titelbild.jpg",
+   "ki_erzeugt": true
+  },
+  {
+   "kanal": "linkedin",
+   "zeit": "2027-01-05T07:45:00+01:00",
+   "format": "dokument",
+   "dateien": [
+    "di-linkedin-karussell.pdf"
+   ],
+   "dokumenttitel": "Warum KI an Excel-Listen scheitert",
+   "text": "Warum KI an vielen Excel-Listen scheitert\n\nOb KI vorhandene Excel-Listen einfach auswerten kann, ist derzeit eine häufige Frage. Die Antwort hängt weniger von der KI ab als von der Struktur der Daten.\n\nTypische Ursachen in der Praxis:\n1. Verbundene Zellen und Zwischensummen mitten in der Tabelle\n2. Ein Kunde, drei Schreibweisen: „Müller GmbH“, „Mueller“, „Müller G.m.b.H.“\n3. Monate als Spalten statt als Zeilen\n4. Farben als Information, etwa „rot bedeutet offen“\n5. Mehrere Versionen derselben Datei ohne eindeutig aktuelle Fassung\n\nFür Menschen sind solche Listen lesbar. Für eine KI sind sie mehrdeutig.\n\nDie meisten dieser Punkte lassen sich mit überschaubarem Aufwand beheben. Davon profitieren nicht nur KI-Anwendungen, sondern jede Auswertung und jeder Monatsbericht.\n\nIm angehängten Dokument sind die fünf Punkte jeweils mit einem Vorher-Nachher-Beispiel dargestellt.\n\n#KI #Excel #PowerBI #Datenqualität"
+  },
+  {
+   "kanal": "instagram",
+   "zeit": "2027-01-06T18:30:00+01:00",
+   "format": "reel",
+   "dateien": [
+    "mi-instagram-reel.mp4"
+   ],
+   "text": "Der Shortcut, der mehr für deine KI tut als jeder Prompt. Probier ihn heute an einer deiner Listen aus.\n\n#excel #exceltipps #künstlicheintelligenz #powerbi #büroalltag",
+   "titelbild": "mi-instagram-reel-titelbild.jpg",
+   "ki_erzeugt": true
+  },
+  {
+   "kanal": "instagram",
+   "zeit": "2027-01-08T18:30:00+01:00",
+   "format": "reel",
+   "dateien": [
+    "fr-instagram-reel.mp4"
+   ],
+   "text": "Schick das an die Person, die bei euch die Liste pflegt. Sie wird es dir danken.\n\nDie Checkliste spart Zeit, die sonst ins Suchen und Korrigieren geht. Beispielrechnung: Zwei Stunden pro Woche sind bei 50 € pro Stunde rund 430 € im Monat, Zeit, die bei den Kunden fehlt.\n\n#excel #künstlicheintelligenz #powerbi #datenqualität #büroalltag",
+   "titelbild": "fr-instagram-reel-titelbild.jpg",
+   "ki_erzeugt": true
+  },
+  {
+   "kanal": "instagram",
+   "zeit": "2027-01-05T12:15:00+01:00",
+   "format": "story",
+   "dateien": [
+    "di-instagram-story-01.jpg"
+   ],
+   "link": "https://wellpott-analytics.de/bestell-agent/",
+   "alttexte": [
+    "Beispielrechnung: 2 Stunden Suchen und Korrigieren pro Woche bei 50 Euro pro Stunde sind 100 Euro pro Woche und rund 430 Euro im Monat."
+   ],
+   "freigabe": "John, 26.12.2026 (Karte: Ja, beide um 12:15)",
+   "buffer_id": "6b2f952b9150bd720aa27443"
+  },
+  {
+   "kanal": "instagram",
+   "zeit": "2027-01-07T12:15:00+01:00",
+   "format": "story",
+   "dateien": [
+    "do-instagram-story-01.jpg"
+   ],
+   "link": "https://wellpott-analytics.de/e-rechnung/",
+   "alttexte": [
+    "Seit 1. Januar: E-Rechnung Pflicht ab 800.000 Euro Umsatz. Die Demo zeigt, wie sie aussieht und was sie spart."
+   ],
+   "freigabe": "John, 26.12.2026 (Karte: Ja, beide um 12:15)",
+   "buffer_id": "6b2f952b6a8dfd2bf72aced3"
+  }
+ ]
 }

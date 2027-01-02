@@ -2,7 +2,8 @@
 
 `node tools/social/render.mjs content/social/<woche>` liest `<woche>/folien.json` und schreibt die Folien in denselben Ordner:
 Instagram als JPEG (1080 × 1350, `<datei>-01.jpg` …), LinkedIn als PDF (`<datei>.pdf`, eine Folie pro Seite),
-Reels als MP4 (1080 × 1920, 30 Bilder/s, `<datei>.mp4` plus Titelbild `<datei>-titelbild.jpg`).
+Reels als MP4 (1080 × 1920, 30 Bilder/s, `<datei>.mp4` plus Titelbild `<datei>-titelbild.jpg`),
+Stories (`"format": "story"`) als JPEG im Hochformat (1080 × 1920, `<datei>-01.jpg`). Bei Stories bleibt oben Platz für die Profilzeile und unten ein großer freier Bereich für den Link-Sticker; Balken der Titelfolie entfallen.
 Mit Decknamen als weiteren Argumenten entstehen nur diese Decks: `node tools/social/render.mjs content/social/<woche> mo-instagram-reel`.
 Läuft Text über den Rand oder in die Fußzeile, bricht das Skript mit einer Meldung ab: Text kürzen oder auf zwei Folien aufteilen.
 Die Bilder danach trotzdem ansehen, die Prüfung findet nicht alles (zum Beispiel Text über einem Gesicht).
@@ -84,9 +85,10 @@ Sonntags nach dem Artikel-Lauf der Website entstehen die Posts für Montag bis F
 
 1. **Woche und Thema:** Thema laut Themenplan (Projektnotiz `wellpott-content-strategie.md`, seit 25.12.2026 mit Schwerpunkt Automatisierung entlang der fünf Helfer der Website). Gibt es schon einen Artikel-PR für diesen Sonntag, dessen Beispiele übernehmen, damit alles zusammenpasst. Stehen in Buffer schon Posts für die Woche, nichts doppelt anlegen. Steht beim Thema ein Praxisfall (P4, D1 …), ihn aus der Praxisfall-Sammlung nehmen, die außerhalb dieses Repos in den Projektdateien liegt (`wellpott-analytics/use-case-historie.md`), und die Regeln unten einhalten.
 2. **Ordner** `content/social/<JJJJ-MM-TT des Montags>-<kurzes-thema>/` mit `folien.json` und `beitraege.json` (gleicher Aufbau wie in `2027-01-04-ki-excel/`, mit `alttexte` je Bild):
-   - Mo 18:30 Instagram-Reel zum Wochenthema, 6 bis 8 Folien, 45 bis 60 Sekunden, Du-Form, mit Stimme: Alltagsproblem, Lösung, was es bringt (mit Beispielrechnung), Schluss „Demo ausprobieren, Link im Profil“
+   - Mo 18:30 Instagram-Reel zum Wochenthema, 6 bis 8 Folien, 45 bis 60 Sekunden, Du-Form, mit Stimme: Alltagsproblem, wie die Lösung konkret funktioniert (Schritt für Schritt, ohne Fachchinesisch), was es bringt (Zeit, Erleichterung, Tempo), Schluss „Demo ausprobieren, Link im Profil“
    - Di 7:45 LinkedIn zur Umsetzung: wie so etwas funktioniert, wie man es kosteneffizient umsetzt, kaufen oder einrichten lassen, wie man vorher mit alten Fällen testet. Sachlicher Text plus PDF-Karussell (`marke: person`, förmlich, ohne Ansprache, ohne Angebot) oder nur Text
-   - Mi 18:30 Instagram-Reel „Die Rechnung“, 2 bis 3 Folien (Folientyp `rechnung`), 15 bis 25 Sekunden, mit Stimme: eine Beispielrechnung samt Opportunitätskosten
+   - Mi 18:30 Instagram-Reel im Wechsel, der Themenplan sagt, welche Woche was bekommt: „So funktioniert’s“ (inhaltlich, 3 bis 5 Folien, 20 bis 40 Sekunden: ein Ablauf, ein Handgriff oder ein Begriff erklärt, Folientypen `schritt`, `liste`, `handgriff` oder `vergleich`) oder „Die Rechnung“ (2 bis 3 Folien, Folientyp `rechnung`, 15 bis 25 Sekunden, eine Beispielrechnung samt Opportunitätskosten). Beide mit Stimme
+   - Di und Do 12:15 Instagram-Story mit Link-Sticker zur Demo des Wochenthemas (John, 26.12.2026): eine Folie (`format: story`), meist `rechnung` mit der Beispielrechnung der Woche oder `titel` mit einer Frage oder Frist, Text endet mit „Link unten.“ In Buffer: Bild als Asset, `metadata.instagram = {type: "story", shouldShareToFeed: false, link: "https://wellpott-analytics.de/<demo>/"}`. Stories verschwinden nach 24 Stunden, sie holen Leute, die schon folgen, auf die Demo-Seite
    - Fr 18:30 Instagram-Reel mit Selbsttest („Lohnt sich das bei dir?“, Folientyp `checkliste`) oder Mythos/Fakt, 2 bis 3 Folien, 20 bis 35 Sekunden, mit Stimme, Schluss „Mit deinen eigenen Fällen testen“
    - Die Folien eines Reels stehen in einem eigenen Deck (`format: jpg`, wird mitgerendert und dient als Vorlage); das Reel-Deck verweist mit `wie` darauf.
 3. **Sprechtexte vertonen** (siehe „Reels“), dann **rendern**, alle Bilder und einige Standbilder aus den Reels ansehen, Befunde beheben.
@@ -96,7 +98,7 @@ Sonntags nach dem Artikel-Lauf der Website entstehen die Posts für Montag bis F
 
 ## Regeln für Inhalte
 
-- **Kosten-Nutzen in jedem Beitrag:** was der Ablauf heute kostet, was es kostet, ihn liegen zu lassen (Opportunitätskosten: verlorene Aufträge, Abende, Fehler, Fristen) und was die Lösung kostet. Jede Zahl als „Beispielrechnung“ mit ihren Annahmen. Startwerte aus dem Rechner der passenden Demo-Seite (`assets/<helfer>/app.js`, `BASIS`), damit die Zahl auf der Website wiederkommt. Preise nur wie auf der Website, keine erfundenen Kundenstimmen.
+- **Nutzen in jedem Beitrag, Rechnung nur ab und zu** (John, 26.12.2026: „Ein Mix wäre ganz gut“): Jeder Beitrag sagt, was leichter, schneller oder sicherer wird (Zeit gespart, weniger Abendarbeit, schnellere Antwort an Kunden, weniger Fehler, Abläufe beschleunigt) und dass das meist günstiger ist als gedacht. Im Vordergrund steht der Inhalt; eine ausgerechnete Beispielrechnung höchstens in etwa jedem zweiten bis dritten Beitrag. Wo gerechnet wird: was der Ablauf heute kostet, was es kostet, ihn liegen zu lassen (Opportunitätskosten: verlorene Aufträge, Abende, Fehler, Fristen) und was die Lösung kostet. Jede Zahl als „Beispielrechnung“ mit ihren Annahmen. Startwerte aus dem Rechner der passenden Demo-Seite (`assets/<helfer>/app.js`, `BASIS`), damit die Zahl auf der Website wiederkommt. Preise nur wie auf der Website, keine erfundenen Kundenstimmen.
 - **Thema statt Werbung:** Etwa vier von fünf Beiträgen arbeiten ein Thema aus. Instagram endet mit dem Hinweis auf die Demo („Link im Profil“), LinkedIn nie.
 - **LinkedIn:** John schreibt dort als Fachmann auf seinem persönlichen Profil. Kein „Wellpott Analytics“, kein Logo, keine Website, kein Hinweis auf eigene Angebote, eigene Preise oder das Nebengewerbe. Fachartikel, keine Werbung. Marktpreise fertiger Programme und Beispielrechnungen sind erlaubt.
 - **LinkedIn sehr förmlich:** sachlicher Ton, Leser nicht direkt ansprechen (kein „Sie“, kein „Ihr Unternehmen“), keine Fragen an die Leser, keine Bitte um Kommentare. John hat dort keine Community, die er anspricht.
